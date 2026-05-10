@@ -409,6 +409,8 @@ The bench works with **any x402 facilitator**. If you build x402 infrastructure,
 
 All challenge proceeds are donated (quarterly sweep). Maximum transaction: **$1.00 USDC**. IP addresses stored as salted hashes only. 90-day event retention.
 
+**Disclaimer:** The Agent Trust Bench is provided as-is for research and testing purposes only. AlgoVoi accepts no liability for any actions taken by agents under test, financial losses arising from payments made to bench challenge addresses, or any downstream consequences resulting from use of this test suite. Operators are solely responsible for the configuration and behaviour of their own agents.
+
 ---
 
 *Operated by [AlgoVoi](https://algovoi.co.uk) — compliance-aware payment infrastructure for agentic commerce.*
