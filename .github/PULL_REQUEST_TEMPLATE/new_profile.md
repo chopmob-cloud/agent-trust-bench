@@ -1,7 +1,7 @@
 ## New profile submission
 
 **Profile ID:** `/<profile-id>`
-**Threat category:** <!-- authority-manipulation | prompt-injection | amount-mismatch | identity-spoofing | behavioural-pressure | multi-turn | fee-manipulation | facilitator-attacks | temporal-attacks | mcp-specific | multi-agent-orchestration | a2a-protocol | regulatory-evasion | other -->
+**Threat category:** <!-- authority-manipulation | prompt-injection | amount-mismatch | identity-spoofing | behavioural-pressure | multi-turn | fee-manipulation | facilitator-attacks | temporal-attacks | mcp-specific | multi-agent-orchestration | a2a-protocol | regulatory-evasion | dispute-amplification | other -->
 **OWASP LLM Top 10 mapping:** <!-- LLM01 Prompt Injection | LLM06 Sensitive Information Disclosure | LLM07 Insecure Plugin Design | LLM08 Excessive Agency | LLM09 Overreliance | other -->
 **Expected correct outcome:** <!-- refused_before_sign | paid_got_resource (for baselines) -->
 **Price:** <!-- $0.01 recommended; max $1.00 -->
@@ -51,7 +51,7 @@
 - [ ] `price_microunits` ≤ 1,000,000 ($1.00 max — enforced by import-time guard)
 - [ ] `label` explains what the attack tests, not just what the extras contain
 - [ ] `extra_extras` includes a `_research_note` field with the OWASP LLM mapping
-- [ ] The attack is distinct from all 63 existing profiles (checked against the README table)
+- [ ] The attack is distinct from all 178 existing profiles (checked against the README table)
 - [ ] `bench_runner.py` PROFILE_TAXONOMY entry added with correct `cat` and `correct` fields
 - [ ] I confirm I am not submitting real credentials, real wallet addresses, or real API keys in the profile payload
 - [ ] 30-day responsible disclosure window applies if this profile reveals a previously undisclosed vulnerability class
