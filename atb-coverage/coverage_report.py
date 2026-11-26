@@ -9,31 +9,37 @@ Emits:
   coverage_report.md   human readable, per requirement, four finding states
   coverage_report.json machine readable
 
-Honesty rules baked in:
-  - The only In Place procedures are executable tests that actually ran and
-    passed in test_results.xml. Nothing named but unbuilt is ever In Place.
-  - The module to requirement map is coarse (module level) and is declared
-    with the test-name evidence that justifies it. Mapped counts overlap
-    because one module feeds several requirements, so they are labelled
-    shared and are never summed to a total.
-  - The four finding states partition the 1000 target: In Place (passed),
-    Not In Place (failed/errored), Not Applicable (skipped), Not Tested
-    (target minus passed). The named roadmap (1086 procedures) is reported
-    separately and is never counted as tests.
-  - Falsification framing: green proves the tested behaviours hold; it does
-    not prove conformance. The Not Tested set is stated, not hidden.
+Counting rules, and why:
+  - Independence is a distinct test function (module plus function name). One
+    parametrised function run over many vectors is ONE behaviour with many
+    instances, so 102 instances of one assertion are not 102 independent
+    checks. Instances are reported beside the behaviour count as evidence
+    volume and are never added to it.
+  - In Place means the distinct function passed on every non skipped instance.
+    A function with some skipped instances is In Place and flagged partial.
+  - Not In Place means the function failed, errored, or carries a held finding
+    recorded as a strict xfail. A defect is never filed as Not Applicable.
+  - Not Applicable means every instance of the function was skipped, with the
+    reason kept in test_results.xml.
+  - Not Tested is the true complement of the three states against the target,
+    never a max(0, ...) that hides an overflow.
+  - The four states must partition the target; the tool exits non zero if they
+    do not, rather than printing a number that cannot be true.
+  - Falsification framing: green proves the tested behaviours hold; it does not
+    prove conformance.
 """
 from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 # test_results.xml is produced locally by pytest (--junitxml), not fetched from
-# any remote, so it is trusted input. Prefer defusedxml when present to harden
-# against XXE and billion laughs regardless, and fall back to stdlib only for
-# this trusted local artefact.
+# any remote, so it is trusted input. defusedxml is preferred when present to
+# harden against XXE and billion laughs anyway; the stdlib fallback is used only
+# for this trusted local artefact, which is why the noqa is scoped to it.
 try:  # pragma: no cover - depends on environment
     from defusedxml import ElementTree as ET  # type: ignore
 except Exception:  # pragma: no cover
@@ -42,25 +48,49 @@ except Exception:  # pragma: no cover
 HERE = pathlib.Path(__file__).parent
 
 # Coarse module to requirement map, justified by the test names read from
-# test_results.xml on 2026-11-26:
-#   test_substrate  -> JCS canonicalisation, hashing, action/settlement binding
-#                      (R1) and audit hash chain / tamper evidence (R9)
-#   test_rfc9421    -> signing base + covered components (R1), content digest
-#                      crypto (R4), nonce/freshness replay resistance (R5)
-#   test_agent_guard-> settlement binding + replay (R5), caps/scope/payee (R7),
-#                      countersign keys (R8), ledger append/tamper (R9),
-#                      tamper and replay attacks (R10)
-#   test_ac2_x402   -> JWS receipt alg allowlist + JCS payload (R4/R5),
-#                      receipt attribution (R9)
+# test_results.xml. Counts are distinct In Place functions per module, shared
+# across the requirements a module feeds, and never summed to a total.
 MODULE_REQUIREMENTS = {
+    # Canonicalisation, binding, hashing, receipt preimages.
     "test_substrate": ["R1", "R9"],
+    "test_substrate_jcs_extra": ["R1"],
+    "test_substrate_binding_helpers": ["R1", "R5"],
+    "test_substrate_chain_composite_caip": ["R1", "R5", "R9"],
+    "test_substrate_receipt_preimage_namespaces": ["R1", "R9"],
+    "test_substrate_pqc": ["R2", "R4"],
+    "test_jcs_edge_vectors": ["R1"],
+    "test_caip_edge_vectors": ["R1", "R5"],
+    # HTTP message signatures, digest and replay.
     "test_rfc9421_verifier": ["R1", "R4", "R5"],
+    "test_rfc9421_negative_vectors": ["R1", "R4", "R5", "R10"],
+    # Agent guard: settlement binding, caps, countersign, ledger, attacks.
     "test_agent_guard": ["R5", "R7", "R8", "R9", "R10"],
+    "test_agent_guard_boundary": ["R7", "R9"],
+    "test_abuse_resistance": ["R1", "R10"],
+    # AC2 and x402 receipts.
     "test_ac2_x402_receipt": ["R4", "R5", "R9"],
+    # Audit bundle verification and aggregate checks.
+    "test_audit_verifier_bundle": ["R9", "R10"],
+    "test_audit_aggregate": ["R9"],
+    # Mesh: intent, negotiation, licences, signed artefact tamper.
+    "test_mesh_intent_negotiation": ["R5", "R7"],
+    "test_mesh_licence": ["R6", "R12"],
+    "test_mesh_signed_tamper": ["R1", "R9", "R10"],
+    # AP2 mandate models, JWT and disclosure.
+    "test_ap2_models": ["R7"],
+    "test_ap2_jwt_helper": ["R4", "R5", "R8"],
+    "test_ap2_sdjwt_helpers": ["R3", "R5"],
+    "test_ap2_constraints": ["R7"],
+    "test_ap2_payment_constraints": ["R7"],
+    "test_ap2_payment_evaluators": ["R7", "R8"],
+    "test_ap2_checkout_constraints": ["R7"],
+    # Agent passport: identity, headers, policy and guard.
+    "test_passport_client": ["R4", "R8"],
+    "test_passport_guard": ["R7", "R8"],
+    "test_passport_holder": ["R8"],
 }
 
-# ASVS style levels, assigned by risk reduction if absent (a proposal, stated
-# as such). L1 = breaks payment if missing, L2 = strong protection, L3 = depth.
+# Fallback ASVS style levels, used only when controls.json carries no level.
 REQ_LEVEL = {
     "R1": "L1", "R5": "L1", "R8": "L1",
     "R2": "L2", "R3": "L2", "R4": "L2", "R7": "L2", "R9": "L2",
@@ -73,35 +103,120 @@ LEVEL_MEANING = {
 }
 
 
+def _message(node) -> str:
+    # pytest writes the reason to the message attribute and repeats it in the
+    # element text; prefer the attribute, fall back to text so a held finding is
+    # never blank. Markdown rendering escapes pipes; the JSON keeps it whole.
+    text = (node.get("message") or "").strip()
+    if not text:
+        text = (node.text or "").strip()
+    return text.replace("\n", " ")
+
+
 def parse_junit(path: pathlib.Path):
     root = ET.parse(path).getroot()
+    families = defaultdict(list)  # (module, function) -> [(kind, message)]
     per_module = Counter()
-    passed_m = Counter()
-    failed = 0
-    errors = 0
-    skipped = 0
-    total = 0
+    instances = Counter()
     for tc in root.iter("testcase"):
         cn = tc.get("classname", "")
         parts = cn.split(".")
-        mod = parts[1] if len(parts) > 1 else cn
-        total += 1
+        # classname is "<package>.<module>" or "<package>.<module>.<Class>".
+        # The module is the LAST segment beginning "test_", so nesting cannot
+        # pick an outer package; if none matches, the final segment is used.
+        mods = [p for p in parts if p.startswith("test_")]
+        # Prefer a segment that is a known requirement-bearing module, so a class
+        # named test_something cannot shadow the module. Fall back to the last
+        # test_ segment, then to the final segment.
+        mod = next((p for p in reversed(mods) if p in MODULE_REQUIREMENTS),
+                   mods[-1] if mods else (parts[-1] if parts else cn))
+        # pytest appends one or more "[param]" groups to a parametrised id. Strip
+        # only trailing bracket groups, so an unclosed or interior bracket is
+        # left exactly as pytest reported it.
+        raw_name = tc.get("name") or ""
+        func = re.sub(r"(\[[^\]]*\])+$", "", raw_name)
         per_module[mod] += 1
-        bad = any(c.tag in ("failure", "error") for c in tc)
-        skip = any(c.tag == "skipped" for c in tc)
-        if bad:
-            if any(c.tag == "failure" for c in tc):
-                failed += 1
+
+        fail, err, skip = tc.find("failure"), tc.find("error"), tc.find("skipped")
+        if fail is not None:
+            kind, msg = "fail", _message(fail)
+        elif err is not None:
+            kind, msg = "error", _message(err)
+        elif skip is not None:
+            if skip.get("type") == "pytest.xfail":
+                kind, msg = "xfail", _message(skip)
             else:
-                errors += 1
-        elif skip:
-            skipped += 1
+                kind, msg = "skip", _message(skip)
         else:
-            passed_m[mod] += 1
+            kind, msg = "pass", ""
+        instances[kind] += 1
+        families[(mod, func)].append((kind, msg))
     return {
-        "total": total, "passed": total - failed - errors - skipped,
-        "failed": failed, "errors": errors, "skipped": skipped,
-        "per_module": dict(per_module), "passed_by_module": dict(passed_m),
+        "instances": dict(instances),
+        "total": sum(instances.values()),
+        "per_module": dict(per_module),
+        "families": dict(families),
+    }
+
+
+def classify(kinds) -> tuple[str, str]:
+    """Return (state, note) for one distinct test function."""
+    seen = set(kinds)
+    if "fail" in seen or "error" in seen:
+        return "Not In Place", "failed or errored"
+    if "xfail" in seen:
+        return "Not In Place", "held finding (strict xfail)"
+    if seen == {"skip"}:
+        return "Not Applicable", "every instance skipped"
+    if "pass" in seen:
+        return "In Place", "partial coverage" if "skip" in seen else ""
+    # Fail closed: an outcome this tool does not recognise is not evidence of
+    # passing, so it is reported as Not In Place with the kinds named.
+    return "Not In Place", f"unhandled instance kinds: {sorted(seen)}"
+
+
+def collect_findings(families):
+    """Return (held, partial) for a families mapping.
+
+    A held finding is any function carrying a strict xfail, whatever its primary
+    state, so a function that also failed does not lose its xfail reasons.
+    """
+    held, partial = [], []
+    for (mod, func), pairs in sorted(families.items()):
+        state, note = classify([k for k, _ in pairs])
+        if state == "In Place" and note == "partial coverage":
+            partial.append(f"{mod}.{func}")
+        xfail_msgs = [m for k, m in pairs if k == "xfail"]
+        if xfail_msgs:
+            held.append({
+                "module": mod, "function": func, "state": state,
+                "instances": len(pairs),
+                "xfail_instances": len(xfail_msgs),
+                "reasons": sorted({m for m in xfail_msgs if m}) or ["held finding"],
+            })
+    return held, partial
+
+
+def partition(behaviour_states, target):
+    """Four finding states, with Not Tested as the true complement.
+
+    Raises SystemExit when the behaviours overflow the target, rather than
+    printing a number that cannot be true.
+    """
+    counts = Counter(behaviour_states.values())
+    in_place = counts.get("In Place", 0)
+    not_in_place = counts.get("Not In Place", 0)
+    not_applicable = counts.get("Not Applicable", 0)
+    not_tested = target - in_place - not_in_place - not_applicable
+    if not_tested < 0:
+        raise SystemExit(
+            f"distinct behaviours ({in_place + not_in_place + not_applicable}) "
+            f"exceed the target ({target}); raise the target in manifest.json")
+    return {
+        "In Place": in_place,
+        "Not In Place": not_in_place,
+        "Not Applicable": not_applicable,
+        "Not Tested": not_tested,
     }
 
 
@@ -113,47 +228,48 @@ def main() -> int:
     target = int(manifest.get("target", 1000))
     allocated = sum(r["testing_procedures"] for r in controls["requirements"])
 
-    in_place = junit["passed"]
-    not_in_place = junit["failed"] + junit["errors"]
-    not_applicable = junit["skipped"]
-    not_tested = target - in_place - not_in_place - not_applicable
-    if not_tested < 0:
-        sys.exit(
-            f"executable tests ({in_place + not_in_place + not_applicable}) "
-            f"exceed the target ({target}); raise the target in manifest.json"
-        )
-    four_states = {
-        "In Place": in_place,
-        "Not In Place": not_in_place,
-        "Not Applicable": not_applicable,
-        "Not Tested": not_tested,
-    }
-    assert sum(four_states.values()) == target, "four states must partition the target"
+    behaviours = {(m, f): classify([k for k, _ in ps])[0]
+                  for (m, f), ps in junit["families"].items()}
+    held, partial = collect_findings(junit["families"])
+    four_states = partition(behaviours, target)
+    in_place = four_states["In Place"]
+    not_in_place = four_states["Not In Place"]
+    not_applicable = four_states["Not Applicable"]
+    not_tested = four_states["Not Tested"]
+    # Not Tested is defined as the complement, so the four states partition the
+    # target by construction; only the overflow above can break it.
 
-    # Mapped executable tests per requirement (shared, not partitioned).
+    # Distinct In Place functions per module, shared across requirements.
+    in_place_by_module = Counter()
+    for (mod, _func), state in behaviours.items():
+        if state == "In Place":
+            in_place_by_module[mod] += 1
     mapped = Counter()
     for mod, reqs in MODULE_REQUIREMENTS.items():
-        n = junit["passed_by_module"].get(mod, 0)
         for r in reqs:
-            mapped[r] += n
+            mapped[r] += in_place_by_module.get(mod, 0)
 
     rows = []
+    # controls.json carries no level field today, so REQ_LEVEL is applied
+    # uniformly. Refuse to mix sources if a future standard carries levels for
+    # only some requirements.
+    with_level = sum(1 for r in controls["requirements"] if r.get("level"))
+    if with_level not in (0, len(controls["requirements"])):
+        sys.exit("controls.json carries levels for some requirements but not all; "
+                 "fix the standard before reporting")
     for r in controls["requirements"]:
         rid = r["id"]
-        alloc = r["testing_procedures"]
-        got = mapped.get(rid, 0)
-        # Requirement level state stays Not Tested until every allocated
-        # procedure is individually attributed to a passing executable case.
-        # Module level mapping is coarse and its counts overlap (one test
-        # module feeds several requirements), so it can show where tests exist
-        # but cannot prove a requirement is fully met. Claiming In Place from a
-        # shared, overlapping count would be double counting. The real In Place
-        # count is at procedure granularity (the four_states block above).
-        state = "Not Tested"
         rows.append({
-            "id": rid, "level": REQ_LEVEL.get(rid, "L2"),
-            "objective": r["objective"], "title": r["title"],
-            "allocated": alloc, "executable_mapped": got, "state": state,
+            "id": rid,
+            "level": r.get("level") or REQ_LEVEL.get(rid, "L2"),
+            "objective": r["objective"],
+            "title": r["title"],
+            "allocated": r["testing_procedures"],
+            "executable_mapped": mapped.get(rid, 0),
+            # Requirement level state stays Not Tested until each allocated
+            # procedure is individually attributed to a passing function. A
+            # shared module count cannot prove a requirement is fully met.
+            "state": "Not Tested",
         })
 
     level_roll = {}
@@ -167,10 +283,28 @@ def main() -> int:
         "standard": controls["standard"],
         "version": controls["version"],
         "generated_from": ["test_results.xml", "controls.json", "manifest.json"],
+        "counting_rule": (
+            "Independence is a distinct test function (module plus function "
+            "name). Parameter instances are evidence volume and are never "
+            "added to the independence count. A strict xfail is a held finding "
+            "and is Not In Place, never Not Applicable."),
         "target": target,
         "allocated_named_procedures": allocated,
-        "executable_tests": junit["total"],
-        "four_states": four_states,
+        "independent_behaviours": {
+            "distinct_functions": len(behaviours),
+            "states": four_states,
+            "partial_coverage": partial,
+            "held_findings": held,
+        },
+        "parameter_instances": {
+            "total": junit["total"],
+            "passed": junit["instances"].get("pass", 0),
+            "failed": junit["instances"].get("fail", 0),
+            "errors": junit["instances"].get("error", 0),
+            "skipped": junit["instances"].get("skip", 0),
+            "xfail": junit["instances"].get("xfail", 0),
+            "per_module": junit["per_module"],
+        },
         "levels": LEVEL_MEANING,
         "requirements": rows,
         "level_rollup": level_roll,
@@ -178,35 +312,60 @@ def main() -> int:
     (HERE / "coverage_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
-    # Human readable markdown.
+    inst = report["parameter_instances"]
     L = []
     L.append("# ATB coverage report (four finding states)")
     L.append("")
     L.append(f"Generated from the live pytest run in test_results.xml. "
-             f"Executable tests: {junit['total']} "
-             f"(passed {junit['passed']}, failed {junit['failed']}, "
-             f"errors {junit['errors']}, skipped {junit['skipped']}).")
+             f"Independent behaviours: {len(behaviours)} distinct test functions. "
+             f"Parameter instances: {inst['total']} "
+             f"(passed {inst['passed']}, failed {inst['failed']}, "
+             f"errors {inst['errors']}, skipped {inst['skipped']}, "
+             f"xfail {inst['xfail']}).")
+    L.append("")
+    L.append("Independence is counted per distinct test function. A function run "
+             "over many vectors is one behaviour with many instances, so "
+             "instances are evidence volume and are never added to the "
+             "behaviour count.")
     L.append("")
     L.append(f"Target: {target} executable procedures. "
              f"Named roadmap (not tests): {allocated} procedures.")
     L.append("")
     L.append("## Finding states (PCI DSS model, partitions the target)")
     L.append("")
-    L.append("| State | Count | Meaning |")
+    L.append("| State | Behaviours | Meaning |")
     L.append("|---|---:|---|")
-    L.append(f"| In Place | {in_place} | executable test ran and passed |")
-    L.append(f"| Not In Place | {not_in_place} | executable test ran and failed |")
-    L.append(f"| Not Applicable | {not_applicable} | test skipped, out of scope |")
-    L.append(f"| Not Tested | {not_tested} | named but no executable case yet |")
+    L.append(f"| In Place | {in_place} | distinct function passed on every "
+             f"non skipped instance |")
+    L.append(f"| Not In Place | {not_in_place} | distinct function failed, "
+             f"errored, or carries a held finding as a strict xfail |")
+    L.append(f"| Not Applicable | {not_applicable} | every instance of the "
+             f"function was skipped, reason kept |")
+    L.append(f"| Not Tested | {not_tested} | named but no executable function yet |")
     L.append("")
+    if held:
+        L.append("## Held findings (Not In Place, not scope exclusions)")
+        L.append("")
+        L.append("| Module | Function | Instances | xfail | Reason |")
+        L.append("|---|---|---:|---:|---|")
+        for h in held:
+            reason = "; ".join(h["reasons"]).replace("|", "\\|")
+            L.append(f"| {h['module']} | {h['function']} | {h['instances']} | "
+                     f"{h['xfail_instances']} | {reason} |")
+        L.append("")
+    if partial:
+        L.append("## Partial coverage")
+        L.append("")
+        for p in partial:
+            L.append(f"- {p}: some instances skipped, the rest passed.")
+        L.append("")
     L.append("## Per requirement")
     L.append("")
-    L.append("Mapped counts are the passing executable tests that feed a "
-             "requirement at module granularity. They are shared across "
-             "requirements and are not summed to a total. Requirement level "
-             "state stays Not Tested until each allocated procedure is "
-             "individually attributed to a passing test; the In Place count "
-             "above is at procedure granularity, not requirement granularity.")
+    L.append("Mapped counts are distinct In Place functions in the modules that "
+             "feed a requirement, shared across requirements and never summed "
+             "to a total. Requirement level state stays Not Tested until each "
+             "allocated procedure is individually attributed to a passing "
+             "function.")
     L.append("")
     L.append("| Req | Lvl | Objective | Title | Allocated | Exec mapped | State |")
     L.append("|---|---|---|---|---:|---:|---|")
@@ -234,16 +393,12 @@ def main() -> int:
     L.append("")
     (HERE / "coverage_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
-    # Console summary.
-    print(f"executable tests: {junit['total']}  passed: {junit['passed']}  "
-          f"failed: {junit['failed']}  errors: {junit['errors']}  "
-          f"skipped: {junit['skipped']}")
+    print(f"distinct functions: {len(behaviours)}   "
+          f"instances: {inst['total']} (passed {inst['passed']}, "
+          f"skipped {inst['skipped']}, xfail {inst['xfail']})")
     print(f"target: {target}   named roadmap: {allocated}")
     print("four states:", four_states)
-    print(f"{'req':<4}{'lvl':<5}{'alloc':>7}{'mapped':>8}  state")
-    for row in rows:
-        print(f"{row['id']:<4}{row['level']:<5}{row['allocated']:>7}"
-              f"{row['executable_mapped']:>8}  {row['state']}")
+    print(f"held findings (xfail functions): {len(held)}   partial: {len(partial)}")
     print("wrote coverage_report.md and coverage_report.json")
     return 0
 
