@@ -1,0 +1,21 @@
+{
+  "collected": 228,
+  "passed": 228,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "all_green": true,
+  "per_module": {
+    "test_ac2_x402_receipt": 41,
+    "test_agent_guard": 45,
+    "test_rfc9421_verifier": 69,
+    "test_substrate": 73
+  },
+  "components": [
+    "algovoi_rfc9421_verifier 0.4.4",
+    "algovoi_substrate 0.5.1",
+    "algovoi-agent-guard 0.1.0",
+    "algovoi-receipt-verifier 0.1.1 (AC2/x402)"
+  ],
+  "executable_tests_collected": 228
+}
