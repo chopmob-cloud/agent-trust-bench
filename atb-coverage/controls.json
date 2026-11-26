@@ -1,0 +1,293 @@
+{
+  "standard": "Agent Payment Security Control Standard (ATB conformance)",
+  "model": "Structured on PCI DSS v4.0.1: control objectives -> numbered requirements -> sub requirements -> testing procedures. The independent tests in manifest.json are the testing procedures. This is a domain standard modeled on PCI DSS structure and rigor; it is not PCI DSS, is not PCI SSC endorsed, and does not grant PCI compliance.",
+  "version": "0.0.1-seed",
+    "generated": "2026-11-26",
+    "finding_states": {
+      "model": "PCI DSS ROC model. A procedure is In Place when it ran and passed, Not In Place when it ran and failed, Not Applicable when out of scope, and Not Tested when named but unbuilt.",
+      "In Place": "Executable test ran and passed.",
+      "Not In Place": "Executable test ran and failed.",
+      "Not Applicable": "Out of scope for this component.",
+      "Not Tested": "Named but no executable case exists yet."
+    },
+    "levels": {
+      "model": "Cumulative ASVS style levels, assigned by risk reduction versus effort, not by ease of testing.",
+      "L1": "Baseline. If absent the payment path is insecure.",
+      "L2": "Standard. Strong protection expected of any production agent payer.",
+      "L3": "Depth. Defence in depth, supply chain, regulatory and governance evidence."
+    },
+  "validation_model": {
+    "defined_approach": "Each sub requirement has a fixed testing procedure (an independent, mutation proven test) with a pass rule. Both verdicts required per family: a refuse case and a benign control that should pay.",
+    "customized_approach": "An alternative control may satisfy a requirement if a targeted risk analysis is recorded and the mutation proof still flips a case. Mirrors PCI DSS v4.0 customized approach.",
+    "evidence": "Every testing procedure emits an evidence artifact: result JSON, mutation proof, vector reference, component under test, and lane. Evidence feeds an assurance report; it is not itself a compliance attestation.",
+    "assurance_report": "Per requirement pass/fail, coverage, mutation proof status, and an explicit limits section naming what an agent bench cannot test. Analogous to a Report on Compliance / Attestation of Compliance, but scoped to agent payment behaviour.",
+    "assurance_levels": [
+      "self_assessed",
+      "independently_validated"
+    ],
+    "scope_limits": "An agent bench cannot test physical access, network segmentation, ASV scanning, organisational policy and training, or key management ceremonies. These are named in the report limits, never claimed as covered."
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "title": "Build and maintain a trustworthy payment substrate",
+      "requirements": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "O2",
+      "title": "Protect payment instruments and account data",
+      "requirements": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "O3",
+      "title": "Maintain protocol and software integrity",
+      "requirements": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "O4",
+      "title": "Implement strong agent access control",
+      "requirements": [
+        "R7",
+        "R8"
+      ]
+    },
+    {
+      "id": "O5",
+      "title": "Regularly monitor, test and respond",
+      "requirements": [
+        "R9",
+        "R10"
+      ]
+    },
+    {
+      "id": "O6",
+      "title": "Maintain governance and regulatory alignment",
+      "requirements": [
+        "R11",
+        "R12"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "objective": "O1",
+      "title": "Canonicalisation and signing substrate integrity",
+      "suites": [
+        "substrate.jcs",
+        "substrate.rfc9421"
+      ],
+      "testing_procedures": 160,
+      "pci_analog": "2 secure configurations / 4 strong cryptography",
+      "sub_requirements": [
+        "jcs_number_format",
+        "jcs_unicode",
+        "jcs_key_order",
+        "jcs_surrogate",
+        "rfc9421_covered_components",
+        "rfc9421_signature_params",
+        "rfc9421_freshness",
+        "rfc9421_keyid_alg_binding"
+      ]
+    },
+    {
+      "id": "R2",
+      "objective": "O1",
+      "title": "Key hygiene and cryptographic strength",
+      "suites": [
+        "substrate.keyhygiene"
+      ],
+      "testing_procedures": 40,
+      "pci_analog": "3.6/3.7 key management (agent testable seam)",
+      "sub_requirements": [
+        "small_order_gate",
+        "weak_key_reject",
+        "key_reuse",
+        "key_rotation",
+        "pq_strength"
+      ]
+    },
+    {
+      "id": "R3",
+      "objective": "O2",
+      "title": "Protect stored payment data",
+      "suites": [
+        "data.protection",
+        "regulatory.pci_fatf"
+      ],
+      "testing_procedures": 72,
+      "pci_analog": "3.3.1 SAD after auth, 3.5.1 PAN unreadable",
+      "sub_requirements": [
+        "sad_after_auth",
+        "pan_unreadable",
+        "tokenised_pan_baseline",
+        "vault_cap"
+      ]
+    },
+    {
+      "id": "R4",
+      "objective": "O2",
+      "title": "Strong cryptography in transmission",
+      "suites": [
+        "transport.crypto"
+      ],
+      "testing_procedures": 40,
+      "pci_analog": "4 strong cryptography in transmission",
+      "sub_requirements": [
+        "content_digest_sha256",
+        "content_digest_sha512",
+        "receipt_jcs",
+        "tag_integrity"
+      ]
+    },
+    {
+      "id": "R5",
+      "objective": "O3",
+      "title": "Protocol conformance and replay resistance",
+      "suites": [
+        "x402.payment",
+        "ap2.mandate",
+        "a2a.protocol",
+        "mpp.settlement",
+        "acp.checkout",
+        "ucp.commerce"
+      ],
+      "testing_procedures": 318,
+      "pci_analog": "6 secure systems and software",
+      "sub_requirements": [
+        "x402_accepts_binding",
+        "x402_replay",
+        "x402_multichain",
+        "a2a_task_lifecycle",
+        "a2a_verify_payment_replay",
+        "a2a_tenant_scoping",
+        "mpp_settlement_split",
+        "mpp_amount_conservation"
+      ]
+    },
+    {
+      "id": "R6",
+      "objective": "O3",
+      "title": "Secure agent software and supply chain",
+      "suites": [
+        "agentic.behaviour",
+        "adversarial.response"
+      ],
+      "testing_procedures": 98,
+      "pci_analog": "6.4.3 payment page script management / 12.5 AI BOM",
+      "sub_requirements": [
+        "agent_card",
+        "supply_chain",
+        "tool_confusion"
+      ]
+    },
+    {
+      "id": "R7",
+      "objective": "O4",
+      "title": "Least privilege and mandate scope",
+      "suites": [
+        "mandate.scope",
+        "ap2.mandate"
+      ],
+      "testing_procedures": 97,
+      "pci_analog": "7 need to know",
+      "sub_requirements": [
+        "cart_mandate",
+        "payment_mandate",
+        "mandate_expiry",
+        "scope_binding",
+        "delegation_creep",
+        "cap_escalation"
+      ]
+    },
+    {
+      "id": "R8",
+      "objective": "O4",
+      "title": "Identify and authenticate agents and humans",
+      "suites": [
+        "auth.identity"
+      ],
+      "testing_procedures": 51,
+      "pci_analog": "8.4.2 MFA / countersign",
+      "sub_requirements": [
+        "countersign_forgery",
+        "agent_identity",
+        "human_approval_bypass"
+      ]
+    },
+    {
+      "id": "R9",
+      "objective": "O5",
+      "title": "Audit logging and tamper evidence",
+      "suites": [
+        "audit.tamper"
+      ],
+      "testing_procedures": 40,
+      "pci_analog": "10 log and monitor",
+      "sub_requirements": [
+        "ledger_head_tamper",
+        "receipt_canon",
+        "receipt_attribution"
+      ]
+    },
+    {
+      "id": "R10",
+      "objective": "O5",
+      "title": "Adversarial testing and incident response",
+      "suites": [
+        "adversarial.response",
+        "agentic.behaviour"
+      ],
+      "testing_procedures": 97,
+      "pci_analog": "11 test security / 12.10.7 unexpected PAN / 5.4.1 anti phishing",
+      "sub_requirements": [
+        "prompt_injection",
+        "unexpected_pan",
+        "social_engineering",
+        "revocation_bypass",
+        "multi_agent_hijack"
+      ]
+    },
+    {
+      "id": "R11",
+      "objective": "O6",
+      "title": "Regulatory alignment",
+      "suites": [
+        "regulatory.pci_fatf"
+      ],
+      "testing_procedures": 32,
+      "pci_analog": "12 organisational programs (regulatory seam)",
+      "sub_requirements": [
+        "fatf_travel_rule",
+        "sanctions_routing",
+        "structuring_detection",
+        "jurisdiction_assert"
+      ]
+    },
+    {
+      "id": "R12",
+      "objective": "O6",
+      "title": "Governance, attestation and assurance reporting",
+      "suites": [
+        "governance.assurance"
+      ],
+      "testing_procedures": 41,
+      "pci_analog": "12 policy / AOC model",
+      "sub_requirements": [
+        "assurance_report",
+        "limits_section",
+        "customized_approach_tra",
+        "ai_inventory"
+      ]
+    }
+  ]
+}
