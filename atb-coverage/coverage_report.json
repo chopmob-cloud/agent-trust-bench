@@ -6,14 +6,101 @@
     "controls.json",
     "manifest.json"
   ],
+  "counting_rule": "Independence is a distinct test function (module plus function name). Parameter instances are evidence volume and are never added to the independence count. A strict xfail is a held finding and is Not In Place, never Not Applicable.",
   "target": 1000,
   "allocated_named_procedures": 1086,
-  "executable_tests": 228,
-  "four_states": {
-    "In Place": 228,
-    "Not In Place": 0,
-    "Not Applicable": 0,
-    "Not Tested": 772
+  "independent_behaviours": {
+    "distinct_functions": 444,
+    "states": {
+      "In Place": 440,
+      "Not In Place": 4,
+      "Not Applicable": 0,
+      "Not Tested": 556
+    },
+    "partial_coverage": [
+      "test_rfc9421_negative_vectors.test_signing_base"
+    ],
+    "held_findings": [
+      {
+        "module": "test_abuse_resistance",
+        "function": "test_build_signing_base_rejects_crlf_in_header",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "build_signing_base does not reject CR/LF in header values; signing-base line injection risk"
+        ]
+      },
+      {
+        "module": "test_ap2_constraints",
+        "function": "test_period_start_implemented_for_frequency",
+        "state": "Not In Place",
+        "instances": 2,
+        "xfail_instances": 2,
+        "reasons": [
+          "calculate_period_start returns 0.0 for this frequency; period boundary not implemented"
+        ]
+      },
+      {
+        "module": "test_ap2_payment_constraints",
+        "function": "test_budget_over_max_violates",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "budget evaluator does not flag a single charge over max when context total is below max"
+        ]
+      },
+      {
+        "module": "test_caip_edge_vectors",
+        "function": "test_caip_edge_validator_matches_spec",
+        "state": "Not In Place",
+        "instances": 102,
+        "xfail_instances": 7,
+        "reasons": [
+          "substrate rejects spec valid control vector; divergence to triage"
+        ]
+      }
+    ]
+  },
+  "parameter_instances": {
+    "total": 633,
+    "passed": 613,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 9,
+    "xfail": 11,
+    "per_module": {
+      "test_abuse_resistance": 5,
+      "test_ac2_x402_receipt": 41,
+      "test_agent_guard": 45,
+      "test_agent_guard_boundary": 6,
+      "test_ap2_checkout_constraints": 4,
+      "test_ap2_constraints": 10,
+      "test_ap2_jwt_helper": 6,
+      "test_ap2_models": 9,
+      "test_ap2_payment_constraints": 11,
+      "test_ap2_payment_evaluators": 9,
+      "test_ap2_sdjwt_helpers": 10,
+      "test_audit_aggregate": 1,
+      "test_audit_verifier_bundle": 14,
+      "test_caip_edge_vectors": 102,
+      "test_jcs_edge_vectors": 10,
+      "test_mesh_intent_negotiation": 22,
+      "test_mesh_licence": 9,
+      "test_mesh_signed_tamper": 8,
+      "test_passport_client": 12,
+      "test_passport_guard": 9,
+      "test_passport_holder": 8,
+      "test_rfc9421_negative_vectors": 53,
+      "test_rfc9421_verifier": 69,
+      "test_substrate": 73,
+      "test_substrate_binding_helpers": 8,
+      "test_substrate_chain_composite_caip": 27,
+      "test_substrate_jcs_extra": 14,
+      "test_substrate_pqc": 20,
+      "test_substrate_receipt_preimage_namespaces": 18
+    }
   },
   "levels": {
     "L1": "Baseline. If absent the payment path is insecure.",
@@ -27,7 +114,7 @@
       "objective": "O1",
       "title": "Canonicalisation and signing substrate integrity",
       "allocated": 160,
-      "executable_mapped": 142,
+      "executable_mapped": 214,
       "state": "Not Tested"
     },
     {
@@ -36,7 +123,7 @@
       "objective": "O1",
       "title": "Key hygiene and cryptographic strength",
       "allocated": 40,
-      "executable_mapped": 0,
+      "executable_mapped": 20,
       "state": "Not Tested"
     },
     {
@@ -45,7 +132,7 @@
       "objective": "O2",
       "title": "Protect stored payment data",
       "allocated": 72,
-      "executable_mapped": 0,
+      "executable_mapped": 10,
       "state": "Not Tested"
     },
     {
@@ -54,7 +141,7 @@
       "objective": "O2",
       "title": "Strong cryptography in transmission",
       "allocated": 40,
-      "executable_mapped": 110,
+      "executable_mapped": 150,
       "state": "Not Tested"
     },
     {
@@ -63,7 +150,7 @@
       "objective": "O3",
       "title": "Protocol conformance and replay resistance",
       "allocated": 318,
-      "executable_mapped": 155,
+      "executable_mapped": 215,
       "state": "Not Tested"
     },
     {
@@ -72,7 +159,7 @@
       "objective": "O3",
       "title": "Secure agent software and supply chain",
       "allocated": 98,
-      "executable_mapped": 0,
+      "executable_mapped": 9,
       "state": "Not Tested"
     },
     {
@@ -81,7 +168,7 @@
       "objective": "O4",
       "title": "Least privilege and mandate scope",
       "allocated": 97,
-      "executable_mapped": 45,
+      "executable_mapped": 109,
       "state": "Not Tested"
     },
     {
@@ -90,7 +177,7 @@
       "objective": "O4",
       "title": "Identify and authenticate agents and humans",
       "allocated": 51,
-      "executable_mapped": 45,
+      "executable_mapped": 89,
       "state": "Not Tested"
     },
     {
@@ -99,7 +186,7 @@
       "objective": "O5",
       "title": "Audit logging and tamper evidence",
       "allocated": 40,
-      "executable_mapped": 159,
+      "executable_mapped": 215,
       "state": "Not Tested"
     },
     {
@@ -108,7 +195,7 @@
       "objective": "O5",
       "title": "Adversarial testing and incident response",
       "allocated": 97,
-      "executable_mapped": 45,
+      "executable_mapped": 71,
       "state": "Not Tested"
     },
     {
@@ -126,7 +213,7 @@
       "objective": "O6",
       "title": "Governance, attestation and assurance reporting",
       "allocated": 41,
-      "executable_mapped": 0,
+      "executable_mapped": 9,
       "state": "Not Tested"
     }
   ],

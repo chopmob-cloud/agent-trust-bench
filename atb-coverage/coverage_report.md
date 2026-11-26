@@ -1,36 +1,51 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Executable tests: 228 (passed 228, failed 0, errors 0, skipped 0).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 444 distinct test functions. Parameter instances: 633 (passed 613, failed 0, errors 0, skipped 9, xfail 11).
+
+Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
 Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 ## Finding states (PCI DSS model, partitions the target)
 
-| State | Count | Meaning |
+| State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 228 | executable test ran and passed |
-| Not In Place | 0 | executable test ran and failed |
-| Not Applicable | 0 | test skipped, out of scope |
-| Not Tested | 772 | named but no executable case yet |
+| In Place | 440 | distinct function passed on every non skipped instance |
+| Not In Place | 4 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| Not Applicable | 0 | every instance of the function was skipped, reason kept |
+| Not Tested | 556 | named but no executable function yet |
+
+## Held findings (Not In Place, not scope exclusions)
+
+| Module | Function | Instances | xfail | Reason |
+|---|---|---:|---:|---|
+| test_abuse_resistance | test_build_signing_base_rejects_crlf_in_header | 1 | 1 | build_signing_base does not reject CR/LF in header values; signing-base line injection risk |
+| test_ap2_constraints | test_period_start_implemented_for_frequency | 2 | 2 | calculate_period_start returns 0.0 for this frequency; period boundary not implemented |
+| test_ap2_payment_constraints | test_budget_over_max_violates | 1 | 1 | budget evaluator does not flag a single charge over max when context total is below max |
+| test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
+
+## Partial coverage
+
+- test_rfc9421_negative_vectors.test_signing_base: some instances skipped, the rest passed.
 
 ## Per requirement
 
-Mapped counts are the passing executable tests that feed a requirement at module granularity. They are shared across requirements and are not summed to a total. Requirement level state stays Not Tested until each allocated procedure is individually attributed to a passing test; the In Place count above is at procedure granularity, not requirement granularity.
+Mapped counts are distinct In Place functions in the modules that feed a requirement, shared across requirements and never summed to a total. Requirement level state stays Not Tested until each allocated procedure is individually attributed to a passing function.
 
 | Req | Lvl | Objective | Title | Allocated | Exec mapped | State |
 |---|---|---|---|---:|---:|---|
-| R1 | L1 | O1 | Canonicalisation and signing substrate integrity | 160 | 142 | Not Tested |
-| R2 | L2 | O1 | Key hygiene and cryptographic strength | 40 | 0 | Not Tested |
-| R3 | L2 | O2 | Protect stored payment data | 72 | 0 | Not Tested |
-| R4 | L2 | O2 | Strong cryptography in transmission | 40 | 110 | Not Tested |
-| R5 | L1 | O3 | Protocol conformance and replay resistance | 318 | 155 | Not Tested |
-| R6 | L3 | O3 | Secure agent software and supply chain | 98 | 0 | Not Tested |
-| R7 | L2 | O4 | Least privilege and mandate scope | 97 | 45 | Not Tested |
-| R8 | L1 | O4 | Identify and authenticate agents and humans | 51 | 45 | Not Tested |
-| R9 | L2 | O5 | Audit logging and tamper evidence | 40 | 159 | Not Tested |
-| R10 | L3 | O5 | Adversarial testing and incident response | 97 | 45 | Not Tested |
+| R1 | L1 | O1 | Canonicalisation and signing substrate integrity | 160 | 214 | Not Tested |
+| R2 | L2 | O1 | Key hygiene and cryptographic strength | 40 | 20 | Not Tested |
+| R3 | L2 | O2 | Protect stored payment data | 72 | 10 | Not Tested |
+| R4 | L2 | O2 | Strong cryptography in transmission | 40 | 150 | Not Tested |
+| R5 | L1 | O3 | Protocol conformance and replay resistance | 318 | 215 | Not Tested |
+| R6 | L3 | O3 | Secure agent software and supply chain | 98 | 9 | Not Tested |
+| R7 | L2 | O4 | Least privilege and mandate scope | 97 | 109 | Not Tested |
+| R8 | L1 | O4 | Identify and authenticate agents and humans | 51 | 89 | Not Tested |
+| R9 | L2 | O5 | Audit logging and tamper evidence | 40 | 215 | Not Tested |
+| R10 | L3 | O5 | Adversarial testing and incident response | 97 | 71 | Not Tested |
 | R11 | L3 | O6 | Regulatory alignment | 32 | 0 | Not Tested |
-| R12 | L3 | O6 | Governance, attestation and assurance reporting | 41 | 0 | Not Tested |
+| R12 | L3 | O6 | Governance, attestation and assurance reporting | 41 | 9 | Not Tested |
 
 ## Levels (cumulative, ASVS model)
 
