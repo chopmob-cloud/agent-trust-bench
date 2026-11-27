@@ -3,15 +3,15 @@
   "metric": "parameter_instances",
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
-    "collected": 684,
-    "passed": 643,
+    "collected": 778,
+    "passed": 730,
     "failed": 0,
     "errors": 0,
     "skipped": 10,
-    "xfail": 31
+    "xfail": 38
   },
   "pytest_green": true,
-  "held_finding_instances": 31,
+  "held_finding_instances": 38,
   "all_green": false,
   "per_module_instances": {
     "test_abuse_resistance": 5,
@@ -38,6 +38,7 @@
     "test_passport_guard": 9,
     "test_passport_holder": 8,
     "test_rfc9421_jws_corpus": 29,
+    "test_rfc9421_negative_corpus": 94,
     "test_rfc9421_negative_vectors": 53,
     "test_rfc9421_verifier": 69,
     "test_substrate": 73,
@@ -49,6 +50,7 @@
   },
   "components": [
     "algovoi_rfc9421_verifier 0.4.4",
+    "algovoi_rfc9421_ecdsa 0.1.0",
     "algovoi_substrate 0.5.1",
     "algovoi-agent-guard 0.1.0",
     "algovoi-receipt-verifier 0.1.1 (AC2/x402)",

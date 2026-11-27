@@ -20,12 +20,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 474,
+    "distinct_functions": 481,
     "states": {
-      "In Place": 465,
-      "Not In Place": 9,
+      "In Place": 471,
+      "Not In Place": 10,
       "Not Applicable": 0,
-      "Not Tested": 526
+      "Not Tested": 519
     },
     "partial_coverage": [
       "test_rfc9421_jws_corpus.test_alg_confusion_refusal",
@@ -121,16 +121,26 @@
         "reasons": [
           "algovoi_rfc9421_verifier 0.4.4 has no RSA/RS256 provider; its verify_signature algorithm allowlist unconditionally refuses 'rs256' before ever inspecting the signature, so it cannot distinguish a valid RS256 signature from an invalid one -- the accept/reject accuracy this class tests cannot be demonstrated"
         ]
+      },
+      {
+        "module": "test_rfc9421_negative_corpus",
+        "function": "test_rsa_verification",
+        "state": "Not In Place",
+        "instances": 7,
+        "xfail_instances": 7,
+        "reasons": [
+          "algovoi_rfc9421_verifier has no RSA provider: verify_signature's algorithm allowlist unconditionally raises VerifyError('v0.1.0 supports ed25519 only; got ...') for any rsa-* algorithm before the signature or key is ever inspected, so accept/reject accuracy for RSA-PSS cannot be demonstrated against this package's own API. No algovoi RSA add-on package exists anywhere in this estate."
+        ]
       }
     ]
   },
   "parameter_instances": {
-    "total": 684,
-    "passed": 643,
+    "total": 778,
+    "passed": 730,
     "failed": 0,
     "errors": 0,
     "skipped": 10,
-    "xfail": 31,
+    "xfail": 38,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -156,6 +166,7 @@
       "test_passport_guard": 9,
       "test_passport_holder": 8,
       "test_rfc9421_jws_corpus": 29,
+      "test_rfc9421_negative_corpus": 94,
       "test_rfc9421_negative_vectors": 53,
       "test_rfc9421_verifier": 69,
       "test_substrate": 73,
