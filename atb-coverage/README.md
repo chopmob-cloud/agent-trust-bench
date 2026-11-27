@@ -12,6 +12,22 @@ pytest run (643 instance passes, 0 failures, 0 errors, 10 skips, 31 strict xfail
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
+## Requirement attribution
+
+controls.json allocates 1086 procedures across 12 requirements. None is
+attributed to a passing test function yet, so every requirement reports Not
+Tested and the report states 0 of 1086 attributed. Requirement state is computed
+only from procedures attributed to that requirement, never from a shared module
+count: a requirement reaches In Place only when every allocated procedure is
+attributed to a function that passes, and any attributed function that is not In
+Place makes the requirement Not In Place.
+
+Attribution lives in attributions.json beside the tool, mapping a test function
+to the procedure ids it proves, for example R1-P001. The tool refuses an unknown
+procedure id, an unknown function name, and a procedure attributed twice, so the
+map cannot quietly lose or double count evidence. The file is absent today, which
+is why the report says so rather than implying a clean sheet.
+
 The results file records pytest_green true, since there are no failures and no errors,
 and all_green false, because 31 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.

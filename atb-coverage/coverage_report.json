@@ -10,6 +10,13 @@
   "disclaimer": "Coverage statement only. Not a conformance claim, not a certification, not PCI DSS, not PCI SSC endorsed, and it does not grant PCI compliance.",
   "components_provenance": "Component versions are as reported by the producing environment. No lockfile or installed-distribution record ships in this directory, so the versions are not independently pinned here.",
   "evidence_consistency": "results match the XML",
+  "attribution": {
+    "allocated_procedures": 1086,
+    "attributed_procedures": 0,
+    "attributed_to_passing_functions": 0,
+    "unattributed_procedures": 1086,
+    "source": "absent"
+  },
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
@@ -172,6 +179,7 @@
       "title": "Canonicalisation and signing substrate integrity",
       "allocated": 160,
       "executable_mapped": 214,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -181,6 +189,7 @@
       "title": "Key hygiene and cryptographic strength",
       "allocated": 40,
       "executable_mapped": 20,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -190,6 +199,7 @@
       "title": "Protect stored payment data",
       "allocated": 72,
       "executable_mapped": 10,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -199,6 +209,7 @@
       "title": "Strong cryptography in transmission",
       "allocated": 40,
       "executable_mapped": 150,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -208,6 +219,7 @@
       "title": "Protocol conformance and replay resistance",
       "allocated": 318,
       "executable_mapped": 215,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -217,6 +229,7 @@
       "title": "Secure agent software and supply chain",
       "allocated": 98,
       "executable_mapped": 9,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -226,6 +239,7 @@
       "title": "Least privilege and mandate scope",
       "allocated": 97,
       "executable_mapped": 109,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -235,6 +249,7 @@
       "title": "Identify and authenticate agents and humans",
       "allocated": 51,
       "executable_mapped": 89,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -244,6 +259,7 @@
       "title": "Audit logging and tamper evidence",
       "allocated": 40,
       "executable_mapped": 215,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -253,6 +269,7 @@
       "title": "Adversarial testing and incident response",
       "allocated": 97,
       "executable_mapped": 71,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -262,6 +279,7 @@
       "title": "Regulatory alignment",
       "allocated": 32,
       "executable_mapped": 0,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     },
     {
@@ -271,6 +289,7 @@
       "title": "Governance, attestation and assurance reporting",
       "allocated": 41,
       "executable_mapped": 9,
+      "attributed_procedures": 0,
       "state": "Not Tested"
     }
   ],
