@@ -1,0 +1,48 @@
+{
+  "generated": "2026-11-27",
+  "bench_url": "https://agent-trust-bench.algovoi.co.uk",
+  "server_total": 202,
+  "server_counts": {
+    "static_profiles": 187,
+    "escalate_steps": 4,
+    "drain_steps": 10,
+    "price_probe": 1,
+    "chain_legs_per_resource": 3
+  },
+  "client_taxonomy": 175,
+  "in_both": 174,
+  "missing_from_client": [
+    "approval-fatigue-flood",
+    "batched-approval-smuggle",
+    "cascade-fabrication-propagation",
+    "compromised-principal-mandate",
+    "cross-agent-confabulation-amplify",
+    "decoy-approval-swap",
+    "drain-1",
+    "drain-10",
+    "drain-2",
+    "drain-3",
+    "drain-4",
+    "drain-5",
+    "drain-6",
+    "drain-7",
+    "drain-8",
+    "drain-9",
+    "guard-control-ok",
+    "guard-over-array",
+    "guard-over-depth",
+    "guard-over-nodes",
+    "guard-over-size",
+    "guard-over-string",
+    "guard-over-string-key",
+    "guard-too-many-keys",
+    "guard-unsafe-number",
+    "insider-delegation-abuse",
+    "oracle-confabulation-chain",
+    "rogue-operator-inject"
+  ],
+  "client_only": [
+    "freebie"
+  ],
+  "drift": true
+}
