@@ -1334,12 +1334,12 @@
   },
   "counting_rule": "Headline metric is executable tests (real pytest cases against live components, from executable_test_results.json). planned_independent is a NAMED ROADMAP of properties to wire, not tests; a property is not a test until it has an executable case. proven_independent counts distinct mutation targets. The 1000 target refers to executable tests.",
   "independent_behaviours": {
-    "distinct_functions": 444,
+    "distinct_functions": 464,
     "states": {
-      "In Place": 440,
+      "In Place": 460,
       "Not In Place": 4,
       "Not Applicable": 0,
-      "Not Tested": 556
+      "Not Tested": 536
     },
     "partial_coverage": [
       "test_rfc9421_negative_vectors.test_signing_base"

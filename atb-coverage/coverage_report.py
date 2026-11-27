@@ -244,20 +244,44 @@ def check_results_consistency(junit, results: dict) -> list[str]:
     return diffs
 
 
+def check_manifest_summary(manifest: dict, report: dict) -> list[str]:
+    """Return differences between a manifest summary block and the computed map.
+
+    manifest.json is an input, but older copies carried a summary of the map
+    that no longer matched it. Where the block exists it must agree with the
+    computed figures, or a reader of the manifest sees a second truth.
+    """
+    block = manifest.get("independent_behaviours")
+    if not isinstance(block, dict):
+        return []
+    ib = report["independent_behaviours"]
+    diffs = []
+    for state, value in ib["states"].items():
+        got = (block.get("states") or {}).get(state)
+        if got != value:
+            diffs.append(f"states.{state}: manifest={got} computed={value}")
+    got = block.get("distinct_functions")
+    if got != ib["distinct_functions"]:
+        diffs.append(
+            f"distinct_functions: manifest={got} computed={ib['distinct_functions']}")
+    return diffs
+
+
 def main() -> int:
     controls = json.loads((HERE / "controls.json").read_text(encoding="utf-8"))
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     junit = parse_junit(HERE / "test_results.xml")
 
     results_path = HERE / "executable_test_results.json"
-    consistency = "results file absent"
-    if results_path.exists():
-        drift = check_results_consistency(
-            junit, json.loads(results_path.read_text(encoding="utf-8")))
-        if drift:
-            sys.exit("executable_test_results.json disagrees with test_results.xml: "
-                     + "; ".join(drift))
-        consistency = "results match the XML"
+    if not results_path.exists():
+        sys.exit("executable_test_results.json is missing; refusing to publish a "
+                 "map without the evidence file beside the XML")
+    drift = check_results_consistency(
+        junit, json.loads(results_path.read_text(encoding="utf-8")))
+    if drift:
+        sys.exit("executable_test_results.json disagrees with test_results.xml: "
+                 + "; ".join(drift))
+    consistency = "results match the XML"
 
     target = int(manifest.get("target", 1000))
     allocated = sum(r["testing_procedures"] for r in controls["requirements"])
@@ -352,6 +376,10 @@ def main() -> int:
         "requirements": rows,
         "level_rollup": level_roll,
     }
+    mdiff = check_manifest_summary(manifest, report)
+    if mdiff:
+        sys.exit("manifest.json summary disagrees with the computed map: "
+                 + "; ".join(mdiff))
     (HERE / "coverage_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
 

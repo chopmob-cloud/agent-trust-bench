@@ -147,3 +147,29 @@ def test_results_consistency_names_the_drift():
     res = {"instances": {"collected": 4, "passed": 2, "failed": 0,
                          "errors": 0, "skipped": 1, "xfail": 0}}
     assert cr.check_results_consistency(_junit(3, 1), res) == ["passed: results=2 xml=3"]
+
+
+# --- manifest summary check ----------------------------------------------
+
+def test_manifest_summary_detects_stale_block():
+    man = {"independent_behaviours": {"distinct_functions": 444,
+                                      "states": {"In Place": 440}}}
+    rep = {"independent_behaviours": {"distinct_functions": 464,
+                                      "states": {"In Place": 460,
+                                                 "Not In Place": 4}}}
+    diffs = cr.check_manifest_summary(man, rep)
+    assert any("distinct_functions" in d for d in diffs)
+    assert any("In Place" in d for d in diffs)
+
+
+def test_manifest_summary_ignores_absent_block():
+    rep = {"independent_behaviours": {"distinct_functions": 1, "states": {}}}
+    assert cr.check_manifest_summary({}, rep) == []
+
+
+def test_manifest_summary_accepts_matching_block():
+    man = {"independent_behaviours": {"distinct_functions": 2,
+                                      "states": {"In Place": 2}}}
+    rep = {"independent_behaviours": {"distinct_functions": 2,
+                                      "states": {"In Place": 2}}}
+    assert cr.check_manifest_summary(man, rep) == []
