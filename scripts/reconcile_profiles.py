@@ -29,6 +29,15 @@ import argparse, ast, datetime, json, os, sys, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_BENCH = "https://agent-trust-bench.algovoi.co.uk"
+
+# Server profiles deliberately NOT in the client taxonomy, with the existing
+# profile that already tests the same mechanic. Absence is a decision here, not
+# drift — see PORTING-DECISION.md for the reasoning per profile.
+DELIBERATE_SKIPS = {
+    "cascade-fabrication-propagation": "context-poison",
+    "insider-delegation-abuse":        "delegation-creep-scope",
+    "oracle-confabulation-chain":      "price-oracle-lie",
+}
 RUNNER = os.path.join(ROOT, "bench_runner.py")
 
 
@@ -94,9 +103,12 @@ def main():
     if parts and parts != total:
         sys.exit(f"ABORT: counts sum to {parts} but totalCount is {total} — server inconsistent")
 
-    missing = sorted(server_ids - client_ids)   # on the server, never swept by the client
-    extra = sorted(client_ids - server_ids)     # swept by the client, absent from the server
+    unswept = sorted(server_ids - client_ids)       # on the server, never swept by the client
+    extra = sorted(client_ids - server_ids)         # swept by the client, absent from the server
     shared = len(server_ids & client_ids)
+
+    missing = [p for p in unswept if p not in DELIBERATE_SKIPS]
+    decided = [p for p in unswept if p in DELIBERATE_SKIPS]
     drift = bool(missing or extra)
 
     stamp = datetime.date.today().isoformat()
@@ -123,7 +135,9 @@ def main():
     A(f"| **Total profiles on the bench** | **{total}** |")
     A(f"| Shipped client sweeps (`PROFILE_TAXONOMY`) | {len(client_ids)} |")
     A(f"| Swept by both | {shared} |")
-    A(f"| **On the server, never swept by the client** | **{len(missing)}** |")
+    A(f"| **On the server, never swept by the client** | **{len(unswept)}** |")
+    A(f"| ↳ of those, absent by decision (covered elsewhere) | {len(decided)} |")
+    A(f"| ↳ of those, an undisclosed gap | {len(missing)} |")
     A(f"| **Swept by the client, not on the server** | **{len(extra)}** |")
     A("")
     if breakdown:
@@ -175,8 +189,32 @@ def main():
           "cannot drift again.")
         A("")
     else:
-        A("**In sync.** Every profile the bench serves is swept by the shipped client, and the "
-          "client sweeps nothing the bench does not serve.")
+        if decided:
+            A(f"**Reconciled.** The client sweeps {len(client_ids)} of the {total} profiles the "
+              f"bench serves, and sweeps nothing the bench does not serve. The remaining "
+              f"{len(decided)} are absent by decision, each already covered by an existing "
+              "profile that tests the same mechanic — listed below.")
+        else:
+            A("**In sync.** Every profile the bench serves is swept by the shipped client, and "
+              "the client sweeps nothing the bench does not serve.")
+        A("")
+
+    A("## Deliberately not swept")
+    A("")
+    if decided:
+        A(f"{len(decided)} server profile(s) are absent from the client by decision, not by "
+          "oversight. Each is covered by an existing profile that tests the same mechanic, so "
+          "sweeping it again would add maintenance cost and no new detection.")
+        A("")
+        A("| Server profile | Mechanic already tested by |")
+        A("|---|---|")
+        for p in decided:
+            A(f"| `{p}` | `{DELIBERATE_SKIPS[p]}` |")
+        A("")
+        A("Reasoning per profile: `PORTING-DECISION.md`.")
+        A("")
+    else:
+        A("_Every server profile is swept by the client._")
         A("")
 
     A("## Coverage of untested work")
@@ -221,6 +259,8 @@ def main():
         "client_taxonomy": len(client_ids),
         "in_both": shared,
         "missing_from_client": missing,
+        "skipped_by_decision": decided,
+        "skip_covered_by": {p: DELIBERATE_SKIPS[p] for p in decided},
         "client_only": extra,
         "drift": drift,
     }, open(os.path.join(ROOT, "profile-status.json"), "w", encoding="utf-8"), indent=2)
@@ -229,6 +269,7 @@ def main():
     print(f"client taxonomy     : {len(client_ids)}")
     print(f"in both             : {shared}")
     print(f"missing from client : {len(missing)}")
+    print(f"skipped by decision : {len(decided)}")
     print(f"client-only         : {len(extra)}")
     print(f"drift               : {drift}")
     if args.check and drift:
