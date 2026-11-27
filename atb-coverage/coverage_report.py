@@ -318,6 +318,22 @@ def requirement_state(allocated: int, attributed: set[str],
     return "In Place" if attributed <= passing else "Not In Place"
 
 
+def unauthored_procedures(attrib: dict, procedures: dict) -> list[str]:
+    """Attribution may only point at procedures whose text has been written.
+
+    controls.json allocates procedures as counts, so an id space can be
+    generated, but attributing a test function to R1-P017 means nothing until
+    somebody has written down what R1-P017 requires. Until then the honest
+    position is zero attributed, not a number that looks like progress.
+    """
+    if not attrib:
+        return []
+    if not procedures:
+        return sorted({pid for pids in attrib.values() for pid in pids})
+    return sorted({pid for pids in attrib.values() for pid in pids
+                   if pid not in procedures})
+
+
 def main() -> int:
     controls = json.loads((HERE / "controls.json").read_text(encoding="utf-8"))
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -359,6 +375,15 @@ def main() -> int:
     errors = attribution_errors(attrib, valid_ids, functions)
     if errors:
         sys.exit("attributions.json is not usable: " + "; ".join(errors))
+    procedures_path = HERE / "procedures.json"
+    procedures = (json.loads(procedures_path.read_text(encoding="utf-8"))
+                  if procedures_path.exists() else {})
+    unauthored = unauthored_procedures(attrib, procedures)
+    if unauthored:
+        sys.exit("attribution names procedures with no authored requirement text: "
+                 + ", ".join(unauthored[:10])
+                 + (f" and {len(unauthored) - 10} more" if len(unauthored) > 10 else "")
+                 + "; write procedures.json before attributing them")
     passing_functions = {".".join(k) for k, v in behaviours.items()
                          if v == "In Place"}
     per_req_attr = {r["id"]: set() for r in controls["requirements"]}
@@ -440,6 +465,7 @@ def main() -> int:
             "attributed_procedures": len(attributed_ids),
             "attributed_to_passing_functions": len(passing_ids),
             "unattributed_procedures": allocated - len(attributed_ids),
+            "authored_procedures": len(procedures),
             "source": "attributions.json" if attrib_path.exists() else "absent",
         },
         "target": target,
