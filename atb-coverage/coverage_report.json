@@ -21,12 +21,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 806,
+    "distinct_functions": 859,
     "states": {
-      "In Place": 791,
-      "Not In Place": 15,
+      "In Place": 841,
+      "Not In Place": 18,
       "Not Applicable": 0,
-      "Not Tested": 194
+      "Not Tested": 141
     },
     "partial_coverage": [
       "test_webbotauth_corpus.test_wba_directory_ssrf"
@@ -133,6 +133,36 @@
         ]
       },
       {
+        "module": "test_passport_credentials",
+        "function": "test_an_inverted_validity_window_is_refused",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "a validity window with valid_until before valid_from is accepted and hashed into the passport reference, so an already-expired passport can be issued and nothing in the issuer path objects"
+        ]
+      },
+      {
+        "module": "test_payment_receipts",
+        "function": "test_an_unknown_canon_version_is_refused",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "canon_version is stored unchecked, so a receipt can claim a canonical form 'v2' that does not exist and no reader can reproduce it"
+        ]
+      },
+      {
+        "module": "test_payment_receipts",
+        "function": "test_an_unparseable_payment_reference_is_refused",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "neither builder validates the payment reference format, so original_payment_ref='x' and settled_payment_ref='x' are accepted even though every other reference in the estate is a sha256 hex string"
+        ]
+      },
+      {
         "module": "test_revocation_and_cancellation",
         "function": "test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref",
         "state": "Not In Place",
@@ -185,12 +215,12 @@
     ]
   },
   "parameter_instances": {
-    "total": 1186,
-    "passed": 1163,
+    "total": 1288,
+    "passed": 1262,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 22,
+    "xfail": 25,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -213,6 +243,7 @@
       "test_audit_verifier_bundle": 14,
       "test_audit_verifier_gaps": 29,
       "test_avm_proofpack_bundles": 19,
+      "test_binding_refs": 34,
       "test_bpverify_range_proof": 21,
       "test_caip_edge_vectors": 102,
       "test_compliance_gate_screening": 12,
@@ -227,9 +258,11 @@
       "test_mesh_licence_negotiation_extra": 15,
       "test_mesh_signed_tamper": 8,
       "test_passport_client": 12,
+      "test_passport_credentials": 35,
       "test_passport_guard": 9,
       "test_passport_holder": 8,
       "test_passport_revocation_expiry": 25,
+      "test_payment_receipts": 33,
       "test_pqc_mldsa_corpus": 9,
       "test_receipt_verifier_jws_errors": 14,
       "test_revocation_and_cancellation": 31,

@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-791 independent behaviours In Place, 15 Not In Place, 0 Not Applicable, and 194 Not
+841 independent behaviours In Place, 18 Not In Place, 0 Not Applicable, and 141 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 806 distinct functions and 1,186 parameter instances from a real
-pytest run (1,163 instance passes, 0 failures, 0 errors, 1 skip, 22 strict xfail, exit 0).
+test_results.xml holds 859 distinct functions and 1,288 parameter instances from a real
+pytest run (1,262 instance passes, 0 failures, 0 errors, 1 skip, 25 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 22 strict xfail instances are held findings rather than
+and all_green false, because 25 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 15 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 18 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -52,6 +52,9 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_doc_archive_recovery | test_restore_encryptor_refuses_a_master_that_is_not_the_archive_key | restore_encryptor never validates the supplied secret against the envelope sentinel, so a wrong key of any length is accepted and fails later as an undecryptable archive |
 | test_zkp_receipts | test_an_impossible_validity_window_is_refused | verify_zkp_receipt never reads issued_at, so a receipt dated in the future or with expires_at before issued_at verifies while expiry is still ahead of now |
 | test_zkp_receipts | test_an_unsupported_chain_is_refused | PaymentReceipt.chain is a Literal type that dataclasses do not enforce and the verifier only checks non-emptiness, so a receipt naming 'dogecoin' verifies |
+| test_payment_receipts | test_an_unparseable_payment_reference_is_refused | neither refund nor settlement validates the payment reference format, so 'x' is accepted where every other reference in the estate is sha256 hex |
+| test_payment_receipts | test_an_unknown_canon_version_is_refused | canon_version is stored unchecked, so a receipt can claim a canonical form 'v2' that does not exist |
+| test_passport_credentials | test_an_inverted_validity_window_is_refused | a validity window with valid_until before valid_from is accepted and hashed into the passport reference, so an already-expired passport can be issued |
 
 One function is partially covered: the Web Bot Auth SSRF class skips one vector because no installed component inspects URL userinfo, and running the fetch to prove it would need a real outbound connection.
 
@@ -61,7 +64,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-55 test modules across 24 components. Ten are published wheels, installed at
+58 test modules across 30 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,

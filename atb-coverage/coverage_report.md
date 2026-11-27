@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 806 distinct test functions. Parameter instances: 1186 (passed 1163, failed 0, errors 0, skipped 1, xfail 22).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 859 distinct test functions. Parameter instances: 1288 (passed 1262, failed 0, errors 0, skipped 1, xfail 25).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 791 | distinct function passed on every non skipped instance |
-| Not In Place | 15 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 841 | distinct function passed on every non skipped instance |
+| Not In Place | 18 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 194 | named but no executable function yet |
+| Not Tested | 141 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -29,6 +29,9 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
 | test_doc_archive_recovery | test_a_complete_share_set_reconstructs_the_secret | 1 | 1 | passing all n shares is refused: SLIP-39 groups expect exactly the threshold, so a user holding the complete share set cannot recover and is locked out by having too many shares rather than too few |
 | test_doc_archive_recovery | test_restore_encryptor_refuses_a_master_that_is_not_the_archive_key | 1 | 1 | restore_encryptor checks only that the envelope names an archive key and never validates the supplied secret against the envelope sentinel, so a wrong key of any length is accepted and the failure surfaces later as an undecryptable archive rather than at restore |
+| test_passport_credentials | test_an_inverted_validity_window_is_refused | 1 | 1 | a validity window with valid_until before valid_from is accepted and hashed into the passport reference, so an already-expired passport can be issued and nothing in the issuer path objects |
+| test_payment_receipts | test_an_unknown_canon_version_is_refused | 1 | 1 | canon_version is stored unchecked, so a receipt can claim a canonical form 'v2' that does not exist and no reader can reproduce it |
+| test_payment_receipts | test_an_unparseable_payment_reference_is_refused | 1 | 1 | neither builder validates the payment reference format, so original_payment_ref='x' and settled_payment_ref='x' are accepted even though every other reference in the estate is a sha256 hex string |
 | test_revocation_and_cancellation | test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref | 1 | 1 | the module docstring says mandate_ref is a content-addressed sha256 ref, but build_cancellation_receipt only requires a non-empty string, so 'not-a-ref' is accepted and a receipt can name a mandate that no hash could resolve |
 | test_revocation_and_cancellation | test_null_previous_ref_is_a_domain_error | 1 | 1 | prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a caller passing a null from JSON gets an unhandled exception type rather than a domain error |
 | test_webbotauth_corpus | test_wba_freshness | 7 | 1 | boundary-semantics mismatch, not a missing feature: check_freshness treats 'expires' as an inclusive bound (now <= expires passes, since it rejects only now > expires + max_skew_seconds); this corpus vector defines expires as exclusive (now == expires is already expired). No max_skew_seconds/enforce_expires knob makes the bound exclusive, so the real check accepts this vector when the corpus expects rejection. |
