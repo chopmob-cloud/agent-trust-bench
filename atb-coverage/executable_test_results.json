@@ -3,15 +3,15 @@
   "metric": "parameter_instances",
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
-    "collected": 1186,
-    "passed": 1163,
+    "collected": 1288,
+    "passed": 1262,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 22
+    "xfail": 25
   },
   "pytest_green": true,
-  "held_finding_instances": 22,
+  "held_finding_instances": 25,
   "all_green": false,
   "per_module_instances": {
     "test_abuse_resistance": 5,
@@ -35,6 +35,7 @@
     "test_audit_verifier_bundle": 14,
     "test_audit_verifier_gaps": 29,
     "test_avm_proofpack_bundles": 19,
+    "test_binding_refs": 34,
     "test_bpverify_range_proof": 21,
     "test_caip_edge_vectors": 102,
     "test_compliance_gate_screening": 12,
@@ -49,9 +50,11 @@
     "test_mesh_licence_negotiation_extra": 15,
     "test_mesh_signed_tamper": 8,
     "test_passport_client": 12,
+    "test_passport_credentials": 35,
     "test_passport_guard": 9,
     "test_passport_holder": 8,
     "test_passport_revocation_expiry": 25,
+    "test_payment_receipts": 33,
     "test_pqc_mldsa_corpus": 9,
     "test_receipt_verifier_jws_errors": 14,
     "test_revocation_and_cancellation": 31,
@@ -94,6 +97,12 @@
     "algovoi-command-center-totp 0.1.2 (editable source checkout, not a published wheel)",
     "algovoi-doc-archive 0.1.1 (editable source checkout, not a published wheel)",
     "algovoi-bpverify 0.1.0 (native extension, zero-knowledge range proofs)",
-    "algovoi-zkp-receipt 0.1.0 (editable source checkout, ZKP receipt verification)"
+    "algovoi-zkp-receipt 0.1.0 (editable source checkout, ZKP receipt verification)",
+    "algovoi-policy-binding 0.1.0 (editable source checkout, policy refs)",
+    "algovoi-screen-ref 0.1.0 (editable source checkout, screen binding refs)",
+    "algovoi-a2a-journey 0.1.0 (editable source checkout, journey refs)",
+    "algovoi-refund-receipt 0.1.0 (editable source checkout)",
+    "algovoi-settlement-attestation 0.1.0 (editable source checkout)",
+    "algovoi-kyc-passport 0.1.0 (editable source checkout)"
   ]
 }
