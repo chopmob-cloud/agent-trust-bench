@@ -223,3 +223,18 @@ def test_requirement_state_uses_the_weakest_evidence():
                                 {"R1-P001", "R1-P002"}) == "In Place"
     assert cr.requirement_state(2, {"R1-P001", "R1-P002"},
                                 {"R1-P001"}) == "Not In Place"
+
+
+# --- authored procedure text ----------------------------------------------
+
+def test_unauthored_procedures_flags_missing_text():
+    assert cr.unauthored_procedures({"m.f": ["R1-P001"]}, {}) == ["R1-P001"]
+
+
+def test_unauthored_procedures_accepts_authored():
+    assert cr.unauthored_procedures({"m.f": ["R1-P001"]},
+                                    {"R1-P001": "verify the signing base"}) == []
+
+
+def test_unauthored_procedures_ignores_empty_attribution():
+    assert cr.unauthored_procedures({}, {}) == []
