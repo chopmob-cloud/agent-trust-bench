@@ -173,3 +173,18 @@ def test_manifest_summary_accepts_matching_block():
     rep = {"independent_behaviours": {"distinct_functions": 2,
                                       "states": {"In Place": 2}}}
     assert cr.check_manifest_summary(man, rep) == []
+
+
+def test_manifest_summary_detects_stale_instance_block():
+    man = {"executable_tests": {"instances": {"collected": 653, "passed": 633}}}
+    rep = {"independent_behaviours": {"distinct_functions": 1, "states": {}},
+           "parameter_instances": {"total": 684, "passed": 643}}
+    diffs = cr.check_manifest_summary(man, rep)
+    assert "executable_tests.instances.collected: manifest=653 computed=684" in diffs
+    assert "executable_tests.instances.passed: manifest=633 computed=643" in diffs
+
+
+def test_manifest_summary_ignores_absent_instance_block():
+    rep = {"independent_behaviours": {"distinct_functions": 1, "states": {}},
+           "parameter_instances": {}}
+    assert cr.check_manifest_summary({}, rep) == []

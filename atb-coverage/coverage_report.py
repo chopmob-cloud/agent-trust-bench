@@ -251,19 +251,29 @@ def check_manifest_summary(manifest: dict, report: dict) -> list[str]:
     that no longer matched it. Where the block exists it must agree with the
     computed figures, or a reader of the manifest sees a second truth.
     """
+    diffs: list[str] = []
     block = manifest.get("independent_behaviours")
-    if not isinstance(block, dict):
-        return []
-    ib = report["independent_behaviours"]
-    diffs = []
-    for state, value in ib["states"].items():
-        got = (block.get("states") or {}).get(state)
-        if got != value:
-            diffs.append(f"states.{state}: manifest={got} computed={value}")
-    got = block.get("distinct_functions")
-    if got != ib["distinct_functions"]:
-        diffs.append(
-            f"distinct_functions: manifest={got} computed={ib['distinct_functions']}")
+    ib = report.get("independent_behaviours") or {}
+    if isinstance(block, dict):
+        for state, value in (ib.get("states") or {}).items():
+            got = (block.get("states") or {}).get(state)
+            if got != value:
+                diffs.append(f"states.{state}: manifest={got} computed={value}")
+        got = block.get("distinct_functions")
+        if got != ib.get("distinct_functions"):
+            diffs.append(
+                f"distinct_functions: manifest={got} computed={ib.get('distinct_functions')}")
+    # The manifest also carries a nested executable_tests block. A stale copy
+    # there is just as misleading as a stale state count, so it is checked too.
+    et = (manifest.get("executable_tests") or {}).get("instances") or {}
+    pi = report.get("parameter_instances") or {}
+    for key, report_key in (("collected", "total"), ("passed", "passed"),
+                            ("failed", "failed"), ("errors", "errors"),
+                            ("skipped", "skipped"), ("xfail", "xfail")):
+        if key in et and et[key] != pi.get(report_key):
+            diffs.append(
+                f"executable_tests.instances.{key}: manifest={et[key]} "
+                f"computed={pi.get(report_key)}")
     return diffs
 
 

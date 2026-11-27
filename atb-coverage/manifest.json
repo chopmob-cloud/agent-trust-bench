@@ -1274,15 +1274,15 @@
     "metric": "parameter_instances",
     "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
     "instances": {
-      "collected": 653,
-      "passed": 633,
+      "collected": 684,
+      "passed": 643,
       "failed": 0,
       "errors": 0,
-      "skipped": 9,
-      "xfail": 11
+      "skipped": 10,
+      "xfail": 31
     },
     "pytest_green": true,
-    "held_finding_instances": 11,
+    "held_finding_instances": 31,
     "all_green": false,
     "per_module_instances": {
       "test_abuse_resistance": 5,
@@ -1297,7 +1297,7 @@
       "test_ap2_payment_constraints": 11,
       "test_ap2_payment_evaluators": 9,
       "test_ap2_sdjwt_helpers": 10,
-      "test_atb_site_live": 13,
+      "test_atb_site_live": 15,
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
       "test_caip_edge_vectors": 102,
@@ -1308,6 +1308,7 @@
       "test_passport_client": 12,
       "test_passport_guard": 9,
       "test_passport_holder": 8,
+      "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_vectors": 53,
       "test_rfc9421_verifier": 69,
       "test_substrate": 73,
