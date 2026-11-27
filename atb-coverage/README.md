@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-486 independent behaviours In Place, 4 Not In Place, 0 Not Applicable, and 510 Not
+492 independent behaviours In Place, 4 Not In Place, 0 Not Applicable, and 504 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 490 distinct functions and 756 parameter instances from a real
-pytest run (745 instance passes, 0 failures, 0 errors, 0 skips, 11 strict xfail, exit 0).
+test_results.xml holds 496 distinct functions and 783 parameter instances from a real
+pytest run (772 instance passes, 0 failures, 0 errors, 0 skips, 11 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -50,7 +50,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-34 test modules across 16 components. Ten are published wheels, installed at
+35 test modules across 16 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,
