@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 474 distinct test functions. Parameter instances: 684 (passed 643, failed 0, errors 0, skipped 10, xfail 31).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 481 distinct test functions. Parameter instances: 778 (passed 730, failed 0, errors 0, skipped 10, xfail 38).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 465 | distinct function passed on every non skipped instance |
-| Not In Place | 9 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 471 | distinct function passed on every non skipped instance |
+| Not In Place | 10 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 526 | named but no executable function yet |
+| Not Tested | 519 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -28,6 +28,7 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_rfc9421_jws_corpus | test_es256_verify | 5 | 5 | algovoi_rfc9421_verifier 0.4.4 has no ECDSA/ES256 provider (its own verify.py docstring lists 'ECDSA-P256' as roadmap); the algorithm allowlist unconditionally refuses 'es256' before inspecting the signature, so accept/reject accuracy cannot be demonstrated |
 | test_rfc9421_jws_corpus | test_kid_selection | 3 | 3 | algovoi_rfc9421_verifier exposes no keyset/kid-selection API -- verify_signature/verify_request take one explicit public_key chosen by the caller, so RFC 7515 kid-based key selection cannot be exercised; separately, all three jws_kid vectors are RS256 |
 | test_rfc9421_jws_corpus | test_rs256_verify | 4 | 4 | algovoi_rfc9421_verifier 0.4.4 has no RSA/RS256 provider; its verify_signature algorithm allowlist unconditionally refuses 'rs256' before ever inspecting the signature, so it cannot distinguish a valid RS256 signature from an invalid one -- the accept/reject accuracy this class tests cannot be demonstrated |
+| test_rfc9421_negative_corpus | test_rsa_verification | 7 | 7 | algovoi_rfc9421_verifier has no RSA provider: verify_signature's algorithm allowlist unconditionally raises VerifyError('v0.1.0 supports ed25519 only; got ...') for any rsa-* algorithm before the signature or key is ever inspected, so accept/reject accuracy for RSA-PSS cannot be demonstrated against this package's own API. No algovoi RSA add-on package exists anywhere in this estate. |
 
 ## Partial coverage
 

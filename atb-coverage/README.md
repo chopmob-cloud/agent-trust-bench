@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-465 independent behaviours In Place, 9 Not In Place, 0 Not Applicable, and 526 Not
+471 independent behaviours In Place, 10 Not In Place, 0 Not Applicable, and 519 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 474 distinct functions and 684 parameter instances from a real
-pytest run (643 instance passes, 0 failures, 0 errors, 10 skips, 31 strict xfail, exit 0).
+test_results.xml holds 481 distinct functions and 778 parameter instances from a real
+pytest run (730 instance passes, 0 failures, 0 errors, 10 skips, 38 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 31 strict xfail instances are held findings rather than
+and all_green false, because 38 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 9 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 10 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -46,6 +46,7 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_rfc9421_jws_corpus | test_es256_verify | no ECDSA P-256 provider, listed as roadmap in the verifier, ES256 refused unconditionally |
 | test_rfc9421_jws_corpus | test_crit_header_handling | no crit parameter handling and no JWS header parser |
 | test_rfc9421_jws_corpus | test_kid_selection | no keyset or kid selection API, callers pass one explicit public key |
+| test_rfc9421_negative_corpus | test_rsa_verification | no RSA provider anywhere in the estate, so an RSA-PSS signature cannot be told from a forgery |
 
 Two functions are In Place with partial coverage. test_signing_base skips 9 of its 18
 instances because those vectors omit the signing parameters the build requires, and
@@ -58,7 +59,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-32 test modules across 12 components: algovoi_rfc9421_verifier 0.4.4, algovoi_substrate
+33 test modules across 13 components: algovoi_rfc9421_verifier 0.4.4 and its algovoi_rfc9421_ecdsa 0.1.0 add-on, algovoi_substrate
 0.5.1, algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
 algovoi_substrate_pqc, algovoi-audit-verifier, algovoi-mesh, the AP2 SDK (SD JWT, JWT
 helper, constraints, models), algovoi-passport-client, algovoi-passport-sdk, the
