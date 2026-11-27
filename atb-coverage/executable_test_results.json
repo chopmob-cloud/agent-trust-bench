@@ -49,18 +49,18 @@
     "test_substrate_receipt_preimage_namespaces": 18
   },
   "components": [
-    "algovoi_rfc9421_verifier 0.4.4",
-    "algovoi_rfc9421_ecdsa 0.1.0",
-    "algovoi_substrate 0.5.1",
-    "algovoi-agent-guard 0.1.0",
-    "algovoi-receipt-verifier 0.1.1 (AC2/x402)",
-    "algovoi_substrate_pqc",
-    "algovoi-audit-verifier",
-    "algovoi-mesh",
-    "ap2 sdk (sdjwt, jwt_helper, constraints, models)",
-    "algovoi-passport-client",
-    "algovoi-passport-sdk",
-    "algovoi-atb models",
+    "algovoi-rfc9421-verifier 0.4.4 (published wheel)",
+    "algovoi-rfc9421-ecdsa 0.1.0 (published wheel)",
+    "algovoi-substrate 0.5.1 (published wheel)",
+    "algovoi-agent-guard 0.1.0 (published wheel)",
+    "algovoi-receipt-verifier 0.1.1 (published wheel, AC2/x402)",
+    "algovoi-audit-verifier 0.1.2 (published wheel)",
+    "algovoi-substrate-pqc 0.1.2 (published wheel)",
+    "algovoi-passport-sdk 0.1.1 (published wheel)",
+    "algovoi-passport-client 0.1.4 (published wheel)",
+    "algovoi-atb 0.1.6 (published wheel)",
+    "ap2 sdk (unpublished source checkout)",
+    "algovoi-mesh (unpublished source checkout)",
     "live agent-trust-bench site"
   ]
 }

@@ -59,16 +59,23 @@ L2 standard, L3 depth.
 
 ## What ran
 
-33 test modules across 13 components: algovoi_rfc9421_verifier 0.4.4 and its algovoi_rfc9421_ecdsa 0.1.0 add-on, algovoi_substrate
-0.5.1, algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
-algovoi_substrate_pqc, algovoi-audit-verifier, algovoi-mesh, the AP2 SDK (SD JWT, JWT
-helper, constraints, models), algovoi-passport-client, algovoi-passport-sdk, the
-algovoi-atb result models and the live agent-trust-bench site. Component versions are as
-reported by the producing environment: no lockfile ships here, so they are not
-independently pinned. The module count and the instance count per module are in the
-parameter_instances block of coverage_report.json; this directory does not ship a module
-to component mapping, so the component list is the set under test rather than a per
-module attribution.
+33 test modules across 13 components. Ten are published wheels, installed at
+the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
+0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, algovoi-substrate 0.5.1,
+algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
+algovoi-audit-verifier 0.1.2, algovoi-substrate-pqc 0.1.2,
+algovoi-passport-sdk 0.1.1, algovoi-passport-client 0.1.4 and algovoi-atb 0.1.6.
+A collection gate in the suite fails if any of them imports from a source
+checkout instead of its installed distribution, or if an installed version
+differs from the published one, so the map cannot describe code nobody can
+install. Two components are unpublished and are labelled as such rather than
+given a version they do not have: the AP2 SDK is a local checkout, and
+algovoi-mesh is not on PyPI and is not installed. The module count and the
+instance count per module are in the parameter_instances block of
+coverage_report.json; this directory does not ship a module to component
+mapping, so the component list is the set under test rather than a per module
+attribution. The live agent-trust-bench site is exercised by its own live lane
+in the suite.
 
 ## What it is not
 
