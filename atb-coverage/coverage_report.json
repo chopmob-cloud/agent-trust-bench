@@ -21,12 +21,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 738,
+    "distinct_functions": 752,
     "states": {
-      "In Place": 728,
-      "Not In Place": 10,
+      "In Place": 741,
+      "Not In Place": 11,
       "Not Applicable": 0,
-      "Not Tested": 262
+      "Not Tested": 248
     },
     "partial_coverage": [
       "test_webbotauth_corpus.test_wba_directory_ssrf"
@@ -93,6 +93,16 @@
         ]
       },
       {
+        "module": "test_bpverify_range_proof",
+        "function": "test_negative_score_raises_the_domain_error",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "a negative score or threshold crosses the native boundary as an unsigned integer and raises OverflowError('can't convert negative int to unsigned') instead of ValueError, so a caller that maps ValueError to a 400 response turns client error into a 500"
+        ]
+      },
+      {
         "module": "test_caip_edge_vectors",
         "function": "test_caip_edge_validator_matches_spec",
         "state": "Not In Place",
@@ -135,12 +145,12 @@
     ]
   },
   "parameter_instances": {
-    "total": 1101,
-    "passed": 1083,
+    "total": 1122,
+    "passed": 1103,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 17,
+    "xfail": 18,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -163,6 +173,7 @@
       "test_audit_verifier_bundle": 14,
       "test_audit_verifier_gaps": 29,
       "test_avm_proofpack_bundles": 19,
+      "test_bpverify_range_proof": 21,
       "test_caip_edge_vectors": 102,
       "test_compliance_gate_screening": 12,
       "test_doc_archive_crypto": 13,

@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-728 independent behaviours In Place, 10 Not In Place, 0 Not Applicable, and 262 Not
+741 independent behaviours In Place, 11 Not In Place, 0 Not Applicable, and 248 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 738 distinct functions and 1,101 parameter instances from a real
-pytest run (1,083 instance passes, 0 failures, 0 errors, 1 skip, 17 strict xfail, exit 0).
+test_results.xml holds 752 distinct functions and 1,122 parameter instances from a real
+pytest run (1,103 instance passes, 0 failures, 0 errors, 1 skip, 18 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 17 strict xfail instances are held findings rather than
+and all_green false, because 18 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 10 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 11 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -47,6 +47,7 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_ap2_mandate_adversarial | test_negative_amount_is_rejected_by_amount_model | Amount declares amount as int with no lower bound, so a negative amount constructs cleanly |
 | test_revocation_and_cancellation | test_null_previous_ref_is_a_domain_error | prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a JSON null escapes as an unhandled exception type |
 | test_revocation_and_cancellation | test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref | build_cancellation_receipt accepts mandate_ref='not-a-ref' although the docstring says it is a content-addressed sha256 ref, so a receipt can name a mandate no hash could resolve |
+| test_bpverify_range_proof | test_negative_score_raises_the_domain_error | a negative score crosses the native boundary as an unsigned integer and raises OverflowError instead of ValueError, so a caller mapping ValueError to a 400 returns a 500 |
 
 One function is partially covered: the Web Bot Auth SSRF class skips one vector because no installed component inspects URL userinfo, and running the fetch to prove it would need a real outbound connection.
 
@@ -56,7 +57,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-51 test modules across 22 components. Ten are published wheels, installed at
+52 test modules across 23 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,
