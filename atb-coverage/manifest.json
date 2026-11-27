@@ -1274,15 +1274,15 @@
     "metric": "parameter_instances",
     "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
     "instances": {
-      "collected": 1101,
-      "passed": 1083,
+      "collected": 1122,
+      "passed": 1103,
       "failed": 0,
       "errors": 0,
       "skipped": 1,
-      "xfail": 17
+      "xfail": 18
     },
     "pytest_green": true,
-    "held_finding_instances": 17,
+    "held_finding_instances": 18,
     "all_green": false,
     "per_module_instances": {
       "test_abuse_resistance": 5,
@@ -1306,6 +1306,7 @@
       "test_audit_verifier_bundle": 14,
       "test_audit_verifier_gaps": 29,
       "test_avm_proofpack_bundles": 19,
+      "test_bpverify_range_proof": 21,
       "test_caip_edge_vectors": 102,
       "test_compliance_gate_screening": 12,
       "test_doc_archive_crypto": 13,
@@ -1359,17 +1360,18 @@
       "avm-proofpack 0.4.1 (published wheel, offline state proof bundle verification)",
       "algovoi-atb-credential-verifier 0.1.0 (published wheel, X-ATB-Credential verification)",
       "algovoi-command-center-totp 0.1.2 (editable source checkout, not a published wheel)",
-      "algovoi-doc-archive 0.1.1 (editable source checkout, not a published wheel)"
+      "algovoi-doc-archive 0.1.1 (editable source checkout, not a published wheel)",
+      "algovoi-bpverify 0.1.0 (native extension, zero-knowledge range proofs)"
     ]
   },
   "counting_rule": "Headline metric is executable tests (real pytest cases against live components, from executable_test_results.json). planned_independent is a NAMED ROADMAP of properties to wire, not tests; a property is not a test until it has an executable case. proven_independent counts distinct mutation targets. The 1000 target refers to executable tests.",
   "independent_behaviours": {
-    "distinct_functions": 738,
+    "distinct_functions": 752,
     "states": {
-      "In Place": 728,
-      "Not In Place": 10,
+      "In Place": 741,
+      "Not In Place": 11,
       "Not Applicable": 0,
-      "Not Tested": 262
+      "Not Tested": 248
     },
     "partial_coverage": [
       "test_rfc9421_negative_vectors.test_signing_base"
