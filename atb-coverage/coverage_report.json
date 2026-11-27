@@ -21,12 +21,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 476,
+    "distinct_functions": 490,
     "states": {
-      "In Place": 471,
-      "Not In Place": 5,
+      "In Place": 486,
+      "Not In Place": 4,
       "Not Applicable": 0,
-      "Not Tested": 524
+      "Not Tested": 510
     },
     "partial_coverage": [],
     "held_findings": [
@@ -69,26 +69,16 @@
         "reasons": [
           "substrate rejects spec valid control vector; divergence to triage"
         ]
-      },
-      {
-        "module": "test_rfc9421_negative_corpus",
-        "function": "test_rsa_verification",
-        "state": "Not In Place",
-        "instances": 7,
-        "xfail_instances": 7,
-        "reasons": [
-          "algovoi_rfc9421_verifier has no RSA provider: verify_signature's algorithm allowlist unconditionally raises VerifyError('v0.1.0 supports ed25519 only; got ...') for any rsa-* algorithm before the signature or key is ever inspected, so accept/reject accuracy for RSA-PSS cannot be demonstrated against this package's own API. No algovoi RSA add-on package exists anywhere in this estate."
-        ]
       }
     ]
   },
   "parameter_instances": {
-    "total": 726,
-    "passed": 708,
+    "total": 756,
+    "passed": 745,
     "failed": 0,
     "errors": 0,
     "skipped": 0,
-    "xfail": 18,
+    "xfail": 11,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -113,6 +103,8 @@
       "test_passport_client": 12,
       "test_passport_guard": 9,
       "test_passport_holder": 8,
+      "test_pqc_mldsa_corpus": 9,
+      "test_rfc9421_cose_corpus": 21,
       "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_corpus": 95,
       "test_rfc9421_verifier": 69,
