@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 793 distinct test functions. Parameter instances: 1172 (passed 1151, failed 0, errors 0, skipped 1, xfail 20).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 806 distinct test functions. Parameter instances: 1186 (passed 1163, failed 0, errors 0, skipped 1, xfail 22).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 780 | distinct function passed on every non skipped instance |
-| Not In Place | 13 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 791 | distinct function passed on every non skipped instance |
+| Not In Place | 15 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 207 | named but no executable function yet |
+| Not Tested | 194 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -32,6 +32,8 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_revocation_and_cancellation | test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref | 1 | 1 | the module docstring says mandate_ref is a content-addressed sha256 ref, but build_cancellation_receipt only requires a non-empty string, so 'not-a-ref' is accepted and a receipt can name a mandate that no hash could resolve |
 | test_revocation_and_cancellation | test_null_previous_ref_is_a_domain_error | 1 | 1 | prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a caller passing a null from JSON gets an unhandled exception type rather than a domain error |
 | test_webbotauth_corpus | test_wba_freshness | 7 | 1 | boundary-semantics mismatch, not a missing feature: check_freshness treats 'expires' as an inclusive bound (now <= expires passes, since it rejects only now > expires + max_skew_seconds); this corpus vector defines expires as exclusive (now == expires is already expired). No max_skew_seconds/enforce_expires knob makes the bound exclusive, so the real check accepts this vector when the corpus expects rejection. |
+| test_zkp_receipts | test_an_impossible_validity_window_is_refused | 1 | 1 | verify_zkp_receipt never reads issued_at: a receipt dated in the future, or one whose expires_at precedes its issued_at, verifies as long as expires_at is still ahead of now, so a back-dated or impossible validity window is accepted |
+| test_zkp_receipts | test_an_unsupported_chain_is_refused | 1 | 1 | PaymentReceipt.chain is a Literal type that dataclasses do not enforce, and verify_zkp_receipt only checks the field is non-empty, so a receipt naming an unsupported chain such as 'dogecoin' verifies |
 
 ## Partial coverage
 

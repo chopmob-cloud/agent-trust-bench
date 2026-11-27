@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-780 independent behaviours In Place, 13 Not In Place, 0 Not Applicable, and 207 Not
+791 independent behaviours In Place, 15 Not In Place, 0 Not Applicable, and 194 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 793 distinct functions and 1,172 parameter instances from a real
-pytest run (1,151 instance passes, 0 failures, 0 errors, 1 skip, 20 strict xfail, exit 0).
+test_results.xml holds 806 distinct functions and 1,186 parameter instances from a real
+pytest run (1,163 instance passes, 0 failures, 0 errors, 1 skip, 22 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 20 strict xfail instances are held findings rather than
+and all_green false, because 22 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 13 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 15 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -50,6 +50,8 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_bpverify_range_proof | test_negative_score_raises_the_domain_error | a negative score crosses the native boundary as an unsigned integer and raises OverflowError instead of ValueError, so a caller mapping ValueError to a 400 returns a 500 |
 | test_doc_archive_recovery | test_a_complete_share_set_reconstructs_the_secret | passing all n shares is refused because the SLIP-39 group expects exactly the threshold and the wrapper never trims excess shares, so a user holding a complete set is locked out |
 | test_doc_archive_recovery | test_restore_encryptor_refuses_a_master_that_is_not_the_archive_key | restore_encryptor never validates the supplied secret against the envelope sentinel, so a wrong key of any length is accepted and fails later as an undecryptable archive |
+| test_zkp_receipts | test_an_impossible_validity_window_is_refused | verify_zkp_receipt never reads issued_at, so a receipt dated in the future or with expires_at before issued_at verifies while expiry is still ahead of now |
+| test_zkp_receipts | test_an_unsupported_chain_is_refused | PaymentReceipt.chain is a Literal type that dataclasses do not enforce and the verifier only checks non-emptiness, so a receipt naming 'dogecoin' verifies |
 
 One function is partially covered: the Web Bot Auth SSRF class skips one vector because no installed component inspects URL userinfo, and running the fetch to prove it would need a real outbound connection.
 
@@ -59,7 +61,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-54 test modules across 23 components. Ten are published wheels, installed at
+55 test modules across 24 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,
@@ -120,3 +122,11 @@ The tool's own tests run from this directory:
 
 They cover the classifier and the JUnit parser, and they are kept out of the estate
 suite so they never inflate the behaviour count.
+
+## Where this map stops
+
+The suite covers 24 components across 55 modules. A scan of all 74 installed AlgoVoi distributions finds the rest, and it is published as gap_scan.json rather than left implicit. The method maps each distribution to its importable module and records whether any module in this suite imports that root.
+
+The method has two limits and both are stated because they bound what the file is worth. It cannot see coverage that arrives indirectly, through a component another lane exercises without importing it by name, so a distribution listed there may be tested in fact. And its distribution to module mapping fails for some editable installs, which is why seven distributions could not be resolved by name at all and need checking by hand.
+
+What the file does show is where a lane has never been written: the keystone adapter family, the framework plugin wrappers, the vault packages and the audit log are the largest untouched groups. Those are gaps in this suite, not claims that the components are broken.
