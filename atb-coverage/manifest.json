@@ -1274,8 +1274,8 @@
     "metric": "parameter_instances",
     "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
     "instances": {
-      "collected": 990,
-      "passed": 974,
+      "collected": 1005,
+      "passed": 989,
       "failed": 0,
       "errors": 0,
       "skipped": 1,
@@ -1304,6 +1304,7 @@
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
       "test_audit_verifier_gaps": 29,
+      "test_avm_proofpack_bundles": 15,
       "test_caip_edge_vectors": 102,
       "test_compliance_gate_screening": 10,
       "test_fapi_messagesigning_corpus": 27,
@@ -1353,12 +1354,12 @@
   },
   "counting_rule": "Headline metric is executable tests (real pytest cases against live components, from executable_test_results.json). planned_independent is a NAMED ROADMAP of properties to wire, not tests; a property is not a test until it has an executable case. proven_independent counts distinct mutation targets. The 1000 target refers to executable tests.",
   "independent_behaviours": {
-    "distinct_functions": 675,
+    "distinct_functions": 686,
     "states": {
-      "In Place": 667,
+      "In Place": 678,
       "Not In Place": 8,
       "Not Applicable": 0,
-      "Not Tested": 325
+      "Not Tested": 314
     },
     "partial_coverage": [
       "test_rfc9421_negative_vectors.test_signing_base"
