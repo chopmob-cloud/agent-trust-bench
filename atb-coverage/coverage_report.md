@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 490 distinct test functions. Parameter instances: 756 (passed 745, failed 0, errors 0, skipped 0, xfail 11).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 496 distinct test functions. Parameter instances: 783 (passed 772, failed 0, errors 0, skipped 0, xfail 11).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 486 | distinct function passed on every non skipped instance |
+| In Place | 492 | distinct function passed on every non skipped instance |
 | Not In Place | 4 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 510 | named but no executable function yet |
+| Not Tested | 504 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
