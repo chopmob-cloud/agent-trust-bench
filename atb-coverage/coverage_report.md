@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 464 distinct test functions. Parameter instances: 653 (passed 633, failed 0, errors 0, skipped 9, xfail 11).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 474 distinct test functions. Parameter instances: 684 (passed 643, failed 0, errors 0, skipped 10, xfail 31).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 460 | distinct function passed on every non skipped instance |
-| Not In Place | 4 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 465 | distinct function passed on every non skipped instance |
+| Not In Place | 9 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 536 | named but no executable function yet |
+| Not Tested | 526 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -23,9 +23,15 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_ap2_constraints | test_period_start_implemented_for_frequency | 2 | 2 | calculate_period_start returns 0.0 for this frequency; period boundary not implemented |
 | test_ap2_payment_constraints | test_budget_over_max_violates | 1 | 1 | budget evaluator does not flag a single charge over max when context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
+| test_rfc9421_jws_corpus | test_compact_serialisation_parsing | 6 | 6 | algovoi_rfc9421_verifier has no JWS compact-serialization parser; parse_signature_input/parse_signature_value parse the unrelated RFC 9421 Signature-Input/Signature structured-field grammar, not a 3-segment compact JWS, so segment-count/base64url/JSON-header validity cannot be exercised through this package's own API |
+| test_rfc9421_jws_corpus | test_crit_header_handling | 2 | 2 | algovoi_rfc9421_verifier has no JWS header parser and no crit-parameter handling at all; separately, both jws_crit vectors are RS256, which this verifier also does not support |
+| test_rfc9421_jws_corpus | test_es256_verify | 5 | 5 | algovoi_rfc9421_verifier 0.4.4 has no ECDSA/ES256 provider (its own verify.py docstring lists 'ECDSA-P256' as roadmap); the algorithm allowlist unconditionally refuses 'es256' before inspecting the signature, so accept/reject accuracy cannot be demonstrated |
+| test_rfc9421_jws_corpus | test_kid_selection | 3 | 3 | algovoi_rfc9421_verifier exposes no keyset/kid-selection API -- verify_signature/verify_request take one explicit public_key chosen by the caller, so RFC 7515 kid-based key selection cannot be exercised; separately, all three jws_kid vectors are RS256 |
+| test_rfc9421_jws_corpus | test_rs256_verify | 4 | 4 | algovoi_rfc9421_verifier 0.4.4 has no RSA/RS256 provider; its verify_signature algorithm allowlist unconditionally refuses 'rs256' before ever inspecting the signature, so it cannot distinguish a valid RS256 signature from an invalid one -- the accept/reject accuracy this class tests cannot be demonstrated |
 
 ## Partial coverage
 
+- test_rfc9421_jws_corpus.test_alg_confusion_refusal: some instances skipped, the rest passed.
 - test_rfc9421_negative_vectors.test_signing_base: some instances skipped, the rest passed.
 
 ## Per requirement

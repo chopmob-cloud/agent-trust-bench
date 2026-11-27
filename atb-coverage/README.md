@@ -5,18 +5,18 @@ from real test evidence.
 
 ## What it shows
 
-460 independent behaviours In Place, 4 Not In Place, 0 Not Applicable, and 536 Not
+465 independent behaviours In Place, 9 Not In Place, 0 Not Applicable, and 526 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 464 distinct functions and 653 parameter instances from a real
-pytest run (633 instance passes, 0 failures, 0 errors, 9 skips, 11 strict xfail, exit 0).
+test_results.xml holds 474 distinct functions and 684 parameter instances from a real
+pytest run (643 instance passes, 0 failures, 0 errors, 10 skips, 31 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 11 strict xfail instances are held findings rather than
+and all_green false, because 31 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 4 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 9 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -25,10 +25,16 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_ap2_constraints | test_period_start_implemented_for_frequency | biweekly and quarterly period start return 0.0, boundary not implemented |
 | test_ap2_payment_constraints | test_budget_over_max_violates | budget does not flag a single charge over max when the context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 7 of 102 spec valid CAIP control vectors are rejected, divergence to triage |
+| test_rfc9421_jws_corpus | test_compact_serialisation_parsing | no JWS compact serialisation parser, so segment count, base64url encoding and JSON header validity cannot be exercised through the package |
+| test_rfc9421_jws_corpus | test_rs256_verify | no RSA provider, and the algorithm allowlist refuses RS256 unconditionally, so a valid signature cannot be told from an invalid one |
+| test_rfc9421_jws_corpus | test_es256_verify | no ECDSA P-256 provider, listed as roadmap in the verifier, ES256 refused unconditionally |
+| test_rfc9421_jws_corpus | test_crit_header_handling | no crit parameter handling and no JWS header parser |
+| test_rfc9421_jws_corpus | test_kid_selection | no keyset or kid selection API, callers pass one explicit public key |
 
-One further function, test_signing_base, is In Place with partial coverage: 9 of its 18
-instances are skipped because those vectors omit the signing parameters the build
-requires. The reason is kept in the XML.
+Two functions are In Place with partial coverage. test_signing_base skips 9 of its 18
+instances because those vectors omit the signing parameters the build requires, and
+test_alg_confusion_refusal skips 1 of its 4 vectors because that vector is the RS256
+accept control, which this verifier cannot exercise. The reasons are kept in the XML.
 
 The four finding states follow the PCI DSS ROC model. Requirement definitions and their
 allocated procedure counts come from controls.json. Levels are ASVS style: L1 baseline,
@@ -36,7 +42,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-31 test modules across 12 components: algovoi_rfc9421_verifier 0.4.4, algovoi_substrate
+32 test modules across 12 components: algovoi_rfc9421_verifier 0.4.4, algovoi_substrate
 0.5.1, algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
 algovoi_substrate_pqc, algovoi-audit-verifier, algovoi-mesh, the AP2 SDK (SD JWT, JWT
 helper, constraints, models), algovoi-passport-client, algovoi-passport-sdk, the

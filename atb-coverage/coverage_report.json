@@ -13,14 +13,15 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 464,
+    "distinct_functions": 474,
     "states": {
-      "In Place": 460,
-      "Not In Place": 4,
+      "In Place": 465,
+      "Not In Place": 9,
       "Not Applicable": 0,
-      "Not Tested": 536
+      "Not Tested": 526
     },
     "partial_coverage": [
+      "test_rfc9421_jws_corpus.test_alg_confusion_refusal",
       "test_rfc9421_negative_vectors.test_signing_base"
     ],
     "held_findings": [
@@ -63,16 +64,66 @@
         "reasons": [
           "substrate rejects spec valid control vector; divergence to triage"
         ]
+      },
+      {
+        "module": "test_rfc9421_jws_corpus",
+        "function": "test_compact_serialisation_parsing",
+        "state": "Not In Place",
+        "instances": 6,
+        "xfail_instances": 6,
+        "reasons": [
+          "algovoi_rfc9421_verifier has no JWS compact-serialization parser; parse_signature_input/parse_signature_value parse the unrelated RFC 9421 Signature-Input/Signature structured-field grammar, not a 3-segment compact JWS, so segment-count/base64url/JSON-header validity cannot be exercised through this package's own API"
+        ]
+      },
+      {
+        "module": "test_rfc9421_jws_corpus",
+        "function": "test_crit_header_handling",
+        "state": "Not In Place",
+        "instances": 2,
+        "xfail_instances": 2,
+        "reasons": [
+          "algovoi_rfc9421_verifier has no JWS header parser and no crit-parameter handling at all; separately, both jws_crit vectors are RS256, which this verifier also does not support"
+        ]
+      },
+      {
+        "module": "test_rfc9421_jws_corpus",
+        "function": "test_es256_verify",
+        "state": "Not In Place",
+        "instances": 5,
+        "xfail_instances": 5,
+        "reasons": [
+          "algovoi_rfc9421_verifier 0.4.4 has no ECDSA/ES256 provider (its own verify.py docstring lists 'ECDSA-P256' as roadmap); the algorithm allowlist unconditionally refuses 'es256' before inspecting the signature, so accept/reject accuracy cannot be demonstrated"
+        ]
+      },
+      {
+        "module": "test_rfc9421_jws_corpus",
+        "function": "test_kid_selection",
+        "state": "Not In Place",
+        "instances": 3,
+        "xfail_instances": 3,
+        "reasons": [
+          "algovoi_rfc9421_verifier exposes no keyset/kid-selection API -- verify_signature/verify_request take one explicit public_key chosen by the caller, so RFC 7515 kid-based key selection cannot be exercised; separately, all three jws_kid vectors are RS256"
+        ]
+      },
+      {
+        "module": "test_rfc9421_jws_corpus",
+        "function": "test_rs256_verify",
+        "state": "Not In Place",
+        "instances": 4,
+        "xfail_instances": 4,
+        "reasons": [
+          "algovoi_rfc9421_verifier 0.4.4 has no RSA/RS256 provider; its verify_signature algorithm allowlist unconditionally refuses 'rs256' before ever inspecting the signature, so it cannot distinguish a valid RS256 signature from an invalid one -- the accept/reject accuracy this class tests cannot be demonstrated"
+        ]
       }
     ]
   },
   "parameter_instances": {
-    "total": 653,
-    "passed": 633,
+    "total": 684,
+    "passed": 643,
     "failed": 0,
     "errors": 0,
-    "skipped": 9,
-    "xfail": 11,
+    "skipped": 10,
+    "xfail": 31,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -86,7 +137,7 @@
       "test_ap2_payment_constraints": 11,
       "test_ap2_payment_evaluators": 9,
       "test_ap2_sdjwt_helpers": 10,
-      "test_atb_site_live": 13,
+      "test_atb_site_live": 15,
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
       "test_caip_edge_vectors": 102,
@@ -97,6 +148,7 @@
       "test_passport_client": 12,
       "test_passport_guard": 9,
       "test_passport_holder": 8,
+      "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_vectors": 53,
       "test_rfc9421_verifier": 69,
       "test_substrate": 73,
