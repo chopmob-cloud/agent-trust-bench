@@ -1275,14 +1275,14 @@
     "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
     "instances": {
       "collected": 778,
-      "passed": 730,
+      "passed": 751,
       "failed": 0,
       "errors": 0,
-      "skipped": 10,
-      "xfail": 38
+      "skipped": 9,
+      "xfail": 18
     },
     "pytest_green": true,
-    "held_finding_instances": 38,
+    "held_finding_instances": 18,
     "all_green": false,
     "per_module_instances": {
       "test_abuse_resistance": 5,
@@ -1320,18 +1320,19 @@
       "test_substrate_receipt_preimage_namespaces": 18
     },
     "components": [
-      "algovoi_rfc9421_verifier 0.4.4",
-      "algovoi_rfc9421_ecdsa 0.1.0",
-      "algovoi_substrate 0.5.1",
-      "algovoi-agent-guard 0.1.0",
-      "algovoi-receipt-verifier 0.1.1 (AC2/x402)",
-      "algovoi_substrate_pqc",
-      "algovoi-audit-verifier",
-      "algovoi-mesh",
-      "ap2 sdk (sdjwt, jwt_helper, constraints, models)",
-      "algovoi-passport-client",
-      "algovoi-passport-sdk",
-      "algovoi-atb models",
+      "algovoi-rfc9421-verifier 0.4.4 (published wheel)",
+      "algovoi-rfc9421-ecdsa 0.1.0 (published wheel)",
+      "jwcrypto 1.5.7 (published wheel, JOSE provider used by the AP2 SDK)",
+      "algovoi-substrate 0.5.1 (published wheel)",
+      "algovoi-agent-guard 0.1.0 (published wheel)",
+      "algovoi-receipt-verifier 0.1.1 (published wheel, AC2/x402)",
+      "algovoi-audit-verifier 0.1.2 (published wheel)",
+      "algovoi-substrate-pqc 0.1.2 (published wheel)",
+      "algovoi-passport-sdk 0.1.1 (published wheel)",
+      "algovoi-passport-client 0.1.4 (published wheel)",
+      "algovoi-atb 0.1.6 (published wheel)",
+      "ap2 sdk (unpublished source checkout)",
+      "algovoi-mesh (unpublished source checkout)",
       "live agent-trust-bench site"
     ]
   },
@@ -1339,8 +1340,8 @@
   "independent_behaviours": {
     "distinct_functions": 481,
     "states": {
-      "In Place": 471,
-      "Not In Place": 10,
+      "In Place": 476,
+      "Not In Place": 5,
       "Not Applicable": 0,
       "Not Tested": 519
     },
