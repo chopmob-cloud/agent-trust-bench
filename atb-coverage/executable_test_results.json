@@ -4,14 +4,14 @@
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
     "collected": 778,
-    "passed": 730,
+    "passed": 751,
     "failed": 0,
     "errors": 0,
-    "skipped": 10,
-    "xfail": 38
+    "skipped": 9,
+    "xfail": 18
   },
   "pytest_green": true,
-  "held_finding_instances": 38,
+  "held_finding_instances": 18,
   "all_green": false,
   "per_module_instances": {
     "test_abuse_resistance": 5,
@@ -51,6 +51,7 @@
   "components": [
     "algovoi-rfc9421-verifier 0.4.4 (published wheel)",
     "algovoi-rfc9421-ecdsa 0.1.0 (published wheel)",
+    "jwcrypto 1.5.7 (published wheel, JOSE provider used by the AP2 SDK)",
     "algovoi-substrate 0.5.1 (published wheel)",
     "algovoi-agent-guard 0.1.0 (published wheel)",
     "algovoi-receipt-verifier 0.1.1 (published wheel, AC2/x402)",

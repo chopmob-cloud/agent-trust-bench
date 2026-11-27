@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-471 independent behaviours In Place, 10 Not In Place, 0 Not Applicable, and 519 Not
+476 independent behaviours In Place, 5 Not In Place, 0 Not Applicable, and 519 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
 test_results.xml holds 481 distinct functions and 778 parameter instances from a real
-pytest run (730 instance passes, 0 failures, 0 errors, 10 skips, 38 strict xfail, exit 0).
+pytest run (751 instance passes, 0 failures, 0 errors, 9 skips, 18 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 38 strict xfail instances are held findings rather than
+and all_green false, because 18 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 10 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 5 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -41,17 +41,11 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_ap2_constraints | test_period_start_implemented_for_frequency | biweekly and quarterly period start return 0.0, boundary not implemented |
 | test_ap2_payment_constraints | test_budget_over_max_violates | budget does not flag a single charge over max when the context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 7 of 102 spec valid CAIP control vectors are rejected, divergence to triage |
-| test_rfc9421_jws_corpus | test_compact_serialisation_parsing | no JWS compact serialisation parser, so segment count, base64url encoding and JSON header validity cannot be exercised through the package |
-| test_rfc9421_jws_corpus | test_rs256_verify | no RSA provider, and the algorithm allowlist refuses RS256 unconditionally, so a valid signature cannot be told from an invalid one |
-| test_rfc9421_jws_corpus | test_es256_verify | no ECDSA P-256 provider, listed as roadmap in the verifier, ES256 refused unconditionally |
-| test_rfc9421_jws_corpus | test_crit_header_handling | no crit parameter handling and no JWS header parser |
-| test_rfc9421_jws_corpus | test_kid_selection | no keyset or kid selection API, callers pass one explicit public key |
 | test_rfc9421_negative_corpus | test_rsa_verification | no RSA provider anywhere in the estate, so an RSA-PSS signature cannot be told from a forgery |
 
-Two functions are In Place with partial coverage. test_signing_base skips 9 of its 18
-instances because those vectors omit the signing parameters the build requires, and
-test_alg_confusion_refusal skips 1 of its 4 vectors because that vector is the RS256
-accept control, which this verifier cannot exercise. The reasons are kept in the XML.
+One function is In Place with partial coverage: test_signing_base skips 9 of its 18
+instances because those vectors omit the signing parameters the build requires.
+The reason is kept in the XML.
 
 The four finding states follow the PCI DSS ROC model. Requirement definitions and their
 allocated procedure counts come from controls.json. Levels are ASVS style: L1 baseline,
@@ -59,9 +53,10 @@ L2 standard, L3 depth.
 
 ## What ran
 
-33 test modules across 13 components. Ten are published wheels, installed at
+33 test modules across 14 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
-0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, algovoi-substrate 0.5.1,
+0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
+SDK depends on), algovoi-substrate 0.5.1,
 algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
 algovoi-audit-verifier 0.1.2, algovoi-substrate-pqc 0.1.2,
 algovoi-passport-sdk 0.1.1, algovoi-passport-client 0.1.4 and algovoi-atb 0.1.6.
