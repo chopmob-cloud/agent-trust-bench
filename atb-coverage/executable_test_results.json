@@ -66,6 +66,7 @@
     "algovoi-rfc9421-verifier 0.4.4 (published wheel)",
     "cbor2 (published wheel, CBOR decode and canonical encode)",
     "cryptography (published wheel, EC P-256, RSA-PSS and Ed25519 primitives)",
+    "avm-proofpack 0.4.1 (published wheel, offline state proof bundle verification)",
     "algovoi-rfc9421-ecdsa 0.1.0 (published wheel)",
     "jwcrypto 1.5.7 (published wheel, JOSE provider used by the AP2 SDK)",
     "algovoi-substrate 0.5.1 (published wheel)",
