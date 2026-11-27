@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-492 independent behaviours In Place, 4 Not In Place, 0 Not Applicable, and 504 Not
+636 independent behaviours In Place, 8 Not In Place, 0 Not Applicable, and 356 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 496 distinct functions and 783 parameter instances from a real
-pytest run (772 instance passes, 0 failures, 0 errors, 0 skips, 11 strict xfail, exit 0).
+test_results.xml holds 644 distinct functions and 955 parameter instances from a real
+pytest run (939 instance passes, 0 failures, 0 errors, 1 skip, 15 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 11 strict xfail instances are held findings rather than
+and all_green false, because 15 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 4 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 8 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -41,8 +41,12 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_ap2_constraints | test_period_start_implemented_for_frequency | biweekly and quarterly period start return 0.0, boundary not implemented |
 | test_ap2_payment_constraints | test_budget_over_max_violates | budget does not flag a single charge over max when the context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 7 of 102 spec valid CAIP control vectors are rejected, divergence to triage |
+| test_webbotauth_corpus | test_wba_freshness | check_freshness treats expires as inclusive, so a signature presented at exactly expires is accepted when the profile defines the bound as exclusive |
+| test_ap2_mandate_adversarial | test_expired_mandate_is_flagged_by_constraint_check | no evaluator in the AP2 constraints module reads an expiry, so an expired mandate is never flagged |
+| test_ap2_mandate_adversarial | test_repeated_transaction_id_is_detected_as_replay | no replay detection in the AP2 SDK: a repeated transaction_id produces the same result on every call |
+| test_ap2_mandate_adversarial | test_negative_amount_is_rejected_by_amount_model | Amount declares amount as int with no lower bound, so a negative amount constructs cleanly |
 
-No function is partially covered now: the nine skipped instances belonged to a duplicate lane that has been removed.
+One function is partially covered: the Web Bot Auth SSRF class skips one vector because no installed component inspects URL userinfo, and running the fetch to prove it would need a real outbound connection.
 
 The four finding states follow the PCI DSS ROC model. Requirement definitions and their
 allocated procedure counts come from controls.json. Levels are ASVS style: L1 baseline,
@@ -50,7 +54,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-35 test modules across 16 components. Ten are published wheels, installed at
+44 test modules across 16 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,
