@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 476 distinct test functions. Parameter instances: 726 (passed 708, failed 0, errors 0, skipped 0, xfail 18).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 490 distinct test functions. Parameter instances: 756 (passed 745, failed 0, errors 0, skipped 0, xfail 11).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 471 | distinct function passed on every non skipped instance |
-| Not In Place | 5 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 486 | distinct function passed on every non skipped instance |
+| Not In Place | 4 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 524 | named but no executable function yet |
+| Not Tested | 510 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -23,7 +23,6 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_ap2_constraints | test_period_start_implemented_for_frequency | 2 | 2 | calculate_period_start returns 0.0 for this frequency; period boundary not implemented |
 | test_ap2_payment_constraints | test_budget_over_max_violates | 1 | 1 | budget evaluator does not flag a single charge over max when context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
-| test_rfc9421_negative_corpus | test_rsa_verification | 7 | 7 | algovoi_rfc9421_verifier has no RSA provider: verify_signature's algorithm allowlist unconditionally raises VerifyError('v0.1.0 supports ed25519 only; got ...') for any rsa-* algorithm before the signature or key is ever inspected, so accept/reject accuracy for RSA-PSS cannot be demonstrated against this package's own API. No algovoi RSA add-on package exists anywhere in this estate. |
 
 ## Per requirement
 
