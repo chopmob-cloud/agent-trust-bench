@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-690 independent behaviours In Place, 9 Not In Place, 0 Not Applicable, and 301 Not
+705 independent behaviours In Place, 10 Not In Place, 0 Not Applicable, and 285 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 699 distinct functions and 1,023 parameter instances from a real
-pytest run (1,006 instance passes, 0 failures, 0 errors, 1 skip, 16 strict xfail, exit 0).
+test_results.xml holds 715 distinct functions and 1,065 parameter instances from a real
+pytest run (1,047 instance passes, 0 failures, 0 errors, 1 skip, 17 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -29,10 +29,10 @@ map cannot quietly lose or double count evidence. The file is absent today, whic
 is why the report says so rather than implying a clean sheet.
 
 The results file records pytest_green true, since there are no failures and no errors,
-and all_green false, because 16 strict xfail instances are held findings rather than
+and all_green false, because 17 strict xfail instances are held findings rather than
 clean passes. Neither flag is a substitute for the held findings table below.
 
-The 9 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
+The 10 Not In Place behaviours are held findings, recorded as strict xfail so a fix turns
 them into XPASS and forces the marker's removal rather than passing silently:
 
 | Module | Function | Held finding |
@@ -46,6 +46,7 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_ap2_mandate_adversarial | test_repeated_transaction_id_is_detected_as_replay | no replay detection in the AP2 SDK: a repeated transaction_id produces the same result on every call |
 | test_ap2_mandate_adversarial | test_negative_amount_is_rejected_by_amount_model | Amount declares amount as int with no lower bound, so a negative amount constructs cleanly |
 | test_revocation_and_cancellation | test_null_previous_ref_is_a_domain_error | prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a JSON null escapes as an unhandled exception type |
+| test_revocation_and_cancellation | test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref | build_cancellation_receipt accepts mandate_ref='not-a-ref' although the docstring says it is a content-addressed sha256 ref, so a receipt can name a mandate no hash could resolve |
 
 One function is partially covered: the Web Bot Auth SSRF class skips one vector because no installed component inspects URL userinfo, and running the fetch to prove it would need a real outbound connection.
 
@@ -55,7 +56,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-48 test modules across 19 components. Ten are published wheels, installed at
+49 test modules across 20 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,

@@ -21,12 +21,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 699,
+    "distinct_functions": 715,
     "states": {
-      "In Place": 690,
-      "Not In Place": 9,
+      "In Place": 705,
+      "Not In Place": 10,
       "Not Applicable": 0,
-      "Not Tested": 301
+      "Not Tested": 285
     },
     "partial_coverage": [
       "test_webbotauth_corpus.test_wba_directory_ssrf"
@@ -104,6 +104,16 @@
       },
       {
         "module": "test_revocation_and_cancellation",
+        "function": "test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "the module docstring says mandate_ref is a content-addressed sha256 ref, but build_cancellation_receipt only requires a non-empty string, so 'not-a-ref' is accepted and a receipt can name a mandate that no hash could resolve"
+        ]
+      },
+      {
+        "module": "test_revocation_and_cancellation",
         "function": "test_null_previous_ref_is_a_domain_error",
         "state": "Not In Place",
         "instances": 1,
@@ -125,12 +135,12 @@
     ]
   },
   "parameter_instances": {
-    "total": 1023,
-    "passed": 1006,
+    "total": 1065,
+    "passed": 1047,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 16,
+    "xfail": 17,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -147,13 +157,14 @@
       "test_ap2_payment_constraints": 11,
       "test_ap2_payment_evaluators": 9,
       "test_ap2_sdjwt_helpers": 10,
+      "test_atb_credential_verifier": 23,
       "test_atb_site_live": 15,
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
       "test_audit_verifier_gaps": 29,
-      "test_avm_proofpack_bundles": 15,
+      "test_avm_proofpack_bundles": 19,
       "test_caip_edge_vectors": 102,
-      "test_compliance_gate_screening": 10,
+      "test_compliance_gate_screening": 12,
       "test_fapi_messagesigning_corpus": 27,
       "test_federation_and_refs": 25,
       "test_jcs_edge_vectors": 10,
@@ -167,7 +178,7 @@
       "test_passport_revocation_expiry": 25,
       "test_pqc_mldsa_corpus": 9,
       "test_receipt_verifier_jws_errors": 14,
-      "test_revocation_and_cancellation": 18,
+      "test_revocation_and_cancellation": 31,
       "test_rfc9421_cose_corpus": 21,
       "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_corpus": 95,

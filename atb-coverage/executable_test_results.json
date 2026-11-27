@@ -3,15 +3,15 @@
   "metric": "parameter_instances",
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
-    "collected": 1023,
-    "passed": 1006,
+    "collected": 1065,
+    "passed": 1047,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 16
+    "xfail": 17
   },
   "pytest_green": true,
-  "held_finding_instances": 16,
+  "held_finding_instances": 17,
   "all_green": false,
   "per_module_instances": {
     "test_abuse_resistance": 5,
@@ -29,13 +29,14 @@
     "test_ap2_payment_constraints": 11,
     "test_ap2_payment_evaluators": 9,
     "test_ap2_sdjwt_helpers": 10,
+    "test_atb_credential_verifier": 23,
     "test_atb_site_live": 15,
     "test_audit_aggregate": 1,
     "test_audit_verifier_bundle": 14,
     "test_audit_verifier_gaps": 29,
-    "test_avm_proofpack_bundles": 15,
+    "test_avm_proofpack_bundles": 19,
     "test_caip_edge_vectors": 102,
-    "test_compliance_gate_screening": 10,
+    "test_compliance_gate_screening": 12,
     "test_fapi_messagesigning_corpus": 27,
     "test_federation_and_refs": 25,
     "test_jcs_edge_vectors": 10,
@@ -49,7 +50,7 @@
     "test_passport_revocation_expiry": 25,
     "test_pqc_mldsa_corpus": 9,
     "test_receipt_verifier_jws_errors": 14,
-    "test_revocation_and_cancellation": 18,
+    "test_revocation_and_cancellation": 31,
     "test_rfc9421_cose_corpus": 21,
     "test_rfc9421_jws_corpus": 29,
     "test_rfc9421_negative_corpus": 95,
@@ -82,6 +83,7 @@
     "live agent-trust-bench site",
     "algovoi-revocation-ref 0.1.0 (published wheel, revocation chain refs)",
     "algovoi-cancellation-receipt 0.1.0 (published wheel, cancellation receipts)",
-    "avm-proofpack 0.4.1 (published wheel, offline state proof bundle verification)"
+    "avm-proofpack 0.4.1 (published wheel, offline state proof bundle verification)",
+    "algovoi-atb-credential-verifier 0.1.0 (published wheel, X-ATB-Credential verification)"
   ]
 }
