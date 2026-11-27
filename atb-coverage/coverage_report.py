@@ -277,6 +277,47 @@ def check_manifest_summary(manifest: dict, report: dict) -> list[str]:
     return diffs
 
 
+def procedure_id_space(controls: dict) -> set[str]:
+    """Every allocated procedure, as R<n>-P<nnn>.
+
+    controls.json gives a count per requirement rather than a procedure list, so
+    the id space is generated from that count. Attribution is what turns a count
+    into evidence, and it cannot be invented here.
+    """
+    ids: set[str] = set()
+    for r in controls["requirements"]:
+        for i in range(1, int(r["testing_procedures"]) + 1):
+            ids.add(f"{r['id']}-P{i:03d}")
+    return ids
+
+
+def attribution_errors(attrib: dict, valid_ids: set[str],
+                       functions: set[str]) -> list[str]:
+    """Refuse attribution that points at nothing, or at the same thing twice."""
+    errors: list[str] = []
+    seen: set[str] = set()
+    for fn, pids in attrib.items():
+        if fn not in functions:
+            errors.append(f"{fn}: not a test function in this run")
+        for pid in pids:
+            if pid not in valid_ids:
+                errors.append(f"{fn}: unknown procedure {pid}")
+            elif pid in seen:
+                errors.append(f"{pid}: attributed more than once")
+            seen.add(pid)
+    return errors
+
+
+def requirement_state(allocated: int, attributed: set[str],
+                      passing: set[str]) -> str:
+    """A requirement is only as strong as its weakest piece of evidence."""
+    if allocated <= 0:
+        return "Not Applicable"
+    if len(attributed) < allocated:
+        return "Not Tested"
+    return "In Place" if attributed <= passing else "Not In Place"
+
+
 def main() -> int:
     controls = json.loads((HERE / "controls.json").read_text(encoding="utf-8"))
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
@@ -307,6 +348,33 @@ def main() -> int:
     # Not Tested is defined as the complement, so the four states partition the
     # target by construction; only the overflow above can break it.
 
+    # Attribution: which test function proves which allocated procedure. The
+    # file is optional, but an empty or absent file is reported as zero
+    # attributed rather than treated as a clean sheet.
+    attrib_path = HERE / "attributions.json"
+    attrib = (json.loads(attrib_path.read_text(encoding="utf-8"))
+              if attrib_path.exists() else {})
+    functions = {".".join((m, f)) for (m, f) in behaviours}
+    valid_ids = procedure_id_space(controls)
+    errors = attribution_errors(attrib, valid_ids, functions)
+    if errors:
+        sys.exit("attributions.json is not usable: " + "; ".join(errors))
+    passing_functions = {".".join(k) for k, v in behaviours.items()
+                         if v == "In Place"}
+    per_req_attr = {r["id"]: set() for r in controls["requirements"]}
+    per_req_pass = {r["id"]: set() for r in controls["requirements"]}
+    for fn, pids in attrib.items():
+        rid_of = lambda pid: pid.split("-")[0]
+        for pid in pids:
+            per_req_attr.setdefault(rid_of(pid), set()).add(pid)
+            if fn in passing_functions:
+                per_req_pass.setdefault(rid_of(pid), set()).add(pid)
+    attributed_ids = set().union(*attrib.values()) if attrib else set()
+    passing_ids = set()
+    for fn, pids in attrib.items():
+        if fn in passing_functions:
+            passing_ids.update(pids)
+
     # Distinct In Place functions per module, shared across requirements.
     in_place_by_module = Counter()
     for (mod, _func), state in behaviours.items():
@@ -334,10 +402,12 @@ def main() -> int:
             "title": r["title"],
             "allocated": r["testing_procedures"],
             "executable_mapped": mapped.get(rid, 0),
-            # Requirement level state stays Not Tested until each allocated
-            # procedure is individually attributed to a passing function. A
-            # shared module count cannot prove a requirement is fully met.
-            "state": "Not Tested",
+            "attributed_procedures": len(per_req_attr.get(rid, set())),
+            # Requirement state is computed only from procedures attributed to
+            # this requirement, never from a shared module count.
+            "state": requirement_state(r["testing_procedures"],
+                                       per_req_attr.get(rid, set()),
+                                       per_req_pass.get(rid, set())),
         })
 
     level_roll = {}
@@ -365,6 +435,13 @@ def main() -> int:
             "No lockfile or installed-distribution record ships in this "
             "directory, so the versions are not independently pinned here."),
         "evidence_consistency": consistency,
+        "attribution": {
+            "allocated_procedures": allocated,
+            "attributed_procedures": len(attributed_ids),
+            "attributed_to_passing_functions": len(passing_ids),
+            "unattributed_procedures": allocated - len(attributed_ids),
+            "source": "attributions.json" if attrib_path.exists() else "absent",
+        },
         "target": target,
         "allocated_named_procedures": allocated,
         "independent_behaviours": {

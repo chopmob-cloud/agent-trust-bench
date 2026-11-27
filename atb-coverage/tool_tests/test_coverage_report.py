@@ -188,3 +188,38 @@ def test_manifest_summary_ignores_absent_instance_block():
     rep = {"independent_behaviours": {"distinct_functions": 1, "states": {}},
            "parameter_instances": {}}
     assert cr.check_manifest_summary({}, rep) == []
+
+# --- attribution ----------------------------------------------------------
+
+def test_procedure_id_space_covers_every_allocated_procedure():
+    controls = {"requirements": [{"id": "R1", "testing_procedures": 3},
+                                 {"id": "R2", "testing_procedures": 2}]}
+    assert cr.procedure_id_space(controls) == {
+        "R1-P001", "R1-P002", "R1-P003", "R2-P001", "R2-P002"}
+
+
+def test_attribution_rejects_unknown_procedure():
+    errs = cr.attribution_errors({"m.f": ["R1-P999"]}, {"R1-P001"}, {"m.f"})
+    assert any("unknown procedure" in e for e in errs)
+
+
+def test_attribution_rejects_unknown_function():
+    errs = cr.attribution_errors({"nope": ["R1-P001"]}, {"R1-P001"}, {"m.f"})
+    assert any("not a test function" in e for e in errs)
+
+
+def test_attribution_rejects_double_attribution():
+    errs = cr.attribution_errors({"m.f": ["R1-P001"], "m.g": ["R1-P001"]},
+                                 {"R1-P001"}, {"m.f", "m.g"})
+    assert any("more than once" in e for e in errs)
+
+
+def test_requirement_state_needs_full_attribution():
+    assert cr.requirement_state(2, {"R1-P001"}, {"R1-P001"}) == "Not Tested"
+
+
+def test_requirement_state_uses_the_weakest_evidence():
+    assert cr.requirement_state(2, {"R1-P001", "R1-P002"},
+                                {"R1-P001", "R1-P002"}) == "In Place"
+    assert cr.requirement_state(2, {"R1-P001", "R1-P002"},
+                                {"R1-P001"}) == "Not In Place"
