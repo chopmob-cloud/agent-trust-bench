@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 773 distinct test functions. Parameter instances: 1150 (passed 1131, failed 0, errors 0, skipped 1, xfail 18).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 793 distinct test functions. Parameter instances: 1172 (passed 1151, failed 0, errors 0, skipped 1, xfail 20).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 762 | distinct function passed on every non skipped instance |
-| Not In Place | 11 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 780 | distinct function passed on every non skipped instance |
+| Not In Place | 13 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 227 | named but no executable function yet |
+| Not Tested | 207 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -27,6 +27,8 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_ap2_payment_constraints | test_budget_over_max_violates | 1 | 1 | budget evaluator does not flag a single charge over max when context total is below max |
 | test_bpverify_range_proof | test_negative_score_raises_the_domain_error | 1 | 1 | a negative score or threshold crosses the native boundary as an unsigned integer and raises OverflowError('can't convert negative int to unsigned') instead of ValueError, so a caller that maps ValueError to a 400 response turns client error into a 500 |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
+| test_doc_archive_recovery | test_a_complete_share_set_reconstructs_the_secret | 1 | 1 | passing all n shares is refused: SLIP-39 groups expect exactly the threshold, so a user holding the complete share set cannot recover and is locked out by having too many shares rather than too few |
+| test_doc_archive_recovery | test_restore_encryptor_refuses_a_master_that_is_not_the_archive_key | 1 | 1 | restore_encryptor checks only that the envelope names an archive key and never validates the supplied secret against the envelope sentinel, so a wrong key of any length is accepted and the failure surfaces later as an undecryptable archive rather than at restore |
 | test_revocation_and_cancellation | test_cancellation_receipt_refuses_a_mandate_ref_that_is_not_a_ref | 1 | 1 | the module docstring says mandate_ref is a content-addressed sha256 ref, but build_cancellation_receipt only requires a non-empty string, so 'not-a-ref' is accepted and a receipt can name a mandate that no hash could resolve |
 | test_revocation_and_cancellation | test_null_previous_ref_is_a_domain_error | 1 | 1 | prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a caller passing a null from JSON gets an unhandled exception type rather than a domain error |
 | test_webbotauth_corpus | test_wba_freshness | 7 | 1 | boundary-semantics mismatch, not a missing feature: check_freshness treats 'expires' as an inclusive bound (now <= expires passes, since it rejects only now > expires + max_skew_seconds); this corpus vector defines expires as exclusive (now == expires is already expired). No max_skew_seconds/enforce_expires knob makes the bound exclusive, so the real check accepts this vector when the corpus expects rejection. |
