@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-440 independent behaviours In Place, 4 Not In Place, 0 Not Applicable, and 556 Not
+460 independent behaviours In Place, 4 Not In Place, 0 Not Applicable, and 536 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 444 distinct functions and 633 parameter instances from a real
-pytest run (613 instance passes, 0 failures, 0 errors, 9 skips, 11 strict xfail, exit 0).
+test_results.xml holds 464 distinct functions and 653 parameter instances from a real
+pytest run (633 instance passes, 0 failures, 0 errors, 9 skips, 11 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -36,13 +36,16 @@ L2 standard, L3 depth.
 
 ## What ran
 
-29 test modules across 10 components: algovoi_rfc9421_verifier 0.4.4, algovoi_substrate
+31 test modules across 12 components: algovoi_rfc9421_verifier 0.4.4, algovoi_substrate
 0.5.1, algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
 algovoi_substrate_pqc, algovoi-audit-verifier, algovoi-mesh, the AP2 SDK (SD JWT, JWT
-helper, constraints, models), algovoi-passport-client and algovoi-passport-sdk. The
-module count and the instance count per module are in the parameter_instances block of
-coverage_report.json; this directory does not ship a module to component mapping, so
-the component list is the set under test rather than a per module attribution.
+helper, constraints, models), algovoi-passport-client, algovoi-passport-sdk, the
+algovoi-atb result models and the live agent-trust-bench site. Component versions are as
+reported by the producing environment: no lockfile ships here, so they are not
+independently pinned. The module count and the instance count per module are in the
+parameter_instances block of coverage_report.json; this directory does not ship a module
+to component mapping, so the component list is the set under test rather than a per
+module attribution.
 
 ## What it is not
 
@@ -59,8 +62,12 @@ than hiding it.
   It exits non zero if the states fail to partition the target.
 - controls.json and manifest.json, the tool's inputs, included so the map is
   reproducible rather than a bare assertion. The manifest's per suite planned counts
-  are the named roadmap, never tests; the authoritative totals are the executable_tests
-  block (matching executable_test_results.json) and the independent_behaviours block.
+  are the named roadmap, never tests. The authoritative instance counts are the
+  instances block of executable_test_results.json and the behaviour counts are the
+  independent_behaviours block of coverage_report.json; the tool exits non zero if the
+  results file and test_results.xml disagree, so the two cannot drift apart silently.
+  coverage_report.json also carries a disclaimer field, so the negation travels with
+  the machine-readable artefact and not only the prose.
 - test_results.xml and executable_test_results.json, the run evidence the counts come
   from.
 - coverage_report.md and coverage_report.json, the generated map.

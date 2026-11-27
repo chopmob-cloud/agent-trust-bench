@@ -7,15 +7,18 @@
     "manifest.json"
   ],
   "counting_rule": "Independence is a distinct test function (module plus function name). Parameter instances are evidence volume and are never added to the independence count. A strict xfail is a held finding and is Not In Place, never Not Applicable.",
+  "disclaimer": "Coverage statement only. Not a conformance claim, not a certification, not PCI DSS, not PCI SSC endorsed, and it does not grant PCI compliance.",
+  "components_provenance": "Component versions are as reported by the producing environment. No lockfile or installed-distribution record ships in this directory, so the versions are not independently pinned here.",
+  "evidence_consistency": "results match the XML",
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 444,
+    "distinct_functions": 464,
     "states": {
-      "In Place": 440,
+      "In Place": 460,
       "Not In Place": 4,
       "Not Applicable": 0,
-      "Not Tested": 556
+      "Not Tested": 536
     },
     "partial_coverage": [
       "test_rfc9421_negative_vectors.test_signing_base"
@@ -64,8 +67,8 @@
     ]
   },
   "parameter_instances": {
-    "total": 633,
-    "passed": 613,
+    "total": 653,
+    "passed": 633,
     "failed": 0,
     "errors": 0,
     "skipped": 9,
@@ -75,6 +78,7 @@
       "test_ac2_x402_receipt": 41,
       "test_agent_guard": 45,
       "test_agent_guard_boundary": 6,
+      "test_algovoi_atb_models": 7,
       "test_ap2_checkout_constraints": 4,
       "test_ap2_constraints": 10,
       "test_ap2_jwt_helper": 6,
@@ -82,6 +86,7 @@
       "test_ap2_payment_constraints": 11,
       "test_ap2_payment_evaluators": 9,
       "test_ap2_sdjwt_helpers": 10,
+      "test_atb_site_live": 13,
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
       "test_caip_edge_vectors": 102,

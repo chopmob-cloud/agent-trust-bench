@@ -220,10 +220,44 @@ def partition(behaviour_states, target):
     }
 
 
+def check_results_consistency(junit, results: dict) -> list[str]:
+    """Return a list of disagreements between the XML and the shipped results.
+
+    executable_test_results.json is quoted by the README as authoritative, so a
+    silent divergence between it and test_results.xml would publish two truths.
+    Comparing here makes that a hard failure instead of a drift risk.
+    """
+    inst = results.get("instances") or {}
+    expected = {
+        "collected": junit["total"],
+        "passed": junit["instances"].get("pass", 0),
+        "failed": junit["instances"].get("fail", 0),
+        "errors": junit["instances"].get("error", 0),
+        "skipped": junit["instances"].get("skip", 0),
+        "xfail": junit["instances"].get("xfail", 0),
+    }
+    diffs = []
+    for key, want in expected.items():
+        got = inst.get(key)
+        if got != want:
+            diffs.append(f"{key}: results={got} xml={want}")
+    return diffs
+
+
 def main() -> int:
     controls = json.loads((HERE / "controls.json").read_text(encoding="utf-8"))
     manifest = json.loads((HERE / "manifest.json").read_text(encoding="utf-8"))
     junit = parse_junit(HERE / "test_results.xml")
+
+    results_path = HERE / "executable_test_results.json"
+    consistency = "results file absent"
+    if results_path.exists():
+        drift = check_results_consistency(
+            junit, json.loads(results_path.read_text(encoding="utf-8")))
+        if drift:
+            sys.exit("executable_test_results.json disagrees with test_results.xml: "
+                     + "; ".join(drift))
+        consistency = "results match the XML"
 
     target = int(manifest.get("target", 1000))
     allocated = sum(r["testing_procedures"] for r in controls["requirements"])
@@ -288,6 +322,15 @@ def main() -> int:
             "name). Parameter instances are evidence volume and are never "
             "added to the independence count. A strict xfail is a held finding "
             "and is Not In Place, never Not Applicable."),
+        "disclaimer": (
+            "Coverage statement only. Not a conformance claim, not a "
+            "certification, not PCI DSS, not PCI SSC endorsed, and it does not "
+            "grant PCI compliance."),
+        "components_provenance": (
+            "Component versions are as reported by the producing environment. "
+            "No lockfile or installed-distribution record ships in this "
+            "directory, so the versions are not independently pinned here."),
+        "evidence_consistency": consistency,
         "target": target,
         "allocated_named_procedures": allocated,
         "independent_behaviours": {

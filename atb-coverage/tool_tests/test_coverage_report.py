@@ -127,3 +127,23 @@ def test_module_without_prefix_falls_back(tmp_path):
         'name="test_y"/></testsuite></testsuites>', encoding="utf-8")
     j = cr.parse_junit(p)
     assert ("mod", "test_y") in j["families"]
+
+
+# --- results drift check --------------------------------------------------
+
+def _junit(passed, skipped):
+    return {"total": passed + skipped,
+            "instances": {"pass": passed, "fail": 0, "error": 0,
+                          "skip": skipped, "xfail": 0}}
+
+
+def test_results_consistency_accepts_matching_file():
+    res = {"instances": {"collected": 4, "passed": 3, "failed": 0,
+                         "errors": 0, "skipped": 1, "xfail": 0}}
+    assert cr.check_results_consistency(_junit(3, 1), res) == []
+
+
+def test_results_consistency_names_the_drift():
+    res = {"instances": {"collected": 4, "passed": 2, "failed": 0,
+                         "errors": 0, "skipped": 1, "xfail": 0}}
+    assert cr.check_results_consistency(_junit(3, 1), res) == ["passed: results=2 xml=3"]
