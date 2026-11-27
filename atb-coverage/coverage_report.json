@@ -21,12 +21,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 686,
+    "distinct_functions": 699,
     "states": {
-      "In Place": 678,
-      "Not In Place": 8,
+      "In Place": 690,
+      "Not In Place": 9,
       "Not Applicable": 0,
-      "Not Tested": 314
+      "Not Tested": 301
     },
     "partial_coverage": [
       "test_webbotauth_corpus.test_wba_directory_ssrf"
@@ -103,6 +103,16 @@
         ]
       },
       {
+        "module": "test_revocation_and_cancellation",
+        "function": "test_null_previous_ref_is_a_domain_error",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a caller passing a null from JSON gets an unhandled exception type rather than a domain error"
+        ]
+      },
+      {
         "module": "test_webbotauth_corpus",
         "function": "test_wba_freshness",
         "state": "Not In Place",
@@ -115,12 +125,12 @@
     ]
   },
   "parameter_instances": {
-    "total": 1005,
-    "passed": 989,
+    "total": 1023,
+    "passed": 1006,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 15,
+    "xfail": 16,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
@@ -157,6 +167,7 @@
       "test_passport_revocation_expiry": 25,
       "test_pqc_mldsa_corpus": 9,
       "test_receipt_verifier_jws_errors": 14,
+      "test_revocation_and_cancellation": 18,
       "test_rfc9421_cose_corpus": 21,
       "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_corpus": 95,

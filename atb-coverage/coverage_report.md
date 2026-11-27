@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 686 distinct test functions. Parameter instances: 1005 (passed 989, failed 0, errors 0, skipped 1, xfail 15).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 699 distinct test functions. Parameter instances: 1023 (passed 1006, failed 0, errors 0, skipped 1, xfail 16).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 678 | distinct function passed on every non skipped instance |
-| Not In Place | 8 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 690 | distinct function passed on every non skipped instance |
+| Not In Place | 9 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 314 | named but no executable function yet |
+| Not Tested | 301 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -26,6 +26,7 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 | test_ap2_mandate_adversarial | test_repeated_transaction_id_is_detected_as_replay | 1 | 1 | no function in ap2.sdk.constraints tracks transaction_id; MandateContext is caller-supplied, so a repeated transaction_id produces the same (empty) result on every call |
 | test_ap2_payment_constraints | test_budget_over_max_violates | 1 | 1 | budget evaluator does not flag a single charge over max when context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
+| test_revocation_and_cancellation | test_null_previous_ref_is_a_domain_error | 1 | 1 | prev_revocation_ref=None raises TypeError from the ref regex instead of RevocationRefError, so a caller passing a null from JSON gets an unhandled exception type rather than a domain error |
 | test_webbotauth_corpus | test_wba_freshness | 7 | 1 | boundary-semantics mismatch, not a missing feature: check_freshness treats 'expires' as an inclusive bound (now <= expires passes, since it rejects only now > expires + max_skew_seconds); this corpus vector defines expires as exclusive (now == expires is already expired). No max_skew_seconds/enforce_expires knob makes the bound exclusive, so the real check accepts this vector when the corpus expects rejection. |
 
 ## Partial coverage
