@@ -1,6 +1,6 @@
 # ATB coverage report (four finding states)
 
-Generated from the live pytest run in test_results.xml. Independent behaviours: 496 distinct test functions. Parameter instances: 783 (passed 772, failed 0, errors 0, skipped 0, xfail 11).
+Generated from the live pytest run in test_results.xml. Independent behaviours: 644 distinct test functions. Parameter instances: 955 (passed 939, failed 0, errors 0, skipped 1, xfail 15).
 
 Independence is counted per distinct test function. A function run over many vectors is one behaviour with many instances, so instances are evidence volume and are never added to the behaviour count.
 
@@ -10,10 +10,10 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
 | State | Behaviours | Meaning |
 |---|---:|---|
-| In Place | 492 | distinct function passed on every non skipped instance |
-| Not In Place | 4 | distinct function failed, errored, or carries a held finding as a strict xfail |
+| In Place | 636 | distinct function passed on every non skipped instance |
+| Not In Place | 8 | distinct function failed, errored, or carries a held finding as a strict xfail |
 | Not Applicable | 0 | every instance of the function was skipped, reason kept |
-| Not Tested | 504 | named but no executable function yet |
+| Not Tested | 356 | named but no executable function yet |
 
 ## Held findings (Not In Place, not scope exclusions)
 
@@ -21,8 +21,16 @@ Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 |---|---|---:|---:|---|
 | test_abuse_resistance | test_build_signing_base_rejects_crlf_in_header | 1 | 1 | build_signing_base does not reject CR/LF in header values; signing-base line injection risk |
 | test_ap2_constraints | test_period_start_implemented_for_frequency | 2 | 2 | calculate_period_start returns 0.0 for this frequency; period boundary not implemented |
+| test_ap2_mandate_adversarial | test_expired_mandate_is_flagged_by_constraint_check | 1 | 1 | PaymentMandate.exp is a schema field but no evaluator in ap2.sdk.constraints reads it; check_payment_constraints does not flag an already-expired mandate |
+| test_ap2_mandate_adversarial | test_negative_amount_is_rejected_by_amount_model | 1 | 1 | ap2.sdk.generated.types.amount.Amount declares `amount: int` with no ge=0 constraint, so a negative amount is accepted |
+| test_ap2_mandate_adversarial | test_repeated_transaction_id_is_detected_as_replay | 1 | 1 | no function in ap2.sdk.constraints tracks transaction_id; MandateContext is caller-supplied, so a repeated transaction_id produces the same (empty) result on every call |
 | test_ap2_payment_constraints | test_budget_over_max_violates | 1 | 1 | budget evaluator does not flag a single charge over max when context total is below max |
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 102 | 7 | substrate rejects spec valid control vector; divergence to triage |
+| test_webbotauth_corpus | test_wba_freshness | 7 | 1 | boundary-semantics mismatch, not a missing feature: check_freshness treats 'expires' as an inclusive bound (now <= expires passes, since it rejects only now > expires + max_skew_seconds); this corpus vector defines expires as exclusive (now == expires is already expired). No max_skew_seconds/enforce_expires knob makes the bound exclusive, so the real check accepts this vector when the corpus expects rejection. |
+
+## Partial coverage
+
+- test_webbotauth_corpus.test_wba_directory_ssrf: some instances skipped, the rest passed.
 
 ## Per requirement
 

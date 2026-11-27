@@ -1274,25 +1274,28 @@
     "metric": "parameter_instances",
     "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
     "instances": {
-      "collected": 783,
-      "passed": 772,
+      "collected": 955,
+      "passed": 939,
       "failed": 0,
       "errors": 0,
-      "skipped": 0,
-      "xfail": 11
+      "skipped": 1,
+      "xfail": 15
     },
     "pytest_green": true,
-    "held_finding_instances": 11,
+    "held_finding_instances": 15,
     "all_green": false,
     "per_module_instances": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
+      "test_ac2_x402_receipt_flow_extra": 9,
       "test_agent_guard": 45,
       "test_agent_guard_boundary": 6,
+      "test_agent_guard_policy_gaps": 21,
       "test_algovoi_atb_models": 7,
       "test_ap2_checkout_constraints": 4,
       "test_ap2_constraints": 10,
       "test_ap2_jwt_helper": 6,
+      "test_ap2_mandate_adversarial": 20,
       "test_ap2_models": 9,
       "test_ap2_payment_constraints": 11,
       "test_ap2_payment_evaluators": 9,
@@ -1300,16 +1303,20 @@
       "test_atb_site_live": 15,
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
+      "test_audit_verifier_gaps": 29,
       "test_caip_edge_vectors": 102,
       "test_fapi_messagesigning_corpus": 27,
       "test_jcs_edge_vectors": 10,
       "test_mesh_intent_negotiation": 22,
       "test_mesh_licence": 9,
+      "test_mesh_licence_negotiation_extra": 15,
       "test_mesh_signed_tamper": 8,
       "test_passport_client": 12,
       "test_passport_guard": 9,
       "test_passport_holder": 8,
+      "test_passport_revocation_expiry": 25,
       "test_pqc_mldsa_corpus": 9,
+      "test_receipt_verifier_jws_errors": 14,
       "test_rfc9421_cose_corpus": 21,
       "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_corpus": 95,
@@ -1319,7 +1326,9 @@
       "test_substrate_chain_composite_caip": 27,
       "test_substrate_jcs_extra": 14,
       "test_substrate_pqc": 20,
-      "test_substrate_receipt_preimage_namespaces": 18
+      "test_substrate_receipt_preimage_namespaces": 18,
+      "test_substrate_settlement_binding_extra": 12,
+      "test_webbotauth_corpus": 27
     },
     "components": [
       "algovoi-rfc9421-verifier 0.4.4 (published wheel)",
@@ -1342,12 +1351,12 @@
   },
   "counting_rule": "Headline metric is executable tests (real pytest cases against live components, from executable_test_results.json). planned_independent is a NAMED ROADMAP of properties to wire, not tests; a property is not a test until it has an executable case. proven_independent counts distinct mutation targets. The 1000 target refers to executable tests.",
   "independent_behaviours": {
-    "distinct_functions": 496,
+    "distinct_functions": 644,
     "states": {
-      "In Place": 492,
-      "Not In Place": 4,
+      "In Place": 636,
+      "Not In Place": 8,
       "Not Applicable": 0,
-      "Not Tested": 504
+      "Not Tested": 356
     },
     "partial_coverage": [
       "test_rfc9421_negative_vectors.test_signing_base"

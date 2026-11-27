@@ -21,14 +21,16 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 496,
+    "distinct_functions": 644,
     "states": {
-      "In Place": 492,
-      "Not In Place": 4,
+      "In Place": 636,
+      "Not In Place": 8,
       "Not Applicable": 0,
-      "Not Tested": 504
+      "Not Tested": 356
     },
-    "partial_coverage": [],
+    "partial_coverage": [
+      "test_webbotauth_corpus.test_wba_directory_ssrf"
+    ],
     "held_findings": [
       {
         "module": "test_abuse_resistance",
@@ -51,6 +53,36 @@
         ]
       },
       {
+        "module": "test_ap2_mandate_adversarial",
+        "function": "test_expired_mandate_is_flagged_by_constraint_check",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "PaymentMandate.exp is a schema field but no evaluator in ap2.sdk.constraints reads it; check_payment_constraints does not flag an already-expired mandate"
+        ]
+      },
+      {
+        "module": "test_ap2_mandate_adversarial",
+        "function": "test_negative_amount_is_rejected_by_amount_model",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "ap2.sdk.generated.types.amount.Amount declares `amount: int` with no ge=0 constraint, so a negative amount is accepted"
+        ]
+      },
+      {
+        "module": "test_ap2_mandate_adversarial",
+        "function": "test_repeated_transaction_id_is_detected_as_replay",
+        "state": "Not In Place",
+        "instances": 1,
+        "xfail_instances": 1,
+        "reasons": [
+          "no function in ap2.sdk.constraints tracks transaction_id; MandateContext is caller-supplied, so a repeated transaction_id produces the same (empty) result on every call"
+        ]
+      },
+      {
         "module": "test_ap2_payment_constraints",
         "function": "test_budget_over_max_violates",
         "state": "Not In Place",
@@ -69,25 +101,38 @@
         "reasons": [
           "substrate rejects spec valid control vector; divergence to triage"
         ]
+      },
+      {
+        "module": "test_webbotauth_corpus",
+        "function": "test_wba_freshness",
+        "state": "Not In Place",
+        "instances": 7,
+        "xfail_instances": 1,
+        "reasons": [
+          "boundary-semantics mismatch, not a missing feature: check_freshness treats 'expires' as an inclusive bound (now <= expires passes, since it rejects only now > expires + max_skew_seconds); this corpus vector defines expires as exclusive (now == expires is already expired). No max_skew_seconds/enforce_expires knob makes the bound exclusive, so the real check accepts this vector when the corpus expects rejection."
+        ]
       }
     ]
   },
   "parameter_instances": {
-    "total": 783,
-    "passed": 772,
+    "total": 955,
+    "passed": 939,
     "failed": 0,
     "errors": 0,
-    "skipped": 0,
-    "xfail": 11,
+    "skipped": 1,
+    "xfail": 15,
     "per_module": {
       "test_abuse_resistance": 5,
       "test_ac2_x402_receipt": 41,
+      "test_ac2_x402_receipt_flow_extra": 9,
       "test_agent_guard": 45,
       "test_agent_guard_boundary": 6,
+      "test_agent_guard_policy_gaps": 21,
       "test_algovoi_atb_models": 7,
       "test_ap2_checkout_constraints": 4,
       "test_ap2_constraints": 10,
       "test_ap2_jwt_helper": 6,
+      "test_ap2_mandate_adversarial": 20,
       "test_ap2_models": 9,
       "test_ap2_payment_constraints": 11,
       "test_ap2_payment_evaluators": 9,
@@ -95,16 +140,20 @@
       "test_atb_site_live": 15,
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
+      "test_audit_verifier_gaps": 29,
       "test_caip_edge_vectors": 102,
       "test_fapi_messagesigning_corpus": 27,
       "test_jcs_edge_vectors": 10,
       "test_mesh_intent_negotiation": 22,
       "test_mesh_licence": 9,
+      "test_mesh_licence_negotiation_extra": 15,
       "test_mesh_signed_tamper": 8,
       "test_passport_client": 12,
       "test_passport_guard": 9,
       "test_passport_holder": 8,
+      "test_passport_revocation_expiry": 25,
       "test_pqc_mldsa_corpus": 9,
+      "test_receipt_verifier_jws_errors": 14,
       "test_rfc9421_cose_corpus": 21,
       "test_rfc9421_jws_corpus": 29,
       "test_rfc9421_negative_corpus": 95,
@@ -114,7 +163,9 @@
       "test_substrate_chain_composite_caip": 27,
       "test_substrate_jcs_extra": 14,
       "test_substrate_pqc": 20,
-      "test_substrate_receipt_preimage_namespaces": 18
+      "test_substrate_receipt_preimage_namespaces": 18,
+      "test_substrate_settlement_binding_extra": 12,
+      "test_webbotauth_corpus": 27
     }
   },
   "levels": {
