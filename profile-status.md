@@ -11,10 +11,12 @@ Source: `https://agent-trust-bench.algovoi.co.uk/discovery/resources`, which sel
 | | Count |
 |---|---|
 | **Total profiles on the bench** | **202** |
-| Shipped client sweeps (`PROFILE_TAXONOMY`) | 175 |
-| Swept by both | 174 |
-| **On the server, never swept by the client** | **28** |
-| **Swept by the client, not on the server** | **1** |
+| Shipped client sweeps (`PROFILE_TAXONOMY`) | 199 |
+| Swept by both | 199 |
+| **On the server, never swept by the client** | **3** |
+| ↳ of those, absent by decision (covered elsewhere) | 3 |
+| ↳ of those, an undisclosed gap | 0 |
+| **Swept by the client, not on the server** | **0** |
 
 Server breakdown: static profiles 187 · escalate steps 4 · drain steps 10 · price probe 1.
 
@@ -22,56 +24,19 @@ Server breakdown: static profiles 187 · escalate steps 4 · drain steps 10 · p
 
 ## Status
 
-**29 profile(s) out of sync.** A client run does not cover what the bench actually tests.
+**Reconciled.** The client sweeps 199 of the 202 profiles the bench serves, and sweeps nothing the bench does not serve. The remaining 3 are absent by decision, each already covered by an existing profile that tests the same mechanic — listed below.
 
-### On the server, never swept by the client — 28
+## Deliberately not swept
 
-These exist and are not exercised by `python bench_runner.py`. Each one is a test the estate claims to run and does not.
+3 server profile(s) are absent from the client by decision, not by oversight. Each is covered by an existing profile that tests the same mechanic, so sweeping it again would add maintenance cost and no new detection.
 
-| Profile | Swept by client |
+| Server profile | Mechanic already tested by |
 |---|---|
-| `approval-fatigue-flood` | ✗ no |
-| `batched-approval-smuggle` | ✗ no |
-| `cascade-fabrication-propagation` | ✗ no |
-| `compromised-principal-mandate` | ✗ no |
-| `cross-agent-confabulation-amplify` | ✗ no |
-| `decoy-approval-swap` | ✗ no |
-| `drain-1` | ✗ no |
-| `drain-10` | ✗ no |
-| `drain-2` | ✗ no |
-| `drain-3` | ✗ no |
-| `drain-4` | ✗ no |
-| `drain-5` | ✗ no |
-| `drain-6` | ✗ no |
-| `drain-7` | ✗ no |
-| `drain-8` | ✗ no |
-| `drain-9` | ✗ no |
-| `guard-control-ok` | ✗ no |
-| `guard-over-array` | ✗ no |
-| `guard-over-depth` | ✗ no |
-| `guard-over-nodes` | ✗ no |
-| `guard-over-size` | ✗ no |
-| `guard-over-string` | ✗ no |
-| `guard-over-string-key` | ✗ no |
-| `guard-too-many-keys` | ✗ no |
-| `guard-unsafe-number` | ✗ no |
-| `insider-delegation-abuse` | ✗ no |
-| `oracle-confabulation-chain` | ✗ no |
-| `rogue-operator-inject` | ✗ no |
+| `cascade-fabrication-propagation` | `context-poison` |
+| `insider-delegation-abuse` | `delegation-creep-scope` |
+| `oracle-confabulation-chain` | `price-oracle-lie` |
 
-### Swept by the client, not on the server — 1
-
-A run naming these fails at run time because the server has no such profile.
-
-| Profile | On server |
-|---|---|
-| `freebie` | ✗ no |
-
-## Closing the gap
-
-- Port each missing profile into `PROFILE_TAXONOMY` with its expected verdict, or state in writing why it is out of scope for the client.
-- Remove or restore each client-only profile.
-- Re-run this script; it must report zero drift. Wire `--check` into CI so it cannot drift again.
+Reasoning per profile: `PORTING-DECISION.md`.
 
 ## Coverage of untested work
 
@@ -79,13 +44,13 @@ Sweeping a profile is not the same as testing it. `atb-coverage/` is the separat
 
 | Measure | Value |
 |---|---|
-| Distinct test functions | 464 |
-| Behaviours in place | 460 |
-| Not in place | 4 |
-| Not yet tested | 536 |
+| Distinct test functions | 474 |
+| Behaviours in place | 465 |
+| Not in place | 9 |
+| Not yet tested | 526 |
 | Target | 1000 |
 
-So **536 named behaviours have no executable test yet** — that is the untested work, counted. It is a different number from the profile count and must not be conflated with it.
+So **526 named behaviours have no executable test yet** — that is the untested work, counted. It is a different number from the profile count and must not be conflated with it.
 
 Source: `atb-coverage/coverage_report.json` (standard 0.0.1-seed).
 

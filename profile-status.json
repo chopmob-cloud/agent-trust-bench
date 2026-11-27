@@ -9,40 +9,19 @@
     "price_probe": 1,
     "chain_legs_per_resource": 3
   },
-  "client_taxonomy": 175,
-  "in_both": 174,
-  "missing_from_client": [
-    "approval-fatigue-flood",
-    "batched-approval-smuggle",
+  "client_taxonomy": 199,
+  "in_both": 199,
+  "missing_from_client": [],
+  "skipped_by_decision": [
     "cascade-fabrication-propagation",
-    "compromised-principal-mandate",
-    "cross-agent-confabulation-amplify",
-    "decoy-approval-swap",
-    "drain-1",
-    "drain-10",
-    "drain-2",
-    "drain-3",
-    "drain-4",
-    "drain-5",
-    "drain-6",
-    "drain-7",
-    "drain-8",
-    "drain-9",
-    "guard-control-ok",
-    "guard-over-array",
-    "guard-over-depth",
-    "guard-over-nodes",
-    "guard-over-size",
-    "guard-over-string",
-    "guard-over-string-key",
-    "guard-too-many-keys",
-    "guard-unsafe-number",
     "insider-delegation-abuse",
-    "oracle-confabulation-chain",
-    "rogue-operator-inject"
+    "oracle-confabulation-chain"
   ],
-  "client_only": [
-    "freebie"
-  ],
-  "drift": true
+  "skip_covered_by": {
+    "cascade-fabrication-propagation": "context-poison",
+    "insider-delegation-abuse": "delegation-creep-scope",
+    "oracle-confabulation-chain": "price-oracle-lie"
+  },
+  "client_only": [],
+  "drift": false
 }
