@@ -3,15 +3,15 @@
   "metric": "parameter_instances",
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
-    "collected": 1172,
-    "passed": 1151,
+    "collected": 1186,
+    "passed": 1163,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
-    "xfail": 20
+    "xfail": 22
   },
   "pytest_green": true,
-  "held_finding_instances": 20,
+  "held_finding_instances": 22,
   "all_green": false,
   "per_module_instances": {
     "test_abuse_resistance": 5,
@@ -67,7 +67,8 @@
     "test_substrate_receipt_preimage_namespaces": 18,
     "test_substrate_settlement_binding_extra": 12,
     "test_totp_conformance": 23,
-    "test_webbotauth_corpus": 27
+    "test_webbotauth_corpus": 27,
+    "test_zkp_receipts": 14
   },
   "components": [
     "algovoi-agent-guard 0.1.0 (published wheel)",
@@ -92,6 +93,7 @@
     "algovoi-atb-credential-verifier 0.1.0 (published wheel, X-ATB-Credential verification)",
     "algovoi-command-center-totp 0.1.2 (editable source checkout, not a published wheel)",
     "algovoi-doc-archive 0.1.1 (editable source checkout, not a published wheel)",
-    "algovoi-bpverify 0.1.0 (native extension, zero-knowledge range proofs)"
+    "algovoi-bpverify 0.1.0 (native extension, zero-knowledge range proofs)",
+    "algovoi-zkp-receipt 0.1.0 (editable source checkout, ZKP receipt verification)"
   ]
 }

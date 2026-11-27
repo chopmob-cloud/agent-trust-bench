@@ -1,0 +1,251 @@
+{
+  "covered": [
+    "algovoi-agent-guard",
+    "algovoi-atb",
+    "algovoi-atb-credential-verifier",
+    "algovoi-bpverify",
+    "algovoi-cancellation-receipt",
+    "algovoi-command-center-totp",
+    "algovoi-compliance-gate",
+    "algovoi-doc-archive",
+    "algovoi-execution-ref",
+    "algovoi-federation-validator",
+    "algovoi-journey-ref",
+    "algovoi-receipt-verifier",
+    "algovoi-revocation-ref",
+    "algovoi-rfc9421-keyid",
+    "algovoi-rfc9421-verifier",
+    "algovoi-substrate",
+    "algovoi-substrate-pqc"
+  ],
+  "uncovered": [
+    {
+      "dist": "algovoi",
+      "module": "algovoi"
+    },
+    {
+      "dist": "algovoi-a2a-journey",
+      "module": "algovoi_a2a_journey"
+    },
+    {
+      "dist": "algovoi-audit-log",
+      "module": "algovoi_audit_log"
+    },
+    {
+      "dist": "algovoi-audit-verifier",
+      "module": null
+    },
+    {
+      "dist": "algovoi-command-center",
+      "module": "algovoi_command_center"
+    },
+    {
+      "dist": "algovoi-command-center-scim",
+      "module": "algovoi_command_center_scim"
+    },
+    {
+      "dist": "algovoi-composite-trust-query",
+      "module": "algovoi_composite_trust_query"
+    },
+    {
+      "dist": "algovoi-doc-archive-kms",
+      "module": "algovoi_doc_archive_kms"
+    },
+    {
+      "dist": "algovoi-doc-archive-pkcs11",
+      "module": "algovoi_doc_archive_pkcs11"
+    },
+    {
+      "dist": "algovoi-doc-archive-s3",
+      "module": "algovoi_doc_archive_s3"
+    },
+    {
+      "dist": "algovoi-doc-archive-vault",
+      "module": "algovoi_doc_archive_vault"
+    },
+    {
+      "dist": "algovoi-keystone",
+      "module": null
+    },
+    {
+      "dist": "algovoi-keystone-amqp",
+      "module": "algovoi_keystone_amqp"
+    },
+    {
+      "dist": "algovoi-keystone-asgi",
+      "module": "algovoi_keystone_asgi"
+    },
+    {
+      "dist": "algovoi-keystone-connect",
+      "module": "algovoi_keystone_connect"
+    },
+    {
+      "dist": "algovoi-keystone-control",
+      "module": "algovoi_keystone_control"
+    },
+    {
+      "dist": "algovoi-keystone-elasticsearch",
+      "module": "algovoi_keystone_elasticsearch"
+    },
+    {
+      "dist": "algovoi-keystone-gcs",
+      "module": "algovoi_keystone_gcs"
+    },
+    {
+      "dist": "algovoi-keystone-grpc",
+      "module": "algovoi_keystone_grpc"
+    },
+    {
+      "dist": "algovoi-keystone-kafka",
+      "module": "algovoi_keystone_kafka"
+    },
+    {
+      "dist": "algovoi-keystone-mongo",
+      "module": "algovoi_keystone_mongo"
+    },
+    {
+      "dist": "algovoi-keystone-nats",
+      "module": "algovoi_keystone_nats"
+    },
+    {
+      "dist": "algovoi-keystone-odbc",
+      "module": "algovoi_keystone_odbc"
+    },
+    {
+      "dist": "algovoi-keystone-openlineage",
+      "module": "algovoi_keystone_openlineage"
+    },
+    {
+      "dist": "algovoi-keystone-redis",
+      "module": "algovoi_keystone_redis"
+    },
+    {
+      "dist": "algovoi-keystone-s3",
+      "module": "algovoi_keystone_s3"
+    },
+    {
+      "dist": "algovoi-keystone-sqlalchemy",
+      "module": "algovoi_keystone_sqlalchemy"
+    },
+    {
+      "dist": "algovoi-keystone-sqs",
+      "module": "algovoi_keystone_sqs"
+    },
+    {
+      "dist": "algovoi-keystone-validate",
+      "module": "algovoi_keystone_validate"
+    },
+    {
+      "dist": "algovoi-kyc-passport",
+      "module": "algovoi_kyc_passport"
+    },
+    {
+      "dist": "algovoi-license",
+      "module": "algovoi_license"
+    },
+    {
+      "dist": "algovoi-mcp",
+      "module": "algovoi_mcp"
+    },
+    {
+      "dist": "algovoi-mesh-verify",
+      "module": null
+    },
+    {
+      "dist": "algovoi-passport-client",
+      "module": "algovoi_passport_client"
+    },
+    {
+      "dist": "algovoi-passport-sdk",
+      "module": "algovoi_passport_sdk"
+    },
+    {
+      "dist": "algovoi-payment-mandate",
+      "module": null
+    },
+    {
+      "dist": "algovoi-pef",
+      "module": null
+    },
+    {
+      "dist": "algovoi-plugin-autogen",
+      "module": "algovoi_plugin_autogen"
+    },
+    {
+      "dist": "algovoi-plugin-crewai",
+      "module": "algovoi_plugin_crewai"
+    },
+    {
+      "dist": "algovoi-plugin-langchain",
+      "module": "algovoi_plugin_langchain"
+    },
+    {
+      "dist": "algovoi-plugin-langgraph",
+      "module": "algovoi_plugin_langgraph"
+    },
+    {
+      "dist": "algovoi-plugin-semantic-kernel",
+      "module": "algovoi_plugin_semantic_kernel"
+    },
+    {
+      "dist": "algovoi-policy-binding",
+      "module": "algovoi_policy_binding"
+    },
+    {
+      "dist": "algovoi-records-vault",
+      "module": "algovoi_records_vault"
+    },
+    {
+      "dist": "algovoi-records-vault-epi",
+      "module": "algovoi_records_vault_epi"
+    },
+    {
+      "dist": "algovoi-recovery-vault",
+      "module": "algovoi_recovery_vault"
+    },
+    {
+      "dist": "algovoi-reference-agent",
+      "module": "algovoi_reference_agent"
+    },
+    {
+      "dist": "algovoi-refund-receipt",
+      "module": "algovoi_refund_receipt"
+    },
+    {
+      "dist": "algovoi-retention-chain",
+      "module": null
+    },
+    {
+      "dist": "algovoi-rfc9421-ecdsa",
+      "module": "algovoi_rfc9421_ecdsa"
+    },
+    {
+      "dist": "algovoi-rfc9421-signer",
+      "module": "algovoi_rfc9421_signer"
+    },
+    {
+      "dist": "algovoi-screen-ref",
+      "module": "algovoi_screen_ref"
+    },
+    {
+      "dist": "algovoi-settlement-attestation",
+      "module": "algovoi_settlement_attestation"
+    },
+    {
+      "dist": "algovoi-substrate-guard",
+      "module": "algovoi_substrate_guard"
+    },
+    {
+      "dist": "algovoi-substrate2-controlplane",
+      "module": "algovoi_substrate2_controlplane"
+    },
+    {
+      "dist": "algovoi-ube",
+      "module": null
+    },
+    {
+      "dist": "algovoi-zkp-receipt",
+      "module": "algovoi_zkp_receipt"
+    }
+  ]
+}
