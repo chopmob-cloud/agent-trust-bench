@@ -21,12 +21,12 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 675,
+    "distinct_functions": 686,
     "states": {
-      "In Place": 667,
+      "In Place": 678,
       "Not In Place": 8,
       "Not Applicable": 0,
-      "Not Tested": 325
+      "Not Tested": 314
     },
     "partial_coverage": [
       "test_webbotauth_corpus.test_wba_directory_ssrf"
@@ -115,8 +115,8 @@
     ]
   },
   "parameter_instances": {
-    "total": 990,
-    "passed": 974,
+    "total": 1005,
+    "passed": 989,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
@@ -141,6 +141,7 @@
       "test_audit_aggregate": 1,
       "test_audit_verifier_bundle": 14,
       "test_audit_verifier_gaps": 29,
+      "test_avm_proofpack_bundles": 15,
       "test_caip_edge_vectors": 102,
       "test_compliance_gate_screening": 10,
       "test_fapi_messagesigning_corpus": 27,
