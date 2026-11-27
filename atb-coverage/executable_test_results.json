@@ -3,8 +3,8 @@
   "metric": "parameter_instances",
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
-    "collected": 955,
-    "passed": 939,
+    "collected": 980,
+    "passed": 964,
     "failed": 0,
     "errors": 0,
     "skipped": 1,
@@ -35,6 +35,7 @@
     "test_audit_verifier_gaps": 29,
     "test_caip_edge_vectors": 102,
     "test_fapi_messagesigning_corpus": 27,
+    "test_federation_and_refs": 25,
     "test_jcs_edge_vectors": 10,
     "test_mesh_intent_negotiation": 22,
     "test_mesh_licence": 9,
