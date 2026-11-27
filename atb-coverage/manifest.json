@@ -1274,8 +1274,8 @@
     "metric": "parameter_instances",
     "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
     "instances": {
-      "collected": 1065,
-      "passed": 1047,
+      "collected": 1101,
+      "passed": 1083,
       "failed": 0,
       "errors": 0,
       "skipped": 1,
@@ -1308,6 +1308,7 @@
       "test_avm_proofpack_bundles": 19,
       "test_caip_edge_vectors": 102,
       "test_compliance_gate_screening": 12,
+      "test_doc_archive_crypto": 13,
       "test_fapi_messagesigning_corpus": 27,
       "test_federation_and_refs": 25,
       "test_jcs_edge_vectors": 10,
@@ -1333,6 +1334,7 @@
       "test_substrate_pqc": 20,
       "test_substrate_receipt_preimage_namespaces": 18,
       "test_substrate_settlement_binding_extra": 12,
+      "test_totp_conformance": 23,
       "test_webbotauth_corpus": 27
     },
     "components": [
@@ -1355,17 +1357,19 @@
       "algovoi-revocation-ref 0.1.0 (published wheel, revocation chain refs)",
       "algovoi-cancellation-receipt 0.1.0 (published wheel, cancellation receipts)",
       "avm-proofpack 0.4.1 (published wheel, offline state proof bundle verification)",
-      "algovoi-atb-credential-verifier 0.1.0 (published wheel, X-ATB-Credential verification)"
+      "algovoi-atb-credential-verifier 0.1.0 (published wheel, X-ATB-Credential verification)",
+      "algovoi-command-center-totp 0.1.2 (editable source checkout, not a published wheel)",
+      "algovoi-doc-archive 0.1.1 (editable source checkout, not a published wheel)"
     ]
   },
   "counting_rule": "Headline metric is executable tests (real pytest cases against live components, from executable_test_results.json). planned_independent is a NAMED ROADMAP of properties to wire, not tests; a property is not a test until it has an executable case. proven_independent counts distinct mutation targets. The 1000 target refers to executable tests.",
   "independent_behaviours": {
-    "distinct_functions": 715,
+    "distinct_functions": 738,
     "states": {
-      "In Place": 705,
+      "In Place": 728,
       "Not In Place": 10,
       "Not Applicable": 0,
-      "Not Tested": 285
+      "Not Tested": 262
     },
     "partial_coverage": [
       "test_rfc9421_negative_vectors.test_signing_base"
