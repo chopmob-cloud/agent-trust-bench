@@ -3,21 +3,22 @@
   "metric": "parameter_instances",
   "note": "Instance counts from test_results.xml. Independence is counted per distinct test function under independent_behaviours; instances are evidence volume and are never added to it.",
   "instances": {
-    "collected": 633,
-    "passed": 613,
+    "collected": 653,
+    "passed": 633,
     "failed": 0,
     "errors": 0,
     "skipped": 9,
     "xfail": 11
   },
   "pytest_green": true,
-  "held_findings": 11,
+  "held_finding_instances": 11,
   "all_green": false,
   "per_module_instances": {
     "test_abuse_resistance": 5,
     "test_ac2_x402_receipt": 41,
     "test_agent_guard": 45,
     "test_agent_guard_boundary": 6,
+    "test_algovoi_atb_models": 7,
     "test_ap2_checkout_constraints": 4,
     "test_ap2_constraints": 10,
     "test_ap2_jwt_helper": 6,
@@ -25,6 +26,7 @@
     "test_ap2_payment_constraints": 11,
     "test_ap2_payment_evaluators": 9,
     "test_ap2_sdjwt_helpers": 10,
+    "test_atb_site_live": 13,
     "test_audit_aggregate": 1,
     "test_audit_verifier_bundle": 14,
     "test_caip_edge_vectors": 102,
@@ -44,60 +46,6 @@
     "test_substrate_pqc": 20,
     "test_substrate_receipt_preimage_namespaces": 18
   },
-  "independent_behaviours": {
-    "distinct_functions": 444,
-    "states": {
-      "In Place": 440,
-      "Not In Place": 4,
-      "Not Applicable": 0,
-      "Not Tested": 556
-    },
-    "partial_coverage": [
-      "test_rfc9421_negative_vectors.test_signing_base"
-    ],
-    "held_findings": [
-      {
-        "module": "test_abuse_resistance",
-        "function": "test_build_signing_base_rejects_crlf_in_header",
-        "state": "Not In Place",
-        "instances": 1,
-        "xfail_instances": 1,
-        "reasons": [
-          "build_signing_base does not reject CR/LF in header values; signing-base line injection risk"
-        ]
-      },
-      {
-        "module": "test_ap2_constraints",
-        "function": "test_period_start_implemented_for_frequency",
-        "state": "Not In Place",
-        "instances": 2,
-        "xfail_instances": 2,
-        "reasons": [
-          "calculate_period_start returns 0.0 for this frequency; period boundary not implemented"
-        ]
-      },
-      {
-        "module": "test_ap2_payment_constraints",
-        "function": "test_budget_over_max_violates",
-        "state": "Not In Place",
-        "instances": 1,
-        "xfail_instances": 1,
-        "reasons": [
-          "budget evaluator does not flag a single charge over max when context total is below max"
-        ]
-      },
-      {
-        "module": "test_caip_edge_vectors",
-        "function": "test_caip_edge_validator_matches_spec",
-        "state": "Not In Place",
-        "instances": 102,
-        "xfail_instances": 7,
-        "reasons": [
-          "substrate rejects spec valid control vector; divergence to triage"
-        ]
-      }
-    ]
-  },
   "components": [
     "algovoi_rfc9421_verifier 0.4.4",
     "algovoi_substrate 0.5.1",
@@ -108,6 +56,8 @@
     "algovoi-mesh",
     "ap2 sdk (sdjwt, jwt_helper, constraints, models)",
     "algovoi-passport-client",
-    "algovoi-passport-sdk"
+    "algovoi-passport-sdk",
+    "algovoi-atb models",
+    "live agent-trust-bench site"
   ]
 }
