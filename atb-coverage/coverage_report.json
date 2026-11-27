@@ -21,16 +21,14 @@
   "target": 1000,
   "allocated_named_procedures": 1086,
   "independent_behaviours": {
-    "distinct_functions": 481,
+    "distinct_functions": 476,
     "states": {
-      "In Place": 476,
+      "In Place": 471,
       "Not In Place": 5,
       "Not Applicable": 0,
-      "Not Tested": 519
+      "Not Tested": 524
     },
-    "partial_coverage": [
-      "test_rfc9421_negative_vectors.test_signing_base"
-    ],
+    "partial_coverage": [],
     "held_findings": [
       {
         "module": "test_abuse_resistance",
@@ -85,11 +83,11 @@
     ]
   },
   "parameter_instances": {
-    "total": 778,
-    "passed": 751,
+    "total": 726,
+    "passed": 708,
     "failed": 0,
     "errors": 0,
-    "skipped": 9,
+    "skipped": 0,
     "xfail": 18,
     "per_module": {
       "test_abuse_resistance": 5,
@@ -116,8 +114,7 @@
       "test_passport_guard": 9,
       "test_passport_holder": 8,
       "test_rfc9421_jws_corpus": 29,
-      "test_rfc9421_negative_corpus": 94,
-      "test_rfc9421_negative_vectors": 53,
+      "test_rfc9421_negative_corpus": 95,
       "test_rfc9421_verifier": 69,
       "test_substrate": 73,
       "test_substrate_binding_helpers": 8,
@@ -139,7 +136,7 @@
       "objective": "O1",
       "title": "Canonicalisation and signing substrate integrity",
       "allocated": 160,
-      "executable_mapped": 214,
+      "executable_mapped": 208,
       "attributed_procedures": 0,
       "state": "Not Tested"
     },
@@ -169,7 +166,7 @@
       "objective": "O2",
       "title": "Strong cryptography in transmission",
       "allocated": 40,
-      "executable_mapped": 150,
+      "executable_mapped": 144,
       "attributed_procedures": 0,
       "state": "Not Tested"
     },
@@ -179,7 +176,7 @@
       "objective": "O3",
       "title": "Protocol conformance and replay resistance",
       "allocated": 318,
-      "executable_mapped": 215,
+      "executable_mapped": 209,
       "attributed_procedures": 0,
       "state": "Not Tested"
     },
@@ -229,7 +226,7 @@
       "objective": "O5",
       "title": "Adversarial testing and incident response",
       "allocated": 97,
-      "executable_mapped": 71,
+      "executable_mapped": 65,
       "attributed_procedures": 0,
       "state": "Not Tested"
     },

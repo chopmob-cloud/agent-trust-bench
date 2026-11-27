@@ -5,10 +5,10 @@ from real test evidence.
 
 ## What it shows
 
-476 independent behaviours In Place, 5 Not In Place, 0 Not Applicable, and 519 Not
+471 independent behaviours In Place, 5 Not In Place, 0 Not Applicable, and 524 Not
 Tested against a 1000 target. Independence is counted per distinct test function:
-test_results.xml holds 481 distinct functions and 778 parameter instances from a real
-pytest run (751 instance passes, 0 failures, 0 errors, 9 skips, 18 strict xfail, exit 0).
+test_results.xml holds 476 distinct functions and 726 parameter instances from a real
+pytest run (708 instance passes, 0 failures, 0 errors, 0 skips, 18 strict xfail, exit 0).
 Instances are evidence volume and are never added to the behaviour count, so a function
 run over 102 vectors is one behaviour, not 102.
 
@@ -43,9 +43,7 @@ them into XPASS and forces the marker's removal rather than passing silently:
 | test_caip_edge_vectors | test_caip_edge_validator_matches_spec | 7 of 102 spec valid CAIP control vectors are rejected, divergence to triage |
 | test_rfc9421_negative_corpus | test_rsa_verification | no RSA provider anywhere in the estate, so an RSA-PSS signature cannot be told from a forgery |
 
-One function is In Place with partial coverage: test_signing_base skips 9 of its 18
-instances because those vectors omit the signing parameters the build requires.
-The reason is kept in the XML.
+No function is partially covered now: the nine skipped instances belonged to a duplicate lane that has been removed.
 
 The four finding states follow the PCI DSS ROC model. Requirement definitions and their
 allocated procedure counts come from controls.json. Levels are ASVS style: L1 baseline,
@@ -53,7 +51,7 @@ L2 standard, L3 depth.
 
 ## What ran
 
-33 test modules across 14 components. Ten are published wheels, installed at
+32 test modules across 14 components. Ten are published wheels, installed at
 the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
 0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
 SDK depends on), algovoi-substrate 0.5.1,
