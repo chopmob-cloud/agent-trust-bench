@@ -64,71 +64,46 @@ L2 standard, L3 depth.
 
 ## What ran
 
-58 test modules across 30 components. Ten are published wheels, installed at
-the version PyPI serves and imported from site-packages: algovoi-rfc9421-verifier
-0.4.4, its algovoi-rfc9421-ecdsa 0.1.0 add-on, jwcrypto 1.5.7 (the JOSE provider the AP2
-SDK depends on), algovoi-substrate 0.5.1,
-algovoi-agent-guard 0.1.0, algovoi-receipt-verifier 0.1.1 (AC2 and x402),
-algovoi-audit-verifier 0.1.2, algovoi-substrate-pqc 0.1.2,
-algovoi-passport-sdk 0.1.1, algovoi-passport-client 0.1.4 and algovoi-atb 0.1.6.
-A collection gate in the suite fails if any of them imports from a source
-checkout instead of its installed distribution, or if an installed version
-differs from the published one, so the map cannot describe code nobody can
-install. Two components are unpublished and are labelled as such rather than
-given a version they do not have: the AP2 SDK is a local checkout, and
-algovoi-mesh is not on PyPI and is not installed. The module count and the
-instance count per module are in the parameter_instances block of
-coverage_report.json; this directory does not ship a module to component
-mapping, so the component list is the set under test rather than a per module
-attribution. The live agent-trust-bench site is exercised by its own live lane
-in the suite.
+58 test modules across 38 components, run inside a clean container built from
+python 3.12 on a separate host, not on the workstation that wrote the suite. The
+components array in coverage_report.json lists each one with the version pip
+reported inside the image. Twenty six are published wheels, installed from PyPI at
+the version it served on 2026 11 28 and imported from site-packages. Ten are not
+published and are built from source inside the image, not editable, because PyPI
+does not serve them; they are labelled as source builds rather than given a
+published status they do not have. The last two entries are the AP2 SDK, an
+unpublished source checkout, and the live agent-trust-bench site, which its own
+live lane exercises.
 
-## What it is not
+A collection gate in the suite pins ten of the published wheels and fails if any
+imports from a source checkout or at a version other than the published one. It also
+fails collection if sd_jwt, rfc8785, pqcrypto.sign.falcon_1024, cbor2 or
+avm_proofpack is missing, because many modules guard their imports with
+importorskip and would otherwise skip behaviours silently while the run stayed
+green. That happened once: without sd-jwt the AP2 SDK module skipped ten
+behaviours and the run still exited 0, and only a node by node comparison with
+another environment showed it.
 
-Not a conformance claim, not a certification, and not proof that untested behaviour is
-secure. This is not PCI DSS, it is not PCI SSC endorsed, and it does not grant PCI
-compliance; the structure is modelled on PCI DSS and ASVS because that framing makes
-coverage legible, nothing more. A pass proves the tested behaviour holds, while the Not
-Tested set may still violate the standard. The coverage report states that limit rather
-than hiding it.
+Earlier runs on the authoring workstation tested older code than is published for
+several components. Revocation refs, policy binding, execution refs and journey
+refs were 0.1.0 locally and are 0.5.0 on PyPI. Cancellation receipts, refund
+receipts, settlement attestations and the A2A journey adapter were 0.1.0 and are
+0.1.1. Several unpublished components were also older in their installed metadata than
+in their source tree, and compliance-gate and federation-validator were imported by
+tests but missing from this list. This run describes the published releases and the
+current source trees, and every test passes against them. The same 859 functions
+appear in the workstation run and the container run, with identical pass, skip and
+xfail counts per function.
 
-## What is here
-
-- coverage_report.py, the tool that computes the four states and writes the reports.
-  It exits non zero if the states fail to partition the target.
-- controls.json and manifest.json, the tool's inputs, included so the map is
-  reproducible rather than a bare assertion. The manifest's per suite planned counts
-  are the named roadmap, never tests. The authoritative instance counts are the
-  instances block of executable_test_results.json and the behaviour counts are the
-  independent_behaviours block of coverage_report.json; the tool exits non zero if the
-  results file and test_results.xml disagree, so the two cannot drift apart silently.
-  coverage_report.json also carries a disclaimer field, so the negation travels with
-  the machine-readable artefact and not only the prose.
-- test_results.xml and executable_test_results.json, the run evidence the counts come
-  from.
-- coverage_report.md and coverage_report.json, the generated map.
-
-The internal design prose (the control standard narrative and design notes) is
-deliberately not included here.
-
-## Reproduce
-
-    py -3.12 coverage_report.py
-
-It reads the files beside it and rewrites coverage_report.md and coverage_report.json.
-A change in test_results.xml moves the behaviour states and the Not Tested count
-together, and the four states always sum to the target.
-
-The tool's own tests run from this directory:
-
-    py -3.12 -m pytest tool_tests -q
-
-They cover the classifier and the JUnit parser, and they are kept out of the estate
-suite so they never inflate the behaviour count.
+The container recipe is not published here because it builds an unpublished
+internal package. The module count and the instance count per module are in the
+parameter_instances block of coverage_report.json; this directory does not ship a
+module to component mapping, so the component list is the set under test rather
+than a per module attribution.
 
 ## Where this map stops
 
-The suite covers 24 components across 55 modules. A scan of all 74 installed AlgoVoi distributions finds the rest, and it is published as gap_scan.json rather than left implicit. The method maps each distribution to its importable module and records whether any module in this suite imports that root.
+The suite covers the 38 components listed above across 58 modules. A scan of all 74 installed AlgoVoi distributions finds the rest, and it is published as gap_scan.json rather than left implicit. The method maps each distribution to its importable module and records whether any module in this suite imports that root.
 
 The method has two limits and both are stated because they bound what the file is worth. It cannot see coverage that arrives indirectly, through a component another lane exercises without importing it by name, so a distribution listed there may be tested in fact. And its distribution to module mapping fails for some editable installs, which is why seven distributions could not be resolved by name at all and need checking by hand.
 
