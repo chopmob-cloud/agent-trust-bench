@@ -238,3 +238,12 @@ def test_unauthored_procedures_accepts_authored():
 
 def test_unauthored_procedures_ignores_empty_attribution():
     assert cr.unauthored_procedures({}, {}) == []
+
+def test_check_components_accepts_a_populated_list():
+    assert cr.check_components({"components": ["algovoi-a 0.1.0"]}) == []
+
+
+@pytest.mark.parametrize("results", [{}, {"components": []}, {"components": "algovoi-a"}])
+def test_check_components_fails_closed_without_a_list(results):
+    errors = cr.check_components(results)
+    assert errors and "no components list" in errors[0]
