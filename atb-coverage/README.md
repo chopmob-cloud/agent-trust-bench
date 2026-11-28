@@ -133,3 +133,13 @@ The suite covers 24 components across 55 modules. A scan of all 74 installed Alg
 The method has two limits and both are stated because they bound what the file is worth. It cannot see coverage that arrives indirectly, through a component another lane exercises without importing it by name, so a distribution listed there may be tested in fact. And its distribution to module mapping fails for some editable installs, which is why seven distributions could not be resolved by name at all and need checking by hand.
 
 What the file does show is where a lane has never been written: the keystone adapter family, the framework plugin wrappers, the vault packages and the audit log are the largest untouched groups. Those are gaps in this suite, not claims that the components are broken.
+
+## Re-checking this statement against the live site
+
+verify_live.py fetches the deployed coverage JSON and reconciles it with this
+directory field by field: the four states, the function and instance counts, the
+component list, the README prose, the arithmetic that the states sum to the
+target while tested states sum to the function count, and every held row against
+the function it names in the suite. It exits non zero on any mismatch, so a stale
+deployment fails the check rather than passing quietly. Run it with
+`py -3.12 verify_live.py`, or `--offline` to compare the repo files alone.
