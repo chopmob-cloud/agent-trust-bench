@@ -143,3 +143,15 @@ target while tested states sum to the function count, and every held row against
 the function it names in the suite. It exits non zero on any mismatch, so a stale
 deployment fails the check rather than passing quietly. Run it with
 `py -3.12 verify_live.py`, or `--offline` to compare the repo files alone.
+
+## The figures assume a gate that can reach the live site
+
+Fifteen behaviours in test_atb_site_live check the deployed bench over HTTP. When the
+site is unreachable they skip with a stated reason and do not pass. Under this
+document's own rule a function whose every instance is skipped is Not Applicable, so a
+run with no route to the site would read 826 In Place, 15 Not Applicable, 18 Not In
+Place and 141 Not Tested, with 1,247 passed and 16 skipped, and not the 841 and 1,262
+published here. This was measured by running the suite with an unroutable proxy and
+applying the stated rule to the resulting junit file. The published figures are from a
+run that reached the site. The emitter refuses to publish when the results file and
+the junit file disagree, so a run without a route cannot be published as if it had one.
