@@ -469,9 +469,11 @@ def main() -> int:
             "certification, not PCI DSS, not PCI SSC endorsed, and it does not "
             "grant PCI compliance."),
         "components_provenance": (
-            "Component versions are as reported by the producing environment. "
-            "No lockfile or installed-distribution record ships in this "
-            "directory, so the versions are not independently pinned here."),
+            "Versions are those pip reported inside the clean container the "
+            "evidence was produced in. A published wheel was installed from "
+            "PyPI at the version it served; a source build was built from the "
+            "source tree because PyPI does not serve it. No lockfile ships in "
+            "this directory."),
         "components": results["components"],
         "evidence_consistency": consistency,
         "attribution": {
