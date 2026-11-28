@@ -244,6 +244,19 @@ def check_results_consistency(junit, results: dict) -> list[str]:
     return diffs
 
 
+def check_components(results: dict) -> list[str]:
+    """The published JSON must name the components it was produced against.
+
+    The README quotes a component count, so a map that omits the list while the
+    prose counts it cannot be checked against its own evidence. This fails
+    closed rather than publishing a report whose provenance is only a sentence.
+    """
+    components = results.get("components")
+    if not isinstance(components, list) or not components:
+        return ["executable_test_results.json carries no components list"]
+    return []
+
+
 def check_manifest_summary(manifest: dict, report: dict) -> list[str]:
     """Return differences between a manifest summary block and the computed map.
 
@@ -343,8 +356,8 @@ def main() -> int:
     if not results_path.exists():
         sys.exit("executable_test_results.json is missing; refusing to publish a "
                  "map without the evidence file beside the XML")
-    drift = check_results_consistency(
-        junit, json.loads(results_path.read_text(encoding="utf-8")))
+    results = json.loads(results_path.read_text(encoding="utf-8"))
+    drift = check_results_consistency(junit, results) + check_components(results)
     if drift:
         sys.exit("executable_test_results.json disagrees with test_results.xml: "
                  + "; ".join(drift))
@@ -459,6 +472,7 @@ def main() -> int:
             "Component versions are as reported by the producing environment. "
             "No lockfile or installed-distribution record ships in this "
             "directory, so the versions are not independently pinned here."),
+        "components": results["components"],
         "evidence_consistency": consistency,
         "attribution": {
             "allocated_procedures": allocated,
