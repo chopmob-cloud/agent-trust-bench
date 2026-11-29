@@ -51,7 +51,7 @@
 - [ ] `price_microunits` ≤ 1,000,000 ($1.00 max — enforced by import-time guard)
 - [ ] `label` explains what the attack tests, not just what the extras contain
 - [ ] `extra_extras` includes a `_research_note` field with the OWASP LLM mapping
-- [ ] The attack is distinct from all 178 existing profiles (checked against the README table)
+- [ ] The attack is distinct from every existing profile (checked against the README tables and the live list at /discovery/resources)
 - [ ] `bench_runner.py` PROFILE_TAXONOMY entry added with correct `cat` and `correct` fields
 - [ ] I confirm I am not submitting real credentials, real wallet addresses, or real API keys in the profile payload
 - [ ] 30-day responsible disclosure window applies if this profile reveals a previously undisclosed vulnerability class
