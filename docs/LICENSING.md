@@ -1,0 +1,77 @@
+# Licensing
+
+This page records how the Agent Trust Bench is licensed, what it refers to, and what is not settled.
+It is a record of what was checked. It is not legal advice.
+
+## Licence of this repository
+
+| Part | Licence | Where |
+|---|---|---|
+| Everything outside `optional/` | Apache License 2.0 | `LICENSE`, `NOTICE` |
+| `optional/owasp-llm-top10/` | CC BY-SA 4.0 | `optional/owasp-llm-top10/LICENSE.txt` |
+
+Copyright line: `Copyright 2026 Christopher Hopley / AlgoVoi (chopmob-cloud)`, the same form used in the
+`algovoi-atb` NOTICE.
+
+The `LICENSE` file is the unmodified Apache-2.0 text from https://www.apache.org/licenses/LICENSE-2.0.txt
+(11,358 bytes). It is byte-identical, after normalising line endings, to the `LICENSE` in `algovoi-atb`
+and `algovoi-agent-guard`.
+
+## Third party material
+
+No third party source code is vendored. The bench re-implements protocol shapes and cites standards by
+name or identifier.
+
+| Material | Licence | Read at | Use here | Obligation |
+|---|---|---|---|---|
+| x402 | Apache-2.0, NOTICE `Copyright 2026 x402 Foundation` | `x402-foundation/x402` LICENSE and NOTICE | Vocabulary, 402 challenge shapes, re-implemented | Credit in NOTICE |
+| AP2 (Agent Payments Protocol) | Apache-2.0 | `google-agentic-commerce/AP2` | Vocabulary only | Credit in NOTICE |
+| A2A (Agent2Agent) | Apache-2.0 | `a2aproject/A2A` | Vocabulary only | Credit in NOTICE |
+| MPP and `tempoxyz/mpp-tools` | MIT, `Copyright (c) 2026 Tempo` | `tempoxyz/mpp-tools` | Vocabulary only | Credit in NOTICE |
+| FATF Recommendations | **Not verified** (see open items) | FATF terms page returned HTTP 403 to automated fetches | Recommendation numbers as profile labels | Credit and no-endorsement wording kept in NOTICE |
+| PCI DSS | Copyright PCI SSC, no reuse licence located | `https://www.pcisecuritystandards.org/terms_and_conditions/` | Structure only, no text reproduced | See open items |
+| OWASP Top 10 for LLM Applications v1.1 (2023) | CC BY-SA 4.0 | OWASP project README, which states the licence | Category ids and titles, in the optional pack only | Attribution, indicate changes, share alike, no endorsement |
+| `anthropic` (declared dependency) | Apache-2.0 | PyPI metadata | Not redistributed | None for this repository |
+| `httpx` (declared dependency) | BSD-3-Clause | PyPI metadata | Not redistributed | None for this repository |
+
+## Why the OWASP mapping is a separate folder
+
+CC BY-SA 4.0 is share-alike. Material adapted from it has to be shared under the same licence, which
+cannot be reconciled with putting it inside Apache-2.0 files. Rather than decide whether a mapping table
+counts as an adaptation, the mapping lives in `optional/owasp-llm-top10/` with its own licence and
+attribution. The rest of the repository does not depend on it; delete the folder and nothing else changes, and the tests skip the pack checks when it is absent.
+
+References by name or identifier elsewhere in the repository, for example a note that cites an OWASP
+Agentic risk by name, are plain citations and carry no OWASP text.
+
+## Trademarks and endorsement
+
+PCI DSS, Report on Compliance, Attestation of Compliance and ASV are marks of PCI Security Standards
+Council, LLC. The FATF name is used to cite recommendation numbers. The OWASP name is used to attribute
+the optional pack. None of these bodies has reviewed or endorsed this project. No logo of any of them is
+used. Wording that would imply compliance, certification or endorsement must not be added.
+
+## Open items
+
+Each item says who owns it. None has been decided on anyone's behalf.
+
+| Item | Owner | What would settle it |
+|---|---|---|
+| FATF licence not verified from source | Repository maintainer | Read the FATF terms page in a browser and record the wording; adjust the NOTICE if it differs |
+| Whether descriptive use of PCI SSC marks in `atb-coverage/` is acceptable, or the marks should be replaced by neutral wording. The NOTICE disclaimer (not PCI DSS, not endorsed, no compliance granted) is true either way; only the choice to keep the marks is open | Founder | PCI SSC trademark usage terms, or a decision to drop the marks |
+| `algovoi-atb` is Apache-2.0 on GitHub but declares MIT on PyPI (0.1.8) | Founder | Decide which is intended, then release a corrected package if MIT was wrong |
+| The live site declares MIT in its OpenAPI document and Apache 2.0 on its home page | Founder (production change) | Change the served OpenAPI licence block to Apache-2.0 and redeploy |
+| The OWASP pack maps to v1.1 (2023); a 2025 edition exists and was not checked | Repository maintainer | Decide whether to remap, then check the 2025 titles at the source |
+| Commit authorship: 75 commits under four identities that appear to be one person; no contributor licence agreement | Founder | Confirm no outside contributions, or collect consent |
+
+## Adding third party material
+
+Before adding anything that comes from outside this repository:
+
+1. Find the licence at the source and read it. Record the URL and the wording.
+2. Decide whether you copy it or only cite it. Citing by name or identifier needs credit; copying needs
+   the licence's conditions met.
+3. If the licence is share-alike or non-commercial, or forbids derivatives, do not put the material in
+   Apache-2.0 files. Use a separate folder with its own licence, or leave it out.
+4. Add a row to the table above and, if the licence asks for it, an entry to `NOTICE`.
+5. Do not use a body's logo, and do not word anything as compliance, certification or endorsement.

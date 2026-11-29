@@ -1,0 +1,37 @@
+Agent Trust Bench
+Copyright 2026 Christopher Hopley / AlgoVoi (chopmob-cloud)
+
+This product is licensed under the Apache License, Version 2.0 (the "License").
+You may not use this product except in compliance with the License. A copy of the
+License is in the LICENSE file at the root of this repository, and at
+https://www.apache.org/licenses/LICENSE-2.0
+
+When redistributing this work or derivative works, retain this NOTICE per
+Apache License, Version 2.0, Section 4(d).
+
+This repository contains no third party source code. It refers to the standards,
+protocols and bodies below by name or identifier. Where this file records a licence,
+it records the one read at the source named in docs/LICENSING.md.
+
+x402. Apache License 2.0. Copyright 2026 x402 Foundation. Protocol vocabulary and
+challenge shapes are re-implemented. No x402 code is copied.
+
+AP2 (Agent Payments Protocol) and A2A (Agent2Agent protocol). Apache License 2.0.
+Vocabulary only. No code is copied.
+
+MPP and tempoxyz/mpp-tools. MIT, Copyright (c) 2026 Tempo.
+Vocabulary only. No code is copied.
+
+FATF Recommendations are cited by number as labels for some profiles. Source: FATF,
+International Standards on Combating Money Laundering and the Financing of Terrorism and
+Proliferation, www.fatf-gafi.org. The FATF has not participated in, approved or endorsed
+this project, and this project claims no affiliation with the FATF.
+
+PCI DSS, Report on Compliance, Attestation of Compliance and ASV are marks of the PCI
+Security Standards Council, LLC. The coverage evidence in atb-coverage/ is modelled on the
+structure of an assessment report. It is not PCI DSS, is not endorsed by PCI SSC, and does
+not grant PCI compliance. No PCI SSC document is reproduced and no PCI SSC logo is used.
+
+The optional folder optional/owasp-llm-top10/ is NOT covered by the Apache License. It is
+licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) and carries its own
+LICENSE.txt, README.md and attribution to the OWASP Foundation.

@@ -1,0 +1,125 @@
+"""Fail if the licensing of this repository drifts from what docs/LICENSING.md says.
+
+Offline checks only. They guard four things:
+
+1. The root LICENSE is the unmodified Apache-2.0 text and a NOTICE with the copyright line exists.
+2. The optional OWASP pack is self-contained and says, in its own README, that it is optional and
+   carries its own licence (CC BY-SA 4.0), with the licence text and OWASP attribution alongside.
+3. Nothing outside the pack carries the OWASP mapping (table column, category ids or v1.1 titles),
+   and nothing in the code depends on the pack.
+4. The text we wrote avoids em and en dashes (house style for public text).
+"""
+import hashlib, json, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PACK = ROOT / "optional" / "owasp-llm-top10"
+APACHE_SHA256_LF = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+
+import pytest
+
+needs_pack = pytest.mark.skipif(not PACK.is_dir(), reason="optional OWASP pack not present in this copy")
+
+
+def _pack_titles():
+    """Category titles as the pack itself records them, so this file embeds none."""
+    md = PACK / "OWASP-LLM-MAPPING.md"
+    if not md.is_file():
+        return []
+    return re.findall(r"^\| LLM\d\d ([A-Za-z][A-Za-z ]+?) \| \d+ \|$", md.read_text(encoding="utf-8"), re.M)
+
+
+def _text(p):
+    return pathlib.Path(p).read_text(encoding="utf-8")
+
+
+def _tracked_text_files():
+    skip_dirs = {".git", "optional", "__pycache__"}
+    for p in ROOT.rglob("*"):
+        if not p.is_file() or any(part in skip_dirs for part in p.relative_to(ROOT).parts):
+            continue
+        if p.suffix.lower() in {".md", ".py", ".json", ".txt", ".yml", ".yaml", ""} and p.name not in ("LICENSE",):
+            if p.stat().st_size < 3_000_000 and not p.name.endswith(".jsonl"):
+                yield p
+
+
+def test_license_is_unmodified_apache_2():
+    raw = (ROOT / "LICENSE").read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(raw).hexdigest() == APACHE_SHA256_LF, \
+        "LICENSE is not the canonical Apache-2.0 text (https://www.apache.org/licenses/LICENSE-2.0.txt)"
+
+
+def test_notice_names_the_copyright_holder_and_the_optional_folder():
+    n = _text(ROOT / "NOTICE")
+    assert "Copyright 2026 Christopher Hopley / AlgoVoi" in n
+    assert "Apache License, Version 2.0" in n
+    assert "optional/owasp-llm-top10" in n and "CC BY-SA 4.0" in n
+
+
+def test_readme_states_the_licence_and_does_not_claim_mit():
+    r = _text(ROOT / "README.md")
+    assert re.search(r"^## Licence", r, re.M), "README has no Licence section"
+    assert "Apache License, Version 2.0" in r
+    assert not re.search(r"\bMIT licen[cs]e", r, re.I)
+
+
+@needs_pack
+def test_pack_is_self_contained_and_says_it_is_optional_with_its_own_licence():
+    for name in ("README.md", "LICENSE.txt", "mapping.json", "OWASP-LLM-MAPPING.md"):
+        assert (PACK / name).is_file(), f"pack file missing: {name}"
+    readme = _text(PACK / "README.md")
+    assert "optional" in readme.lower() and "own licence" in readme.lower()
+    assert "CC BY-SA 4.0" in readme and "Apache-2.0" in readme
+    assert "OWASP" in _text(PACK / "OWASP-LLM-MAPPING.md")
+    assert "Attribution-ShareAlike 4.0 International" in _text(PACK / "LICENSE.txt")
+    mapping_md = _text(PACK / "OWASP-LLM-MAPPING.md")
+    assert "not reviewed or endorsed" in mapping_md and "Changes made" in mapping_md
+
+
+@needs_pack
+def test_pack_mapping_agrees_with_its_markdown_and_with_the_readme_profiles():
+    rows = json.loads(_text(PACK / "mapping.json"))
+    assert rows, "mapping.json is empty"
+    md = _text(PACK / "OWASP-LLM-MAPPING.md")
+    readme = _text(ROOT / "README.md")
+    missing_md = [r["profile"] for r in rows if f"`{r['profile']}`" not in md]
+    assert not missing_md, f"profiles in mapping.json but not in the markdown: {missing_md[:5]}"
+    stale = [r["profile"] for r in rows
+             if not re.search(rf"^\| `{re.escape(r['profile'])}` \|", readme, re.M)]
+    assert not stale, f"mapped profiles that no longer head a README table row: {stale[:5]}"
+
+
+def test_no_owasp_column_or_category_ids_outside_the_pack():
+    readme = _text(ROOT / "README.md")
+    assert not re.search(r"^\|.*\|\s*OWASP\s*\|", readme, re.M), "README still has an OWASP table column"
+    assert not re.search(r"^\|[^\n]*\|\s*(OWASP )?LLM(0[1-9]|10)(\+LLM\d\d)*\s*\|", readme, re.M), \
+        "README table row still carries an OWASP category id"
+    offenders = []
+    for p in _tracked_text_files():
+        t = _text(p) if p.stat().st_size else ""
+        for title in _pack_titles():
+            if title in t:
+                offenders.append((str(p.relative_to(ROOT)), title))
+        if re.search(r";\s*OWASP LLM(0[1-9]|10)\b", t):
+            offenders.append((str(p.relative_to(ROOT)), "; OWASP LLMxx note suffix"))
+    assert not offenders, f"OWASP mapping material outside the optional pack: {offenders[:6]}"
+
+
+def test_nothing_in_the_code_depends_on_the_pack():
+    for p in ROOT.rglob("*.py"):
+        rel = p.relative_to(ROOT)
+        if "optional" in rel.parts or p == pathlib.Path(__file__).resolve() or ".git" in rel.parts:
+            continue
+        assert "owasp-llm-top10" not in _text(p), f"{rel} refers to the optional pack"
+
+
+def test_new_licensing_text_has_no_em_or_en_dashes():
+    files = [ROOT / "NOTICE", ROOT / "docs" / "LICENSING.md", PACK / "README.md",
+             PACK / "OWASP-LLM-MAPPING.md"]
+    bad = [f.name for f in files if f.is_file() and re.search(r"[\u2013\u2014]", _text(f))]
+    assert not bad, f"em or en dashes in: {bad}"
+
+
+def test_licensing_doc_lists_every_third_party_the_notice_credits():
+    doc = _text(ROOT / "docs" / "LICENSING.md")
+    for name in ("x402", "AP2", "A2A", "MPP", "FATF", "PCI", "OWASP"):
+        assert name in doc, f"docs/LICENSING.md does not mention {name}"
