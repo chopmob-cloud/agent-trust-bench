@@ -1,6 +1,6 @@
 # Agent Trust Bench — the one true count
 
-Generated 2026-11-27 by `scripts/reconcile_profiles.py`. **Do not edit by hand** — edit the script, or fix the drift it reports.
+Generated 2026-11-29 by `scripts/reconcile_profiles.py`. **Do not edit by hand** — edit the script, or fix the drift it reports.
 
 Five numbers were published across the estate (187, 178, 166, 138, and 204/205). They were not typos: each used a different denominator, and none could be verified. This page settles it from the only two sources that can.
 
@@ -44,13 +44,13 @@ Sweeping a profile is not the same as testing it. `atb-coverage/` is the separat
 
 | Measure | Value |
 |---|---|
-| Distinct test functions | 474 |
-| Behaviours in place | 465 |
-| Not in place | 9 |
-| Not yet tested | 526 |
+| Distinct test functions | 859 |
+| Behaviours in place | 841 |
+| Not in place | 18 |
+| Not yet tested | 141 |
 | Target | 1000 |
 
-So **526 named behaviours have no executable test yet** — that is the untested work, counted. It is a different number from the profile count and must not be conflated with it.
+So **141 named behaviours have no executable test yet** — that is the untested work, counted. It is a different number from the profile count and must not be conflated with it.
 
 Source: `atb-coverage/coverage_report.json` (standard 0.0.1-seed).
 

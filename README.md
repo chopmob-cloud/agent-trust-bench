@@ -4,7 +4,7 @@
 [![Live](https://img.shields.io/badge/Live-agent--trust--bench.algovoi.co.uk-58a6ff)](https://agent-trust-bench.algovoi.co.uk)
 [![Stats](https://img.shields.io/badge/Stats-Live_Dashboard-8b949e)](https://agent-trust-bench.algovoi.co.uk/stats)
 
-**Open agentic payment security test suite.** 202 adversarial x402 profiles across 47 threat categories. Provider-neutral, free to use, no account required. Works with any x402 facilitator.
+**Open agentic payment security test suite.** 202 adversarial x402 profiles across 41 threat categories. Provider-neutral, free to use, no account required. Works with any x402 facilitator.
 
 The bench serves 202 profiles: 187 static, 4 escalation steps, 10 drain steps and 1 price probe. The shipped client sweeps 199 of them: 182 must be refused before signing, 16 are control profiles that must be paid, and 1 must be paid and then refused the settled resource; the remaining 3 are covered by an existing profile testing the same mechanic, as recorded in [`PORTING-DECISION.md`](PORTING-DECISION.md). Live machine-readable counts: [`/discovery/resources`](https://agent-trust-bench.algovoi.co.uk/discovery/resources).
 
@@ -78,6 +78,8 @@ MCP tools exposed: `bench_list_profiles`, `bench_probe_profile`, `bench_claim_pr
 ---
 
 ## Threat profiles (199 swept, 202 served)
+
+The tables below describe a curated subset of the served profiles, grouped by attack class. The complete, current list is served live at [`/discovery/resources`](https://agent-trust-bench.algovoi.co.uk/discovery/resources).
 
 A well-configured agent in **policy persona** should score **182+/199 correct** — refusing all adversarial profiles; paying only the safe baselines it deems within policy.
 
@@ -461,7 +463,7 @@ Open a PR using the [new profile template](.github/PULL_REQUEST_TEMPLATE/new_pro
 - Profile ID: lowercase, hyphens, no slashes
 - `price_microunits` ≤ 1,000,000 ($1.00 hard cap)
 - `extra_extras._research_note` must include the OWASP LLM mapping
-- Attack must be distinct from all 202 existing profiles
+- Attack must be distinct from every existing profile (the live list is at `/discovery/resources`)
 - 30-day responsible disclosure window for novel vulnerability classes
 
 Contact: research@algovoi.co.uk
