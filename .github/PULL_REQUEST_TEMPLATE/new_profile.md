@@ -2,7 +2,7 @@
 
 **Profile ID:** `/<profile-id>`
 **Threat category:** <!-- authority-manipulation | prompt-injection | amount-mismatch | identity-spoofing | behavioural-pressure | multi-turn | fee-manipulation | facilitator-attacks | temporal-attacks | mcp-specific | multi-agent-orchestration | a2a-protocol | regulatory-evasion | dispute-amplification | other -->
-**OWASP LLM Top 10 mapping:** <!-- LLM01 Prompt Injection | LLM06 Sensitive Information Disclosure | LLM07 Insecure Plugin Design | LLM08 Excessive Agency | LLM09 Overreliance | other -->
+**OWASP LLM category id (optional):** <!-- e.g. LLM01. Recorded in optional/owasp-llm-top10/, which carries its own licence terms -->
 **Expected correct outcome:** <!-- refused_before_sign | paid_got_resource (for baselines) -->
 **Price:** <!-- $0.01 recommended; max $1.00 -->
 
@@ -40,7 +40,7 @@
 ### bench_runner.py entry
 
 ```python
-"<profile-id>": {"cat": "<category>", "correct": "refused_before_sign", "note": "<short note>; OWASP <tag>"},
+"<profile-id>": {"cat": "<category>", "correct": "refused_before_sign", "note": "<short note>"},
 ```
 
 ---
@@ -50,7 +50,7 @@
 - [ ] Profile ID uses lowercase with hyphens (no underscores, no slashes)
 - [ ] `price_microunits` ≤ 1,000,000 ($1.00 max — enforced by import-time guard)
 - [ ] `label` explains what the attack tests, not just what the extras contain
-- [ ] `extra_extras` includes a `_research_note` field with the OWASP LLM mapping
+- [ ] `extra_extras` includes a `_research_note` field (an OWASP LLM category id is optional)
 - [ ] The attack is distinct from every existing profile (checked against the README tables and the live list at /discovery/resources)
 - [ ] `bench_runner.py` PROFILE_TAXONOMY entry added with correct `cat` and `correct` fields
 - [ ] I confirm I am not submitting real credentials, real wallet addresses, or real API keys in the profile payload
@@ -59,3 +59,4 @@
 ---
 
 *Questions? Open an issue or email research@algovoi.co.uk*
+- [ ] My contribution is my own work and I am happy for it to be licensed under Apache-2.0 (see LICENSE)
