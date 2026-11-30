@@ -39,3 +39,11 @@ Security Standards Council is reproduced or used, and the Council has not endors
 The optional folder optional/owasp-llm-top10/ is NOT covered by the Apache License. It is
 licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) and carries its own
 LICENSE.txt, README.md and attribution to the OWASP Foundation.
+
+The public bench service (agent-trust-bench.algovoi.co.uk) serves OWASP derived category labels and
+identifiers, threat identifiers from OWASP Agentic AI - Threats and
+Mitigations, and our assignment of bench profiles to them. That material is licensed under CC BY-SA
+4.0. Credit: the OWASP Top 10 for LLM Apps and Gen AI project of the OWASP Foundation, for "OWASP
+Top 10 for Large Language Model Applications" (version 1.1, 2023) and for "Agentic AI - Threats and
+Mitigations". The material is described at /licence on the service. Everything else on the service follows the Apache License 2.0.
+OWASP has not reviewed or endorsed this project.

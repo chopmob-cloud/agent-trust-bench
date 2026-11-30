@@ -15,6 +15,8 @@ Offline checks only. They guard the following, one or two tests each:
 8. atb-coverage/ uses neutral wording for payment card security standards: no file content and no
    file name under it carries the standards body's name, its assessment document names or its role
    acronyms.
+9. NOTICE and docs/LICENSING.md describe the OWASP derived material the public service serves,
+   point to its /licence page, and record the CC BY-SA 4.0 terms for it.
 """
 import hashlib, json, pathlib, re
 
@@ -156,3 +158,25 @@ def test_atb_coverage_uses_neutral_wording_for_payment_card_standards():
                 if MARKS.search(line):
                     hits.append(f"{rel}:{n}")
     assert not hits, f"{len(hits)} places still name the standard: {hits[:6]}"
+
+
+def _squash(s):
+    return " ".join(s.split())
+
+
+def test_notice_and_licensing_describe_the_public_service_owasp_material():
+    """The paragraph in NOTICE and the section in docs/LICENSING.md that cover the public service must
+    each carry the terms. Checking the whole file would pass on the older optional-folder paragraph."""
+    notice = _text(ROOT / "NOTICE").replace("\r\n", "\n")
+    paras = [_squash(p) for p in re.split(r"\n\s*\n", notice) if "/licence" in p]
+    assert len(paras) == 1, "NOTICE needs exactly one paragraph that points to the service /licence page"
+    para = paras[0]
+    for needle in ("CC BY-SA 4.0", "Agentic", "OWASP Foundation", "Apache License 2.0", "not reviewed or endorsed",
+                   'for "OWASP Top 10 for Large Language Model Applications"', 'and for "Agentic AI - Threats and Mitigations"'):
+        assert needle in para, f"NOTICE public service paragraph lacks: {needle}"
+
+    doc = _text(ROOT / "docs" / "LICENSING.md").replace("\r\n", "\n")
+    assert "## The public service" in doc, "docs/LICENSING.md lacks the public service section"
+    section = _squash(doc.split("## The public service", 1)[1].split("\n## ", 1)[0])
+    for needle in ("owasp_category", "owasp_name", "OWASP Agentic", "/vnext/coverage", "CC BY-SA 4.0", "/licence", "Apache License 2.0", "OpenAPI document declares Apache-2.0"):
+        assert needle in section, f"LICENSING.md public service section lacks: {needle}"
