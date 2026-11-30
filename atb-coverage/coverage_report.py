@@ -1,4 +1,4 @@
-"""Coverage report: applies PCI DSS finding states to the real executable tests.
+"""Coverage report: applies assessment finding states to the real executable tests.
 
 Reads:
   test_results.xml   the actual pytest JUnit evidence (authoritative)
@@ -466,8 +466,8 @@ def main() -> int:
             "and is Not In Place, never Not Applicable."),
         "disclaimer": (
             "Coverage statement only. Not a conformance claim, not a "
-            "certification, not PCI DSS, not PCI SSC endorsed, and it does not "
-            "grant PCI compliance."),
+            "certification, not an assessment under any payment card standard, not endorsed by any standards body, and it does not "
+            "grant compliance with any such standard."),
         "components_provenance": (
             "Versions are those pip reported inside the clean container the "
             "evidence was produced in. A published wheel was installed from "
@@ -531,7 +531,7 @@ def main() -> int:
     L.append(f"Target: {target} executable procedures. "
              f"Named roadmap (not tests): {allocated} procedures.")
     L.append("")
-    L.append("## Finding states (PCI DSS model, partitions the target)")
+    L.append("## Finding states (assessment model, partitions the target)")
     L.append("")
     L.append("| State | Behaviours | Meaning |")
     L.append("|---|---:|---|")

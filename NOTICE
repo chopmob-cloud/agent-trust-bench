@@ -24,13 +24,17 @@ Vocabulary only. No code is copied.
 
 FATF Recommendations are cited by number as labels for some profiles. Source: FATF,
 International Standards on Combating Money Laundering and the Financing of Terrorism and
-Proliferation, www.fatf-gafi.org. The FATF has not participated in, approved or endorsed
-this project, and this project claims no affiliation with the FATF.
+Proliferation, www.fatf-gafi.org. Written FATF content is published under Creative Commons
+Attribution 4.0 (CC BY 4.0) per https://www.fatf-gafi.org/en/pages/terms-conditions.html, which
+excludes the FATF logo and visual identity. No FATF text is reproduced and no FATF logo is used.
+Anyone who quotes FATF text from this project must cite it as FATF (month, year), Title, URL, and
+must add the FATF adaptation disclaimer if they adapt it. The FATF has not participated in,
+approved or endorsed this project, and this project claims no affiliation with the FATF.
 
-PCI DSS, Report on Compliance, Attestation of Compliance and ASV are marks of the PCI
-Security Standards Council, LLC. The coverage evidence in atb-coverage/ is modelled on the
-structure of an assessment report. It is not PCI DSS, is not endorsed by PCI SSC, and does
-not grant PCI compliance. No PCI SSC document is reproduced and no PCI SSC logo is used.
+The coverage evidence in atb-coverage/ is modelled on the structure of a payment card security
+assessment report and describes its concepts in neutral wording. It is not an assessment under any
+standard and does not grant compliance with one. No document, text, logo or mark of the PCI
+Security Standards Council is reproduced or used, and the Council has not endorsed this project.
 
 The optional folder optional/owasp-llm-top10/ is NOT covered by the Apache License. It is
 licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) and carries its own

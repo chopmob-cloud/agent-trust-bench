@@ -7,7 +7,7 @@
     "manifest.json"
   ],
   "counting_rule": "Independence is a distinct test function (module plus function name). Parameter instances are evidence volume and are never added to the independence count. A strict xfail is a held finding and is Not In Place, never Not Applicable.",
-  "disclaimer": "Coverage statement only. Not a conformance claim, not a certification, not PCI DSS, not PCI SSC endorsed, and it does not grant PCI compliance.",
+  "disclaimer": "Coverage statement only. Not a conformance claim, not a certification, not an assessment under any payment card standard, not endorsed by any standards body, and it does not grant compliance with any such standard.",
   "components_provenance": "Versions are those pip reported inside the clean container the evidence was produced in. A published wheel was installed from PyPI at the version it served; a source build was built from the source tree because PyPI does not serve it. No lockfile ships in this directory.",
   "components": [
     "algovoi-a2a-journey 0.1.1 (published wheel, journey refs)",

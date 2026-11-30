@@ -6,7 +6,7 @@ Independence is counted per distinct test function. A function run over many vec
 
 Target: 1000 executable procedures. Named roadmap (not tests): 1086 procedures.
 
-## Finding states (PCI DSS model, partitions the target)
+## Finding states (assessment model, partitions the target)
 
 | State | Behaviours | Meaning |
 |---|---:|---|
