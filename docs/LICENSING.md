@@ -58,6 +58,9 @@ description, `/.well-known/x402.json` and `/vnext/coverage`.
 The service's OpenAPI document declares Apache-2.0. It declared MIT until 2026-11-30, when it was
 corrected and the correction was read back from the live document.
 
+The `algovoi-atb` client on PyPI declares Apache-2.0 from release 0.1.9. Releases up to 0.1.8 declare MIT
+in their metadata and keep it.
+
 The mapping the service serves is not the same as the mapping in the optional pack. See the open items.
 
 ## Trademarks and endorsement
@@ -75,8 +78,8 @@ Each item says who owns it. None has been decided on anyone's behalf.
 
 | Item | Owner | What would settle it |
 |---|---|---|
-| `algovoi-atb` is Apache-2.0 on GitHub but declares MIT on PyPI (0.1.8) | Founder | Decide which is intended, then release a corrected package if MIT was wrong |
-| The OWASP mapping served by the public service differs from the optional pack. Measured on 2026-11-30: the service maps 160 profiles and the pack 125; 38 profiles are mapped only by the service, 3 only by the pack, and 28 have a different category | Repository maintainer | Decide which mapping is authoritative, then regenerate the pack from it so the repository and the service agree |
+| The OWASP mapping served by the public service differs from the optional pack. Measured on 2026-11-30 from the live service: of the 188 profiles reachable by name, 176 carry a category in `owasp_category` (173 OWASP LLM ids and 3 labelled `FATF`), and the pack maps 125 profiles. 28 profiles that both map have a different category | Repository maintainer | Decide which mapping is authoritative, then regenerate the pack from it so the repository and the service agree |
+| On the live service, 3 profiles carry the label `FATF` in the `owasp_category` field, which this page describes as OWASP derived, and 8 profiles carry `LLM10` with an empty `owasp_name`. `LLM10` was Model Theft in the 2023 edition and is Unbounded Consumption in 2025 | Repository maintainer | Decide whether the `FATF` labels move to a field of their own, and whether the `LLM10` profiles get a name from the edition the service uses or are untagged |
 | The OWASP pack maps to v1.1 (2023); a 2025 edition exists and was not checked | Repository maintainer | Decide whether to remap, then check the 2025 titles at the source |
 | Commit authorship: 75 commits under four identities that appear to be one person; no contributor licence agreement | Founder | Confirm no outside contributions, or collect consent |
 
