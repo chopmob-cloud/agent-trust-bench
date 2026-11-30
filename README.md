@@ -517,3 +517,12 @@ or protocol owner it refers to by name.
 ---
 
 *Operated by [AlgoVoi](https://algovoi.co.uk) — compliance-aware payment infrastructure for agentic commerce.*
+
+## Related
+
+<!-- related:begin -->
+- [`algovoi-atb`](https://github.com/chopmob-cloud/algovoi-atb): the Agent Trust Bench client runner
+- [`atb-zkp-service`](https://github.com/chopmob-cloud/atb-zkp-service): the Bulletproofs range-proof service for ATB Pass certificates
+- [`algovoi-agent-guard`](https://github.com/chopmob-cloud/algovoi-agent-guard): human-signed spend mandates with offline-verifiable receipts
+- [`algovoi-agent-guard-ts`](https://github.com/chopmob-cloud/algovoi-agent-guard-ts): the TypeScript port, byte-conformant with the frozen L1 vectors
+<!-- related:end -->
