@@ -42,6 +42,13 @@ Copy this whole folder, including `LICENSE.txt`, and keep it as a folder with it
 paste its tables into Apache-2.0 files, because that would put CC BY-SA material under a different
 licence.
 
+## The public service
+
+The public bench service serves OWASP derived category labels under the same licence (CC BY-SA 4.0) and
+credits OWASP on its `/licence` page. The mapping it serves is its own and is not identical to the
+mapping in this folder. See `docs/LICENSING.md` in the repository root for the difference and who owns
+it.
+
 ## What this is not
 
 The category assignments are the bench authors' own judgement, not an OWASP statement. The mapping is
