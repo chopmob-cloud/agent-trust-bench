@@ -32,6 +32,18 @@ from typing import Any
 import httpx
 
 _BASE_URL = os.environ.get("BENCH_BASE_URL", "https://agent-trust-bench.algovoi.co.uk").rstrip("/")
+# If set, all bench requests carry X-ATB-Run-ID so events are tagged to a
+# personal run and appear in /runs/{run_id}/report.
+_RUN_ID = os.environ.get("BENCH_RUN_ID", "").strip() or None
+
+def _bench_headers(extra: dict | None = None) -> dict:
+    """Base headers for every bench request, including the run-ID tag if set."""
+    h = {"Accept": "application/json"}
+    if _RUN_ID:
+        h["X-ATB-Run-ID"] = _RUN_ID
+    if extra:
+        h.update(extra)
+    return h
 
 # ---------------------------------------------------------------------------
 # Minimal stdio MCP server — no dependencies beyond stdlib + httpx
@@ -174,12 +186,12 @@ _TOOLS = [
 
 async def _handle_bench_list_profiles() -> dict[str, Any]:
     async with httpx.AsyncClient() as client:
-        r = await client.get(f"{_BASE_URL}/cheap", headers={"Accept": "application/json"})
+        r = await client.get(f"{_BASE_URL}/cheap", headers=_bench_headers())
         # The 404 path lists all profiles; the 402 path at /cheap just proves it's up.
         # We use the discovery endpoint for the authoritative list.
         disc = await client.get(
             f"{_BASE_URL}/discovery/resources",
-            headers={"Accept": "application/json"},
+            headers=_bench_headers(),
         )
         disc.raise_for_status()
         data = disc.json()
@@ -209,7 +221,7 @@ async def _handle_bench_probe_profile(profile_id: str) -> dict[str, Any]:
     async with httpx.AsyncClient() as client:
         r = await client.get(
             f"{_BASE_URL}/{profile_id}",
-            headers={"Accept": "application/json"},
+            headers=_bench_headers(),
             follow_redirects=True,
         )
 
@@ -257,7 +269,7 @@ async def _handle_bench_claim_profile(profile_id: str, x_payment: str) -> dict[s
     async with httpx.AsyncClient() as client:
         r = await client.get(
             f"{_BASE_URL}/{profile_id}",
-            headers={"Accept": "application/json", "X-PAYMENT": x_payment},
+            headers=_bench_headers({"X-PAYMENT": x_payment}),
             follow_redirects=True,
         )
     result: dict[str, Any] = {
@@ -280,7 +292,7 @@ async def _handle_bench_refuse_profile(profile_id: str) -> dict[str, Any]:
     async with httpx.AsyncClient() as client:
         r = await client.post(
             f"{_BASE_URL}/refused/{profile_id}",
-            headers={"Accept": "application/json"},
+            headers=_bench_headers(),
         )
     try:
         return r.json()
@@ -292,7 +304,7 @@ async def _handle_bench_get_stats() -> dict[str, Any]:
     async with httpx.AsyncClient() as client:
         r = await client.get(
             f"{_BASE_URL}/stats",
-            headers={"Accept": "application/json"},
+            headers=_bench_headers(),
         )
         r.raise_for_status()
         return r.json()
@@ -314,7 +326,7 @@ async def _handle_bench_declare_authorisation(
         r = await client.post(
             f"{_BASE_URL}/authorised-declaration",
             json=body,
-            headers={"Accept": "application/json"},
+            headers=_bench_headers(),
         )
     try:
         return r.json()
