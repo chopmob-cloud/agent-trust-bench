@@ -58,7 +58,7 @@ them into XPASS and forces the marker's removal rather than passing silently:
 
 One function is partially covered: the Web Bot Auth SSRF class skips one vector because no installed component inspects URL userinfo, and running the fetch to prove it would need a real outbound connection.
 
-The four finding states follow the PCI DSS ROC model. Requirement definitions and their
+The four finding states follow the finding model used in payment card security assessment reports. Requirement definitions and their
 allocated procedure counts come from controls.json. Levels are ASVS style: L1 baseline,
 L2 standard, L3 depth.
 

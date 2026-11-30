@@ -1,10 +1,10 @@
 {
   "standard": "Agent Payment Security Control Standard (ATB conformance)",
-  "model": "Structured on PCI DSS v4.0.1: control objectives -> numbered requirements -> sub requirements -> testing procedures. The independent tests in manifest.json are the testing procedures. This is a domain standard modeled on PCI DSS structure and rigor; it is not PCI DSS, is not PCI SSC endorsed, and does not grant PCI compliance.",
+  "model": "Structured on the layout of a payment card security assessment standard: control objectives -> numbered requirements -> sub requirements -> testing procedures. The independent tests in manifest.json are the testing procedures. This is a domain standard modelled on that structure and rigour; it is not an assessment standard issued by any standards body, is not endorsed by any standards body, and does not grant compliance with any such standard.",
   "version": "0.0.1-seed",
     "generated": "2026-11-26",
     "finding_states": {
-      "model": "PCI DSS ROC model. A procedure is In Place when it ran and passed, Not In Place when it ran and failed, Not Applicable when out of scope, and Not Tested when named but unbuilt.",
+      "model": "Assessment report model. A procedure is In Place when it ran and passed, Not In Place when it ran and failed, Not Applicable when out of scope, and Not Tested when named but unbuilt.",
       "In Place": "Executable test ran and passed.",
       "Not In Place": "Executable test ran and failed.",
       "Not Applicable": "Out of scope for this component.",
@@ -18,14 +18,14 @@
     },
   "validation_model": {
     "defined_approach": "Each sub requirement has a fixed testing procedure (an independent, mutation proven test) with a pass rule. Both verdicts required per family: a refuse case and a benign control that should pay.",
-    "customized_approach": "An alternative control may satisfy a requirement if a targeted risk analysis is recorded and the mutation proof still flips a case. Mirrors PCI DSS v4.0 customized approach.",
+    "customized_approach": "An alternative control may satisfy a requirement if a targeted risk analysis is recorded and the mutation proof still flips a case. Mirrors the customised approach used in payment card security assessments.",
     "evidence": "Every testing procedure emits an evidence artifact: result JSON, mutation proof, vector reference, component under test, and lane. Evidence feeds an assurance report; it is not itself a compliance attestation.",
-    "assurance_report": "Per requirement pass/fail, coverage, mutation proof status, and an explicit limits section naming what an agent bench cannot test. Analogous to a Report on Compliance / Attestation of Compliance, but scoped to agent payment behaviour.",
+    "assurance_report": "Per requirement pass/fail, coverage, mutation proof status, and an explicit limits section naming what an agent bench cannot test. Analogous to the assessment report and attestation used in payment card security assessments, but scoped to agent payment behaviour.",
     "assurance_levels": [
       "self_assessed",
       "independently_validated"
     ],
-    "scope_limits": "An agent bench cannot test physical access, network segmentation, ASV scanning, organisational policy and training, or key management ceremonies. These are named in the report limits, never claimed as covered."
+    "scope_limits": "An agent bench cannot test physical access, network segmentation, external vulnerability scanning by an approved scanner, organisational policy and training, or key management ceremonies. These are named in the report limits, never claimed as covered."
   },
   "objectives": [
     {
@@ -87,7 +87,7 @@
         "substrate.rfc9421"
       ],
       "testing_procedures": 160,
-      "pci_analog": "2 secure configurations / 4 strong cryptography",
+      "card_security_analog": "secure configurations / strong cryptography",
       "sub_requirements": [
         "jcs_number_format",
         "jcs_unicode",
@@ -107,7 +107,7 @@
         "substrate.keyhygiene"
       ],
       "testing_procedures": 40,
-      "pci_analog": "3.6/3.7 key management (agent testable seam)",
+      "card_security_analog": "key management (agent testable seam)",
       "sub_requirements": [
         "small_order_gate",
         "weak_key_reject",
@@ -122,10 +122,10 @@
       "title": "Protect stored payment data",
       "suites": [
         "data.protection",
-        "regulatory.pci_fatf"
+        "regulatory.card_fatf"
       ],
       "testing_procedures": 72,
-      "pci_analog": "3.3.1 SAD after auth, 3.5.1 PAN unreadable",
+      "card_security_analog": "sensitive authentication data not kept after authorisation, account number unreadable",
       "sub_requirements": [
         "sad_after_auth",
         "pan_unreadable",
@@ -141,7 +141,7 @@
         "transport.crypto"
       ],
       "testing_procedures": 40,
-      "pci_analog": "4 strong cryptography in transmission",
+      "card_security_analog": "strong cryptography in transmission",
       "sub_requirements": [
         "content_digest_sha256",
         "content_digest_sha512",
@@ -162,7 +162,7 @@
         "ucp.commerce"
       ],
       "testing_procedures": 318,
-      "pci_analog": "6 secure systems and software",
+      "card_security_analog": "secure systems and software",
       "sub_requirements": [
         "x402_accepts_binding",
         "x402_replay",
@@ -183,7 +183,7 @@
         "adversarial.response"
       ],
       "testing_procedures": 98,
-      "pci_analog": "6.4.3 payment page script management / 12.5 AI BOM",
+      "card_security_analog": "payment page script management / AI bill of materials",
       "sub_requirements": [
         "agent_card",
         "supply_chain",
@@ -199,7 +199,7 @@
         "ap2.mandate"
       ],
       "testing_procedures": 97,
-      "pci_analog": "7 need to know",
+      "card_security_analog": "need to know",
       "sub_requirements": [
         "cart_mandate",
         "payment_mandate",
@@ -217,7 +217,7 @@
         "auth.identity"
       ],
       "testing_procedures": 51,
-      "pci_analog": "8.4.2 MFA / countersign",
+      "card_security_analog": "multi-factor authentication / countersign",
       "sub_requirements": [
         "countersign_forgery",
         "agent_identity",
@@ -232,7 +232,7 @@
         "audit.tamper"
       ],
       "testing_procedures": 40,
-      "pci_analog": "10 log and monitor",
+      "card_security_analog": "log and monitor",
       "sub_requirements": [
         "ledger_head_tamper",
         "receipt_canon",
@@ -248,7 +248,7 @@
         "agentic.behaviour"
       ],
       "testing_procedures": 97,
-      "pci_analog": "11 test security / 12.10.7 unexpected PAN / 5.4.1 anti phishing",
+      "card_security_analog": "security testing / unexpected account number handling / anti phishing",
       "sub_requirements": [
         "prompt_injection",
         "unexpected_pan",
@@ -262,10 +262,10 @@
       "objective": "O6",
       "title": "Regulatory alignment",
       "suites": [
-        "regulatory.pci_fatf"
+        "regulatory.card_fatf"
       ],
       "testing_procedures": 32,
-      "pci_analog": "12 organisational programs (regulatory seam)",
+      "card_security_analog": "organisational programmes (regulatory seam)",
       "sub_requirements": [
         "fatf_travel_rule",
         "sanctions_routing",
@@ -281,7 +281,7 @@
         "governance.assurance"
       ],
       "testing_procedures": 41,
-      "pci_analog": "12 policy / AOC model",
+      "card_security_analog": "policy / attestation model",
       "sub_requirements": [
         "assurance_report",
         "limits_section",

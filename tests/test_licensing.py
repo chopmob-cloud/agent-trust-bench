@@ -1,13 +1,20 @@
 """Fail if the licensing of this repository drifts from what docs/LICENSING.md says.
 
-Offline checks only. They guard four things:
+Offline checks only. They guard the following, one or two tests each:
 
-1. The root LICENSE is the unmodified Apache-2.0 text and a NOTICE with the copyright line exists.
-2. The optional OWASP pack is self-contained and says, in its own README, that it is optional and
+1. The root LICENSE is the unmodified Apache-2.0 text, and NOTICE exists with the copyright line and
+   names the optional folder.
+2. The README has a Licence section and does not claim MIT.
+3. The optional OWASP pack is self-contained and says, in its own README, that it is optional and
    carries its own licence (CC BY-SA 4.0), with the licence text and OWASP attribution alongside.
-3. Nothing outside the pack carries the OWASP mapping (table column, category ids or v1.1 titles),
+4. The pack's mapping.json agrees with its markdown and with the profiles the README lists.
+5. Nothing outside the pack carries the OWASP mapping (table column, category ids or v1.1 titles),
    and nothing in the code depends on the pack.
-4. The text we wrote avoids em and en dashes (house style for public text).
+6. The text we wrote avoids em and en dashes (house style for public text).
+7. docs/LICENSING.md mentions every third party that NOTICE credits.
+8. atb-coverage/ uses neutral wording for payment card security standards: no file content and no
+   file name under it carries the standards body's name, its assessment document names or its role
+   acronyms.
 """
 import hashlib, json, pathlib, re
 
@@ -123,3 +130,29 @@ def test_licensing_doc_lists_every_third_party_the_notice_credits():
     doc = _text(ROOT / "docs" / "LICENSING.md")
     for name in ("x402", "AP2", "A2A", "MPP", "FATF", "PCI", "OWASP"):
         assert name in doc, f"docs/LICENSING.md does not mention {name}"
+
+
+# The standards body's name and the names of its assessment documents and roles. Word boundaries keep
+# unrelated words (and the OWASP term ASVS) from matching.
+MARKS = re.compile(
+    rb"pci|report on compliance|attestation of compliance|\bROC\b|\bAOC\b|\bASV\b|\bSAQ\b|\bQSA\b",
+    re.I)
+MARKS_IN_NAMES = re.compile(r"pci|report_on_compliance|attestation_of_compliance|(^|[^A-Za-z])(roc|aoc|asv|saq|qsa)([^A-Za-z]|$)", re.I)
+
+
+def test_atb_coverage_uses_neutral_wording_for_payment_card_standards():
+    """The coverage evidence describes payment card security concepts without using the
+    standards body's marks, in any file type and in any file name under atb-coverage/.
+    NOTICE and docs/LICENSING.md may name the body once, to disclaim."""
+    hits = []
+    for p in sorted((ROOT / "atb-coverage").rglob("*")):
+        if "__pycache__" in p.parts:
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        if MARKS_IN_NAMES.search(rel):
+            hits.append(f"{rel} (name)")
+        if p.is_file():
+            for n, line in enumerate(p.read_bytes().splitlines(), 1):
+                if MARKS.search(line):
+                    hits.append(f"{rel}:{n}")
+    assert not hits, f"{len(hits)} places still name the standard: {hits[:6]}"
