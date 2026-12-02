@@ -40,6 +40,13 @@ The optional folder optional/owasp-llm-top10/ is NOT covered by the Apache Licen
 licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) and carries its own
 LICENSE.txt, README.md and attribution to the OWASP Foundation.
 
+The optional folder optional/claude-red/ is NOT covered by the Apache License either. It records an
+index of the Claude-Red skill pack by SnailSploit / Kai Aizen, published under the MIT License with
+copyright 2024-2025 SnailSploit / Kai Aizen, and it carries that licence text in its own LICENSE.txt.
+The folder holds skill names and categories and no skill text. The same index is published on the
+public bench service at /claude-red, which is the only Claude-Red material the service serves.
+SnailSploit has not reviewed or endorsed this project.
+
 The public bench service (agent-trust-bench.algovoi.co.uk) serves OWASP derived category labels and
 identifiers, threat identifiers from OWASP Agentic AI - Threats and
 Mitigations, and our assignment of bench profiles to them. That material is licensed under CC BY-SA

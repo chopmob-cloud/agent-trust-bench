@@ -17,16 +17,21 @@ Offline checks only. They guard the following, one or two tests each:
    acronyms.
 9. NOTICE and docs/LICENSING.md describe the OWASP derived material the public service serves,
    point to its /licence page, and record the CC BY-SA 4.0 terms for it.
+10. The optional Claude-Red pack is self-contained, records the third party MIT licence and its
+    copyright line, states that it is optional and keeps its own terms, and its figures agree with its
+    own index. No Claude-Red skill name appears outside that folder.
 """
 import hashlib, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACK = ROOT / "optional" / "owasp-llm-top10"
+CR_PACK = ROOT / "optional" / "claude-red"
 APACHE_SHA256_LF = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 
 import pytest
 
 needs_pack = pytest.mark.skipif(not PACK.is_dir(), reason="optional OWASP pack not present in this copy")
+needs_cr = pytest.mark.skipif(not CR_PACK.is_dir(), reason="optional Claude-Red pack not present in this copy")
 
 
 def _pack_titles():
@@ -180,3 +185,50 @@ def test_notice_and_licensing_describe_the_public_service_owasp_material():
     section = _squash(doc.split("## The public service", 1)[1].split("\n## ", 1)[0])
     for needle in ("owasp_category", "owasp_name", "OWASP Agentic", "/vnext/coverage", "CC BY-SA 4.0", "/licence", "Apache License 2.0", "OpenAPI document declares Apache-2.0"):
         assert needle in section, f"LICENSING.md public service section lacks: {needle}"
+
+
+@needs_cr
+def test_claude_red_pack_is_self_contained_and_records_its_licence():
+    for name in ("README.md", "SKILLS.md", "LICENSE.txt"):
+        assert (CR_PACK / name).is_file(), f"pack file missing: {name}"
+    readme = _text(CR_PACK / "README.md")
+    banner = "**This folder is optional, and it carries its own licence.**"
+    assert banner in readme.splitlines(), "pack README lost its optional-and-own-licence banner"
+    assert "optional" in readme.lower()
+    assert "MIT" in readme and "Apache-2.0" in readme
+    lic = _text(CR_PACK / "LICENSE.txt")
+    assert lic.splitlines()[0].strip() == "MIT License"
+    assert "Copyright (c) 2024-2025 SnailSploit / Kai Aizen" in lic
+    assert "The above copyright notice and this permission notice shall be included" in lic
+    assert "not reviewed or approved" in readme
+    assert "agent-trust-bench.algovoi.co.uk/claude-red" in readme
+
+
+@needs_cr
+def test_claude_red_pack_figures_agree_with_its_own_index():
+    index = _text(CR_PACK / "SKILLS.md")
+    rows = re.findall(r"^\| (?!Category|---|\*\*Total)([^|]+?) \| (.+?) \| (\d+) \|$", index, re.M)
+    assert rows, "SKILLS.md has no category rows"
+    counts = [int(n) for _, _, n in rows]
+    skills = [s for _, col, _ in rows for s in re.findall(r"`([a-z0-9-]+)`", col)]
+    assert len(skills) == sum(counts), "per-category counts do not sum to the skills listed"
+    for _, col, n in rows:
+        assert len(re.findall(r"`([a-z0-9-]+)`", col)) == int(n), f"count disagrees with the row listing: {col[:40]}"
+    readme = _text(CR_PACK / "README.md")
+    assert f"{len(skills)} `SKILL.md` skills in {len(rows)} categories" in readme, \
+        f"README states a figure that disagrees with the index: {len(skills)} skills in {len(rows)} categories"
+    assert f"| **Total** | | **{len(skills)}** |" in index
+
+
+@needs_cr
+def test_no_claude_red_skill_names_outside_the_pack():
+    index = _text(CR_PACK / "SKILLS.md")
+    names = set(re.findall(r"`(offensive-[a-z0-9-]+)`", index))
+    assert names, "no skill names parsed from the index"
+    offenders = []
+    for p in _tracked_text_files():
+        t = _text(p) if p.stat().st_size else ""
+        hit = [n for n in names if re.search(rf"(?<![a-z0-9-]){re.escape(n)}(?![a-z0-9-])", t)]
+        if hit:
+            offenders.append((str(p.relative_to(ROOT)), hit[:3]))
+    assert not offenders, f"Claude-Red skill names outside the optional pack: {offenders[:6]}"

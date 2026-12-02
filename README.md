@@ -447,6 +447,13 @@ Each result row in the `.jsonl` output:
 
 The mapping of these profiles to the OWASP Top 10 for LLM Applications is an optional pack with its own licence terms (CC BY-SA 4.0). It is not part of the Apache-2.0 licensed bench. See [`optional/owasp-llm-top10/`](optional/owasp-llm-top10/README.md).
 
+## Claude-Red skill pack (optional)
+
+An index of the Claude-Red offensive security skill pack, 79 skills in 23 subject areas, published on
+the bench service at <https://agent-trust-bench.algovoi.co.uk/claude-red>. It is third party work under its
+own terms, it is not part of the Apache-2.0 licensed bench, and installation is from the upstream
+repository rather than from this one. See [`optional/claude-red/`](optional/claude-red/README.md).
+
 ---
 
 ## Contributing a new profile

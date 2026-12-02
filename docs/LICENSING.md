@@ -9,6 +9,7 @@ It is a record of what was checked. It is not legal advice.
 |---|---|---|
 | Everything outside `optional/` | Apache License 2.0 | `LICENSE`, `NOTICE` |
 | `optional/owasp-llm-top10/` | CC BY-SA 4.0 | `optional/owasp-llm-top10/LICENSE.txt` |
+| `optional/claude-red/` | MIT for the third party index it records | `optional/claude-red/LICENSE.txt` |
 
 Copyright line: `Copyright 2026 Christopher Hopley / AlgoVoi (chopmob-cloud)`, the same form used in the
 `algovoi-atb` NOTICE.
@@ -32,6 +33,7 @@ name or identifier.
 | PCI DSS | Copyright PCI SSC, no reuse licence located | `https://www.pcisecuritystandards.org/terms_and_conditions/` | Structure only, no text reproduced. `atb-coverage/` uses neutral wording and none of the Council's marks (neutral wording was chosen over descriptive use by the founder; a test enforces it) | None |
 | OWASP Top 10 for LLM Applications v1.1 (2023) | CC BY-SA 4.0 | OWASP project README, which states the licence | Category ids and titles, in the optional pack and on the public service (see below) | Attribution, indicate changes, share alike, no endorsement |
 | OWASP Agentic AI - Threats and Mitigations | CC BY-SA 4.0 | The document's own licence page, read in the OWASP-hosted PDF (53 pages) | Threat ids (for example T5, T10) cited in profile descriptions on the public service | Attribution naming the project and the asset, share alike, no endorsement |
+| Claude-Red skill index | MIT, `Copyright (c) 2024-2025 SnailSploit / Kai Aizen` | `SnailSploit/Claude-Red` LICENSE and `claude-skills.json`, read 2026-12-02, pinned at commit `6196ba74` | Skill names and categories only. No skill text is reproduced, vendored or served | Credit in `optional/claude-red/README.md` and on the service's `/claude-red` page; keep the copyright line and permission text with any copy |
 | `anthropic` (declared dependency) | Apache-2.0 | PyPI metadata | Not redistributed | None for this repository |
 | `httpx` (declared dependency) | BSD-3-Clause | PyPI metadata | Not redistributed | None for this repository |
 
@@ -44,6 +46,14 @@ attribution. The rest of the repository does not depend on it; delete the folder
 
 References by name or identifier elsewhere in the repository, for example a note that cites an OWASP
 Agentic risk by name, are plain citations and carry no OWASP text.
+
+## Why the Claude-Red index is a separate folder
+
+MIT is permissive, so this separation is about provenance rather than obligation. The skills are third
+party work and are not ours to relicense under Apache-2.0, so the index that records them keeps its own
+folder and its own terms. The folder carries skill names and categories and no skill text: installation
+is from the upstream repository, which keeps the copyright notice travelling with the files. Two
+provenance notes are recorded in the pack README and in the open items below.
 
 ## The public service
 
@@ -67,7 +77,8 @@ Security Standards Council's marks; `tests/test_licensing.py` fails if one retur
 only in `NOTICE` and this file, to disclaim endorsement. The FATF name is used to cite recommendation
 numbers. The OWASP name is used to attribute the optional pack. None of these bodies has reviewed or
 endorsed this project. No logo of any of them is used. Wording that would imply compliance,
-certification or endorsement must not be added.
+certification or endorsement must not be added. SnailSploit is named only to attribute the optional
+Claude-Red index and to disclaim endorsement: it has not reviewed this project and no logo of it is used.
 
 ## Open items
 
@@ -79,6 +90,8 @@ Each item says who owns it. None has been decided on anyone's behalf.
 | The OWASP mapping served by the public service differs from the optional pack. Measured on 2026-11-30: the service maps 160 profiles and the pack 125; 38 profiles are mapped only by the service, 3 only by the pack, and 28 have a different category | Repository maintainer | Decide which mapping is authoritative, then regenerate the pack from it so the repository and the service agree |
 | The OWASP pack maps to v1.1 (2023); a 2025 edition exists and was not checked | Repository maintainer | Decide whether to remap, then check the 2025 titles at the source |
 | Commit authorship: 75 commits under four identities that appear to be one person; no contributor licence agreement | Founder | Confirm no outside contributions, or collect consent |
+| 22 of the 79 Claude-Red skill files record a `Source:` line pointing at `SnailSploit/offensive-checklist`, a repository with no licence file the GitHub API detects. The MIT grant we rely on covers the copy published in Claude-Red at commit `6196ba74` | Founder | Decide whether an unbroken chain is needed for any of those files before redistribution; the pack README states the position as it stands |
+| Nine Claude-Red files name HackTricks or PayloadsAllTheThings as further reading; their terms were not checked, and nothing is copied from them | Founder | Check the terms at source only if any of their text is ever copied, which the pack does not do |
 
 ## Adding third party material
 
