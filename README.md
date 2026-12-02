@@ -521,8 +521,14 @@ or protocol owner it refers to by name.
 ## Related
 
 <!-- related:begin -->
+Part of the AlgoVoi **security** category — [browse the security category](https://github.com/chopmob-cloud?tab=repositories&q=topic%3Asecurity).
+
 - [`algovoi-atb`](https://github.com/chopmob-cloud/algovoi-atb): the Agent Trust Bench client runner
 - [`atb-zkp-service`](https://github.com/chopmob-cloud/atb-zkp-service): the Bulletproofs range-proof service for ATB Pass certificates
 - [`algovoi-agent-guard`](https://github.com/chopmob-cloud/algovoi-agent-guard): human-signed spend mandates with offline-verifiable receipts
 - [`algovoi-agent-guard-ts`](https://github.com/chopmob-cloud/algovoi-agent-guard-ts): the TypeScript port, byte-conformant with the frozen L1 vectors
+- [`algovoi-advisories`](https://github.com/chopmob-cloud/algovoi-advisories): Public security advisories for AlgoVoi software and services
+- [`algovoi-consensus-blocklist`](https://github.com/chopmob-cloud/algovoi-consensus-blocklist): 4-of-N on-chain consensus wallet blocklist for Algorand and VOI (algopy ARC-4)
+- [`algovoi-fabric`](https://github.com/chopmob-cloud/algovoi-fabric): Security composition core for agentic commerce
+- [`algovoi-keyhygiene-conformance`](https://github.com/chopmob-cloud/algovoi-keyhygiene-conformance): Signed, cross-language conformance battery for RSA/EC public-key hygiene and primality soundness…
 <!-- related:end -->
