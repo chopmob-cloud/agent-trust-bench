@@ -178,5 +178,5 @@ def test_notice_and_licensing_describe_the_public_service_owasp_material():
     doc = _text(ROOT / "docs" / "LICENSING.md").replace("\r\n", "\n")
     assert "## The public service" in doc, "docs/LICENSING.md lacks the public service section"
     section = _squash(doc.split("## The public service", 1)[1].split("\n## ", 1)[0])
-    for needle in ("owasp_category", "owasp_name", "OWASP Agentic", "/vnext/coverage", "CC BY-SA 4.0", "/licence", "Apache License 2.0", "OpenAPI document declares Apache-2.0"):
+    for needle in ("owasp_category", "owasp_name", "OWASP Agentic", "/vnext/coverage", "CC BY-SA 4.0", "/licence", "Apache License 2.0", "OpenAPI document declares Apache-2.0", "declares Apache-2.0 from release 0.1.9"):
         assert needle in section, f"LICENSING.md public service section lacks: {needle}"
