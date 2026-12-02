@@ -203,32 +203,33 @@ def test_claude_red_pack_is_self_contained_and_records_its_licence():
     assert "not reviewed or approved" in readme
     assert "agent-trust-bench.algovoi.co.uk/claude-red" in readme
 
-
 @needs_cr
 def test_claude_red_pack_figures_agree_with_its_own_index():
-    index = _text(CR_PACK / "SKILLS.md")
-    rows = re.findall(r"^\| (?!Category|---|\*\*Total)([^|]+?) \| (.+?) \| (\d+) \|$", index, re.M)
+    rows = re.findall(r"^\| (?!Category|---)([^|]+?) \| (\d+) \|$", _text(CR_PACK / "SKILLS.md"), re.M)
     assert rows, "SKILLS.md has no category rows"
-    counts = [int(n) for _, _, n in rows]
-    skills = [s for _, col, _ in rows for s in re.findall(r"`([a-z0-9-]+)`", col)]
-    assert len(skills) == sum(counts), "per-category counts do not sum to the skills listed"
-    for _, col, n in rows:
-        assert len(re.findall(r"`([a-z0-9-]+)`", col)) == int(n), f"count disagrees with the row listing: {col[:40]}"
+    total_row = re.findall(r"^\| \*\*Total\*\* \| \*\*(\d+)\*\* \|$", _text(CR_PACK / "SKILLS.md"), re.M)
+    assert total_row, "SKILLS.md has no total row"
+    total = sum(int(n) for _, n in rows)
+    assert int(total_row[0]) == total, f"total row {total_row[0]} disagrees with the rows, which sum to {total}"
     readme = _text(CR_PACK / "README.md")
-    assert f"{len(skills)} `SKILL.md` skills in {len(rows)} categories" in readme, \
-        f"README states a figure that disagrees with the index: {len(skills)} skills in {len(rows)} categories"
-    assert f"| **Total** | | **{len(skills)}** |" in index
+    assert f"{total} `SKILL.md` skills in {len(rows)} categories" in readme, \
+        f"README states a figure that disagrees with the counts file: {total} skills in {len(rows)} categories"
 
 
 @needs_cr
-def test_no_claude_red_skill_names_outside_the_pack():
-    index = _text(CR_PACK / "SKILLS.md")
-    names = set(re.findall(r"`(offensive-[a-z0-9-]+)`", index))
-    assert names, "no skill names parsed from the index"
+def test_no_claude_red_skill_identifier_anywhere():
+    """The pack records counts, not technique names, and nothing leaks one elsewhere either."""
+    # "offensive-checklist" is a repository name the provenance note may cite; every skill
+    # identifier in the pack has the same prefix, so that one name is carved out explicitly.
+    pattern = re.compile(r"offensive-(?!checklist\b)[a-z0-9-]+")
     offenders = []
+    for p in ROOT.joinpath("optional").rglob("*"):
+        if p.is_file() and p.suffix.lower() in {".md", ".json", ".txt"}:
+            hit = sorted(set(pattern.findall(_text(p))))[:3]
+            if hit:
+                offenders.append((str(p.relative_to(ROOT)), hit))
     for p in _tracked_text_files():
-        t = _text(p) if p.stat().st_size else ""
-        hit = [n for n in names if re.search(rf"(?<![a-z0-9-]){re.escape(n)}(?![a-z0-9-])", t)]
+        hit = sorted(set(pattern.findall(_text(p))))[:3]
         if hit:
-            offenders.append((str(p.relative_to(ROOT)), hit[:3]))
-    assert not offenders, f"Claude-Red skill names outside the optional pack: {offenders[:6]}"
+            offenders.append((str(p.relative_to(ROOT)), hit))
+    assert not offenders, f"Claude-Red skill identifiers are published: {offenders[:6]}"

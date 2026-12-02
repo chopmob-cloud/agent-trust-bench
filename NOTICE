@@ -43,7 +43,7 @@ LICENSE.txt, README.md and attribution to the OWASP Foundation.
 The optional folder optional/claude-red/ is NOT covered by the Apache License either. It records an
 index of the Claude-Red skill pack by SnailSploit / Kai Aizen, published under the MIT License with
 copyright 2024-2025 SnailSploit / Kai Aizen, and it carries that licence text in its own LICENSE.txt.
-The folder holds skill names and categories and no skill text. The same index is published on the
+The folder holds category counts and no skill identifier and no skill text. The same index is published on the
 public bench service at /claude-red, which is the only Claude-Red material the service serves.
 SnailSploit has not reviewed or endorsed this project.
 
