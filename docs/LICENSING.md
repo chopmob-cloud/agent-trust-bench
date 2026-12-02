@@ -33,7 +33,7 @@ name or identifier.
 | PCI DSS | Copyright PCI SSC, no reuse licence located | `https://www.pcisecuritystandards.org/terms_and_conditions/` | Structure only, no text reproduced. `atb-coverage/` uses neutral wording and none of the Council's marks (neutral wording was chosen over descriptive use by the founder; a test enforces it) | None |
 | OWASP Top 10 for LLM Applications v1.1 (2023) | CC BY-SA 4.0 | OWASP project README, which states the licence | Category ids and titles, in the optional pack and on the public service (see below) | Attribution, indicate changes, share alike, no endorsement |
 | OWASP Agentic AI - Threats and Mitigations | CC BY-SA 4.0 | The document's own licence page, read in the OWASP-hosted PDF (53 pages) | Threat ids (for example T5, T10) cited in profile descriptions on the public service | Attribution naming the project and the asset, share alike, no endorsement |
-| Claude-Red skill index | MIT, `Copyright (c) 2024-2025 SnailSploit / Kai Aizen` | `SnailSploit/Claude-Red` LICENSE and `claude-skills.json`, read 2026-12-02, pinned at commit `6196ba74` | Skill names and categories only. No skill text is reproduced, vendored or served | Credit in `optional/claude-red/README.md` and on the service's `/claude-red` page; keep the copyright line and permission text with any copy |
+| Claude-Red skill index | MIT, `Copyright (c) 2024-2025 SnailSploit / Kai Aizen` | `SnailSploit/Claude-Red` LICENSE and `claude-skills.json`, read 2026-12-02, pinned at commit `6196ba74` | Category counts only. No skill identifier and no skill text is reproduced, vendored or served | Credit in `optional/claude-red/README.md` and on the service's `/claude-red` page; keep the copyright line and permission text with any copy |
 | `anthropic` (declared dependency) | Apache-2.0 | PyPI metadata | Not redistributed | None for this repository |
 | `httpx` (declared dependency) | BSD-3-Clause | PyPI metadata | Not redistributed | None for this repository |
 
@@ -51,7 +51,7 @@ Agentic risk by name, are plain citations and carry no OWASP text.
 
 MIT is permissive, so this separation is about provenance rather than obligation. The skills are third
 party work and are not ours to relicense under Apache-2.0, so the index that records them keeps its own
-folder and its own terms. The folder carries skill names and categories and no skill text: installation
+folder and its own terms. The folder carries category counts and neither skill identifiers nor skill text: installation
 is from the upstream repository, which keeps the copyright notice travelling with the files. Two
 provenance notes are recorded in the pack README and in the open items below.
 

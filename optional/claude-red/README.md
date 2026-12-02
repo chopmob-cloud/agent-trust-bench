@@ -15,10 +15,11 @@ request smuggling through to wireless, Active Directory and exploit development.
 
 | File | What it is |
 |---|---|
-| `SKILLS.md` | The index: category, skill names, counts |
+| `SKILLS.md` | Skill counts per category. The skills themselves are named upstream, not here |
 | `LICENSE.txt` | The upstream MIT licence text, verbatim, including the SnailSploit copyright line |
 
-This folder holds no skill text. It records which skills exist and where to install them from.
+This folder holds no skill text and no skill identifier: it records how many skills each category
+holds and where to install them from. The names live in the upstream repository.
 
 ## Where it is live
 
@@ -46,8 +47,8 @@ git sparse-checkout set Skills/web Skills/auth
 Then point the agent at the directory holding the skill folders. Each skill is a `SKILL.md` file whose
 frontmatter carries its name and description, which is what trigger matching reads.
 
-The index in `SKILLS.md` was generated from commit `6196ba74` of the upstream repository (17 November
-2026). Regenerate it rather than editing it by hand.
+The counts in `SKILLS.md` were generated from commit `6196ba74` of the upstream repository (17 November
+2026). Regenerate them rather than editing them by hand.
 
 ## Why it is separate
 
